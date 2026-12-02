@@ -34,8 +34,16 @@
 <main>
 <h1>Grades e portões</h1>
 <p class="intro">Monta grades e portões de serralheria por medidas: desenha a elevação e tira a lista de corte com marcas e como cortar as barras de cada perfil. As peças inclinadas são dadas com o comprimento ponta a ponta e o ângulo de cada extremo medido a partir do esquadro (são cortadas no esquadro e depois se faz a ponta).</p>
-<p class="intro">Na DEMO: só grade de janela até 1500 × 1000 mm; aparecem o desenho, a lista e as barras.</p>
-<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#items">Itens do trabalho</a><a href="#tipo">Tipo</a><a href="#medidas">Medidas do vão (mm)</a><a href="#perfiles">Perfis</a><a href="#relleno">Enchimento</a><a href="#holguras">Folgas do portão</a><a href="#taller">Corte e custos da oficina</a><a href="#vista">Prévia</a><a href="#salida">Lista, barras e saída</a></nav>
+<p class="intro">Na DEMO você desenha qualquer grade ou portão e vê em 3D. A lista de corte, as barras, o peso e as cotas saem só com a grade de janela de até 1500 × 1000 mm (em qualquer orientação); com portões ou grades maiores aparece a quantidade de peças e o resto é da versão PRO.</p>
+<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#modelos">Modelos</a><a href="#items">Itens do trabalho</a><a href="#tipo">Tipo</a><a href="#medidas">Medidas do vão (mm)</a><a href="#perfiles">Perfis</a><a href="#relleno">Enchimento</a><a href="#holguras">Folgas do portão</a><a href="#taller">Corte e custos da oficina</a><a href="#vista">Prévia</a><a href="#salida">Lista, barras e saída</a></nav>
+<section id="modelos" class="seccion"><h2>Modelos</h2><p class="sec-intro">Ao entrar sem um trabalho aparece «Escolha um modelo»: desenhos de partida para modificar depois.</p>
+<dl class="campos">
+<div class="campo"><dt>Portões / Grade de janela</dt><dd>Os modelos de cada aba. Cada modelo de portão serve para portão de abrir de 1 ou 2 folhas e de correr: o tipo se escolhe depois.</dd></div>
+<div class="campo"><dt>Desenho livre</dt><dd>Começa com o de sempre, sem mudar nada.</dd></div>
+<div class="campo"><dt>Usar este modelo</dt><dd>Carrega o desenho do modelo (enchimento, travessas, faixa, painéis, montagem). As medidas, os perfis, o tipo e a quantidade ficam como estavam; tudo pode ser mudado.</dd></div>
+<div class="campo"><dt>Girar em 3D</dt><dd>O modelo com suas medidas e perfis, em 3D, sem mudar o trabalho.</dd></div>
+<div class="campo"><dt>Modelo: … · modificado · Trocar</dt><dd>O modelo de onde o item partiu; «modificado» se o desenho foi mudado. «Trocar» volta à galeria.</dd></div>
+</dl></section>
 <section id="items" class="seccion"><h2>Itens do trabalho</h2>
 <dl class="campos">
 <div class="campo"><dt>＋ Item / ⧉ Duplicar</dt><dd>Adiciona um novo ou copia o escolhido. Um trabalho pode ter vários itens; a lista de corte e as barras juntam todos.</dd></div>
@@ -44,12 +52,14 @@
 <section id="tipo" class="seccion"><h2>Tipo</h2>
 <dl class="campos">
 <div class="campo"><dt>Grade de janela</dt><dd>Um quadro com enchimento. Serve também para painéis de cerca.</dd></div>
-<div class="campo"><dt>Portão de abrir 1 folha / 2 folhas <span class="sello sello-pro">PRO</span></dt><dd>Folhas que abrem com dobradiças.</dd></div>
-<div class="campo"><dt>Portão de correr <span class="sello sello-pro">PRO</span></dt><dd>Uma folha que corre sobre um trilho.</dd></div>
+<div class="campo"><dt>Portão de abrir 1 folha / 2 folhas</dt><dd>Folhas que abrem com dobradiças.</dd></div>
+<div class="campo"><dt>Portão de correr</dt><dd>Uma folha que corre sobre um trilho.</dd></div>
 </dl></section>
 <section id="medidas" class="seccion"><h2>Medidas do vão (mm)</h2>
 <dl class="campos">
-<div class="campo"><dt>Largura / Altura</dt><dd>Medida do vão a cobrir. As folhas saem descontando as folgas.</dd></div>
+<div class="campo"><dt>Largura / Altura</dt><dd>Medida do vão a cobrir (na grade de janela, da abertura). As folhas saem descontando as folgas.</dd></div>
+<div class="campo"><dt>Sobra em cada lateral / em cima / embaixo</dt><dd>Grade de janela sobreposta (na frente da parede): quanto a grade passa da abertura de cada lado.</dd></div>
+<div class="campo"><dt>Folga no vão (cada lado)</dt><dd>Grade de janela dentro da abertura (sem sobrar): folga entre a grade e a abertura. 0 = a medida da abertura.</dd></div>
 </dl></section>
 <section id="perfiles" class="seccion"><h2>Perfis</h2>
 <dl class="campos">
@@ -58,6 +68,7 @@
 <div class="campo"><dt>Moldura</dt><dd>Perfil do quadro de cada folha (vai em meia-esquadria, 45°).</dd></div>
 <div class="campo"><dt>Travessas</dt><dd>Perfil das travessas. «Igual ao quadro» = o mesmo perfil do quadro.</dd></div>
 <div class="campo"><dt>Enchimento</dt><dd>Perfil das barras ou diagonais.</dd></div>
+<div class="campo"><dt>Frente</dt><dd>Com perfis de duas faces diferentes (tubo retangular, cantoneira de abas diferentes, barra chata): qual medida fica de frente. A lista de corte separa as peças giradas; as barras se compram juntas.</dd></div>
 </dl></section>
 <section id="relleno" class="seccion"><h2>Enchimento</h2>
 <dl class="campos">
@@ -69,7 +80,14 @@
 <div class="campo"><dt>Vão máximo (mm)</dt><dd>Vão livre máximo entre barras. Coloca-se a menor quantidade de barras para que todos os vãos sejam iguais e não passem deste valor.</dd></div>
 <div class="campo"><dt>Ângulo (°)</dt><dd>Inclinação das diagonais e losangos.</dd></div>
 <div class="campo"><dt>Travessas</dt><dd>Quantas travessas cruzam a folha (perpendiculares às barras; com chapa, horizontais). Dividem a folha em trechos iguais.</dd></div>
+<div class="campo"><dt>Distribuídas / Dupla no centro</dt><dd>Portões: travessas distribuídas na altura, ou duas travessas no centro com uma faixa livre entre elas (de topo).</dd></div>
+<div class="campo"><dt>Faixa livre entre as travessas (mm)</dt><dd>Com a travessa dupla: vão entre as faces das duas travessas.</dd></div>
+<div class="campo"><dt>Barras na faixa</dt><dd>Com a travessa dupla: barras curtas distribuídas na largura da faixa (0 = faixa vazia).</dd></div>
+<div class="campo"><dt>Painéis na largura</dt><dd>Portões com chapa cega: painéis separados por montantes do perfil das travessas; uma chapa por painel.</dd></div>
 <div class="campo"><dt>Montagem</dt><dd>De topo = o enchimento é cortado em cada trecho e apoia contra a travessa. Passantes = o enchimento vai inteiro de quadro a quadro e a travessa fica sobreposta.</dd></div>
+<div class="campo"><dt>Travessas: Atrás da chapa / De topo</dt><dd>Chapa cega: uma chapa só com as travessas atrás, ou um painel de chapa por trecho entre as travessas.</dd></div>
+<div class="campo"><dt>Cruzamento: Cruzadas / Mesmo plano</dt><dd>Losangos e quadriculado: as duas famílias sobrepostas (soldadas em cada cruzamento) ou no mesmo plano (uma inteira e a outra cortada em trechos).</dd></div>
+<div class="campo"><dt>Travessas: Na frente / Atrás</dt><dd>Passantes: se a travessa vai na frente ou atrás das barras.</dd></div>
 <div class="campo"><dt>Espessura da chapa (mm)</dt><dd>Só com chapa cega: espessura da chapa.</dd></div>
 </dl></section>
 <section id="holguras" class="seccion"><h2>Folgas do portão</h2>
@@ -88,6 +106,7 @@
 <section id="vista" class="seccion"><h2>Prévia</h2>
 <dl class="campos">
 <div class="campo"><dt>Colorir peças</dt><dd>Cada marca com sua cor. Desligado = desenho monocromático.</dd></div>
+<div class="campo"><dt>Ver em 3D</dt><dd>A grade ou o portão em 3D, numa janela à parte: gira-se com o mouse, com colunas ou paredes em volta e piso de bloquete.</dd></div>
 <div class="campo"><dt>Cotas</dt><dd>Medidas de montagem acumuladas a partir da borda externa de cada folha até a face de cada peça (o que se marca com a trena). Também vão para o DXF (camada COTAS) e para o PDF.</dd></div>
 </dl></section>
 <section id="salida" class="seccion"><h2>Lista, barras e saída</h2>

@@ -33,7 +33,8 @@
 </nav>
 <main>
 <h1>Criar peça</h1>
-<p class="intro">Gera peças sob medida sem desenhá-las: formas básicas, planificações de chapa (T, curvas, cones, transições, helicoide), letras para placa, logos, ícones e painéis vazados. À esquerda você escolhe a figura, no meio informa as medidas e à direita vê o resultado na hora.</p>
+<p class="intro">Gera peças sob medida sem desenhá-las: formas básicas, planificações de chapa (T, curvas, cones, transições, helicoide), letras para placa, logos, ícones e painéis vazados.</p>
+<p class="intro">Ao tocar em «Criar», primeiro você escolhe a categoria: Placas, Logos, Planificações, Letras, Vazados ou Ícones. Cada uma abre em sua própria janela: à esquerda as figuras dessa categoria (se tiver mais de uma), no meio você digita as medidas e à direita vê o resultado na hora. «‹ Categorias» volta à escolha.</p>
 <p class="intro">Os diâmetros e seções das planificações são externos; a planificação é calculada sobre a espessura neutra da chapa.</p>
 <nav class="chips" aria-label="Figuras"><a href="#letras">Letras para placa</a><a href="#logo">Logo / imagem</a><a href="#cartel_figura">Placa com figura</a><a href="#rectangulo">Retângulo</a><a href="#disco">Disco / arruela</a><a href="#brida">Flange</a><a href="#t_cil_cil">T cilindro / cilindro</a><a href="#t_rect_cil">T ramal retangular sobre tubo</a><a href="#t_cil_rect">T ramal redondo sobre caixa</a><a href="#codo_sectores">Curva redonda por gomos</a><a href="#codo_rect">Curva retangular</a><a href="#curva_directa_90">Curva em esquadria 90°</a><a href="#curva_directa">Curva em esquadria</a><a href="#desvio_paralelo">Desvio paralelo redondo</a><a href="#tronco_cono">Tronco de cone / redução</a><a href="#tronco_piramide">Fundo de tremonha (tronco de pirâmide)</a><a href="#transicion_rect_red">Transição retangular para redondo</a><a href="#helicoide">Helicoide (rosca transportadora)</a><a href="#paneles">Painel vazado</a><a href="#iconos_banos">Banheiros</a><a href="#iconos_prohibicion">Proibições</a><a href="#iconos_seguridad">Saída e segurança</a><a href="#iconos_comercio">Comércio e gastronomia</a><a href="#iconos_varios">Diversos</a></nav>
 <section id="comunes" class="seccion"><h2>Campos de todas as figuras</h2>
@@ -171,6 +172,8 @@
 <div class="campo"><dt>Largura <span class="unidad">mm</span></dt><dd>Medida horizontal da chapa.</dd></div>
 <div class="campo"><dt>Altura <span class="unidad">mm</span></dt><dd>Medida vertical da chapa.</dd></div>
 <div class="campo"><dt>Raio dos cantos (0 = vivos) <span class="unidad">mm</span></dt><dd>Arredonda os quatro cantos com esse raio. 0 = cantos vivos.</dd></div>
+</dl>
+<h3>Furos</h3><dl class="campos">
 <div class="campo"><dt>Ø furos nos cantos (0 = sem) <span class="unidad">mm</span></dt><dd>Diâmetro de um furo em cada canto (para fixar a chapa). 0 = sem furos.</dd></div>
 <div class="campo"><dt>Distância do centro do furo à borda <span class="unidad">mm</span></dt><dd>Do centro de cada furo até as duas bordas da chapa que ele tem ao lado.</dd></div>
 </dl></section>
@@ -183,6 +186,8 @@
 <dl class="campos">
 <div class="campo"><dt>Ø externo <span class="unidad">mm</span></dt><dd>Diâmetro externo do flange.</dd></div>
 <div class="campo"><dt>Ø interno (0 = cega) <span class="unidad">mm</span></dt><dd>Diâmetro do furo central (o do cano). 0 = flange cego, sem furo central.</dd></div>
+</dl>
+<h3>Furos</h3><dl class="campos">
 <div class="campo"><dt>Ø círculo de furação <span class="unidad">mm</span></dt><dd>Diâmetro do círculo onde ficam os centros dos furos dos parafusos.</dd></div>
 <div class="campo"><dt>Quantidade de furos</dt><dd>Quantos furos para parafusos, distribuídos à mesma distância sobre o círculo de furação.</dd></div>
 <div class="campo"><dt>Ø furos <span class="unidad">mm</span></dt><dd>Diâmetro de cada furo para parafuso.</dd></div>
@@ -196,9 +201,13 @@
 <div class="campo"><dt>Ângulo ramal / principal <span class="unidad">°</span></dt><dd>Ângulo entre os eixos dos dois canos. 90° = T no esquadro; menos de 90° = enxerto inclinado.</dd></div>
 <div class="campo"><dt>Excentricidade (deslocamento lateral) <span class="unidad">mm</span></dt><dd>Desloca o eixo do ramal para um lado do eixo do principal. 0 = eixos que se cruzam. Com deslocamento, o ramal entra «de lado».</dd></div>
 <div class="campo"><dt>Comprimento do ramal (desde o eixo principal) <span class="unidad">mm</span></dt><dd>Medido sobre o eixo do ramal, do eixo do principal até a boca livre do ramal.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>União</dt><dd>Apoiado: o ramal se apoia por fora do principal (o corte pega o interior do ramal). Penetrante: o ramal entra no principal até a parede interna.</dd></div>
 <div class="campo"><dt>Posição da costura <span class="unidad">°</span></dt><dd>Onde fica a solda do ramal, em graus ao redor do seu eixo: 0 = sobre a linha do eixo do principal, 90 = ao lado.</dd></div>
 <div class="campo"><dt>Dividir o ramal em partes</dt><dd>Divide a planificação nessa quantidade de chapas iguais, para que caiba na chapa ou seja mais fácil de calandrar. Cada parte leva sua costura.</dd></div>
+</dl>
+<h3>Chapa</h3><dl class="campos">
 <div class="campo"><dt>Gerar chapa do principal</dt><dd>Sim = também sai a chapa do cano principal planificada, com o furo já cortado.<span class="opciones">Não · Sim</span></dd></div>
 <div class="campo"><dt>Comprimento da chapa do principal <span class="unidad">mm</span></dt><dd>Comprimento da chapa do principal (na direção do seu eixo). O cruzamento dos eixos fica no meio da chapa.</dd></div>
 </dl></section>
@@ -208,6 +217,8 @@
 <div class="campo"><dt>Ramal: lado paralelo ao eixo do tubo (A) <span class="unidad">mm</span></dt><dd>Lado do ramal paralelo ao eixo do cano. As 2 faces A são retas e vão com a largura completa.</dd></div>
 <div class="campo"><dt>Ramal: lado transversal ao tubo (B) <span class="unidad">mm</span></dt><dd>Lado do ramal que cruza o cano. As 2 faces B levam o corte curvo e vão entre as faces A. Tem que ser menor que o Ø do principal.</dd></div>
 <div class="campo"><dt>Comprimento do ramal (desde o eixo principal) <span class="unidad">mm</span></dt><dd>Do eixo do cano até a boca livre do ramal.</dd></div>
+</dl>
+<h3>Chapa</h3><dl class="campos">
 <div class="campo"><dt>Gerar chapa do principal</dt><dd>Sim = também sai a chapa do cano planificada, com o furo retangular já cortado.<span class="opciones">Não · Sim</span></dd></div>
 <div class="campo"><dt>Comprimento da chapa do principal <span class="unidad">mm</span></dt><dd>Comprimento da chapa do principal (na direção do seu eixo). O furo fica centralizado.</dd></div>
 </dl></section>
@@ -216,8 +227,12 @@
 <div class="campo"><dt>Ø externo do ramal <span class="unidad">mm</span></dt><dd>Diâmetro externo do cano que se enxerta sobre a face plana.</dd></div>
 <div class="campo"><dt>Ângulo ramal / face <span class="unidad">°</span></dt><dd>Ângulo entre o eixo do ramal e a face. 90° = perpendicular (furo redondo); menos = inclinado (elipse).</dd></div>
 <div class="campo"><dt>Comprimento do ramal (no seu eixo, a partir da face) <span class="unidad">mm</span></dt><dd>Do ponto onde o eixo do ramal toca a face até a boca livre.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Posição da costura <span class="unidad">°</span></dt><dd>Onde fica a solda do ramal, em graus ao redor do seu eixo: 0 = do lado do ângulo agudo.</dd></div>
 <div class="campo"><dt>Dividir o ramal em partes</dt><dd>Divide a planificação nessa quantidade de chapas iguais, para que caiba na chapa ou seja mais fácil de calandrar. Cada parte leva sua costura.</dd></div>
+</dl>
+<h3>Chapa</h3><dl class="campos">
 <div class="campo"><dt>Gerar chapa da face</dt><dd>Sim = também sai a chapa da face com o furo (círculo ou elipse) já cortado.<span class="opciones">Não · Sim</span></dd></div>
 <div class="campo"><dt>Chapa da face: comprimento (na direção da inclinação) <span class="unidad">mm</span></dt><dd>Comprimento dessa chapa, na direção para onde o ramal se inclina. O furo fica centralizado.</dd></div>
 <div class="campo"><dt>Chapa da face: largura <span class="unidad">mm</span></dt><dd>Largura dessa chapa (a outra direção).</dd></div>
@@ -229,6 +244,8 @@
 <div class="campo"><dt>Quantidade de peças (gomos)</dt><dd>Quantidade total de gomos, contando os dois extremos (que são meio gomo). Ex.: 5 = 2 extremos + 3 intermediários. Mais gomos = curva mais suave.</dd></div>
 <div class="campo"><dt>Raio de curvatura (no eixo) <span class="unidad">mm</span></dt><dd>Raio da curva medido até o eixo do cano. O usual: 1 a 1,5 vez o diâmetro.</dd></div>
 <div class="campo"><dt>Trecho reto em cada extremidade <span class="unidad">mm</span></dt><dd>Trecho reto que se soma na ponta de cada extremo (para soldar ou flangear). 0 = sem trecho reto.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Costura</dt><dd>Onde fica a solda longitudinal do cano: garganta (lado interno da curva), dorso (lado externo) ou lateral.</dd></div>
 <div class="campo"><dt>Dividir cada gomo em partes</dt><dd>Divide cada gomo nessa quantidade de chapas, se não couber na chapa.</dd></div>
 </dl></section>
@@ -246,6 +263,8 @@
 <div class="campo"><dt>Ø externo <span class="unidad">mm</span></dt><dd>Diâmetro externo do cano.</dd></div>
 <div class="campo"><dt>Comprimento do trecho 1 (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento de um trecho sobre o eixo, do extremo livre até o cruzamento dos dois eixos. Tem que ser maior que o raio × tan(ângulo / 2).</dd></div>
 <div class="campo"><dt>Comprimento do trecho 2 (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento do outro trecho, medido igual (extremo livre → cruzamento dos eixos).</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Costura</dt><dd>Onde fica a solda longitudinal do cano: garganta (lado interno da curva), dorso (lado externo) ou lateral.</dd></div>
 <div class="campo"><dt>Dividir cada trecho em partes</dt><dd>Divide a planificação nessa quantidade de chapas iguais, para que caiba na chapa ou seja mais fácil de calandrar. Cada parte leva sua costura.</dd></div>
 </dl></section>
@@ -255,6 +274,8 @@
 <div class="campo"><dt>Ângulo da curva <span class="unidad">°</span></dt><dd>Quanto o cano muda de direção (90° = cotovelo no esquadro). Leva um só corte oblíquo.</dd></div>
 <div class="campo"><dt>Comprimento do trecho 1 (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento de um trecho sobre o eixo, do extremo livre até o cruzamento dos dois eixos. Tem que ser maior que o raio × tan(ângulo / 2).</dd></div>
 <div class="campo"><dt>Comprimento do trecho 2 (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento do outro trecho, medido igual (extremo livre → cruzamento dos eixos).</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Costura</dt><dd>Onde fica a solda longitudinal do cano: garganta (lado interno da curva), dorso (lado externo) ou lateral.</dd></div>
 <div class="campo"><dt>Dividir cada trecho em partes</dt><dd>Divide a planificação nessa quantidade de chapas iguais, para que caiba na chapa ou seja mais fácil de calandrar. Cada parte leva sua costura.</dd></div>
 </dl></section>
@@ -265,6 +286,8 @@
 <div class="campo"><dt>Ângulo do trecho inclinado <span class="unidad">°</span></dt><dd>Inclinação do trecho do meio em relação aos trechos retos. Com mais ângulo, o desvio é mais curto.</dd></div>
 <div class="campo"><dt>Comprimento do trecho de entrada (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento do trecho de entrada sobre o eixo, do extremo livre até o cruzamento com o eixo do trecho inclinado. Tem que ser maior que o raio × tan(ângulo / 2).</dd></div>
 <div class="campo"><dt>Comprimento do trecho de saída (no eixo) <span class="unidad">mm</span></dt><dd>Comprimento do trecho de saída, medido igual.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Costura</dt><dd>Onde fica a solda longitudinal do cano: garganta (lado interno da curva), dorso (lado externo) ou lateral.</dd></div>
 <div class="campo"><dt>Dividir cada trecho em partes</dt><dd>Divide a planificação nessa quantidade de chapas iguais, para que caiba na chapa ou seja mais fácil de calandrar. Cada parte leva sua costura.</dd></div>
 </dl></section>
@@ -274,6 +297,8 @@
 <div class="campo"><dt>Ø externo da boca menor <span class="unidad">mm</span></dt><dd>Diâmetro externo da boca pequena. 0 = cone completo, em ponta.</dd></div>
 <div class="campo"><dt>Altura entre bocas <span class="unidad">mm</span></dt><dd>Distância entre os planos das duas bocas (paralelas).</dd></div>
 <div class="campo"><dt>Excentricidade (deslocamento da boca menor) <span class="unidad">mm</span></dt><dd>Deslocamento do centro da boca pequena em relação à grande. 0 = concêntrico. (Ø maior − Ø menor) / 2 = um lado fica vertical.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Posição da costura <span class="unidad">°</span></dt><dd>Onde fica a solda, em graus: 0 = do lado para onde a boca pequena se desloca.</dd></div>
 <div class="campo"><dt>Dividir em partes</dt><dd>Divide a planificação nessa quantidade de chapas, para que caiba na chapa.</dd></div>
 </dl></section>
@@ -286,6 +311,8 @@
 <div class="campo"><dt>Deslocamento da boca menor em A <span class="unidad">mm</span></dt><dd>Desloca a boca pequena na direção de A. 0 = centralizada.</dd></div>
 <div class="campo"><dt>Deslocamento da boca menor em B <span class="unidad">mm</span></dt><dd>Desloca a boca pequena na direção de B. 0 = centralizada.</dd></div>
 <div class="campo"><dt>Altura entre bocas <span class="unidad">mm</span></dt><dd>Distância entre os planos das duas bocas.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Montagem (1 peça, 2 metades ou 4 faces)</dt><dd>1 = uma só chapa com dobras; 2 = duas metades; 4 = uma chapa por face (para soldar nas arestas).</dd></div>
 <div class="campo"><dt>Face onde começa a planificação (0 a 3)</dt><dd>Face em que a planificação começa: muda onde cai a solda. 0 = lado +y, 1 = −x, 2 = −y, 3 = +x.</dd></div>
 </dl></section>
@@ -297,6 +324,8 @@
 <div class="campo"><dt>Altura entre bocas <span class="unidad">mm</span></dt><dd>Distância entre os planos das duas bocas (paralelas).</dd></div>
 <div class="campo"><dt>Deslocamento da boca redonda em X <span class="unidad">mm</span></dt><dd>Deslocamento da boca redonda em X, entre os centros das duas bocas. 0 = centralizada.</dd></div>
 <div class="campo"><dt>Deslocamento da boca redonda em Y <span class="unidad">mm</span></dt><dd>Deslocamento da boca redonda em Y. 0 = centralizada.</dd></div>
+</dl>
+<h3>Montagem</h3><dl class="campos">
 <div class="campo"><dt>Costura</dt><dd>Em qual lado da boca retangular fica a solda: no meio do lado A ou do lado B.<span class="opciones">Meio do lado A · Meio do lado B</span></dd></div>
 <div class="campo"><dt>Dividir em partes</dt><dd>1 = uma chapa; 2 = duas metades; 4 = uma parte por canto. Os cortes vão no meio dos lados.</dd></div>
 <div class="campo"><dt>Linhas de dobra por canto</dt><dd>Quantas linhas de dobra leva o cone de cada canto (dobra por batidas). Mais linhas = curva mais uniforme. A borda com as faces planas sempre é marcada.</dd></div>

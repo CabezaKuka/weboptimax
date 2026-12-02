@@ -34,8 +34,16 @@
 <main>
 <h1>Rejas y portones</h1>
 <p class="intro">Arma rejas y portones de herrería por medidas: dibuja la elevación y saca la lista de corte con marcas y cómo cortar las barras de cada perfil. Las piezas inclinadas se dan con el largo punta a punta y el ángulo de cada extremo medido desde la escuadra (se cortan a escuadra y después se despuntan).</p>
-<p class="intro">En la DEMO: solo reja de ventana hasta 1500 × 1000 mm; se ven el dibujo, la lista y las barras.</p>
-<nav class="en-pagina" aria-label="En esta página"><p>En esta página</p><a href="#items">Ítems del trabajo</a><a href="#tipo">Tipo</a><a href="#medidas">Medidas del vano (mm)</a><a href="#perfiles">Perfiles</a><a href="#relleno">Relleno</a><a href="#holguras">Holguras del portón</a><a href="#taller">Corte y costos del taller</a><a href="#vista">Vista previa</a><a href="#salida">Lista, barras y salida</a></nav>
+<p class="intro">En la DEMO se dibuja cualquier reja o portón y se ve en 3D. La lista de corte, las barras, el peso y las cotas salen solo con la reja de ventana de hasta 1500 × 1000 mm (en cualquier orientación); con portones o rejas más grandes se ve la cantidad de piezas y el resto es de la versión PRO.</p>
+<nav class="en-pagina" aria-label="En esta página"><p>En esta página</p><a href="#modelos">Modelos</a><a href="#items">Ítems del trabajo</a><a href="#tipo">Tipo</a><a href="#medidas">Medidas del vano (mm)</a><a href="#perfiles">Perfiles</a><a href="#relleno">Relleno</a><a href="#holguras">Holguras del portón</a><a href="#taller">Corte y costos del taller</a><a href="#vista">Vista previa</a><a href="#salida">Lista, barras y salida</a></nav>
+<section id="modelos" class="seccion"><h2>Modelos</h2><p class="sec-intro">Al entrar sin un trabajo aparece «Elegí un modelo»: diseños de arranque para modificar después.</p>
+<dl class="campos">
+<div class="campo"><dt>Portones / Reja de ventana</dt><dd>Los modelos de cada pestaña. Cada modelo de portón sirve para batiente de 1 o 2 hojas y corredizo: el tipo se elige después.</dd></div>
+<div class="campo"><dt>Diseño libre</dt><dd>Arranca con lo de siempre, sin cambiar nada.</dd></div>
+<div class="campo"><dt>Usar este modelo</dt><dd>Carga el diseño del modelo (relleno, travesaños, franja, paños, armado). Las medidas, los perfiles, el tipo y la cantidad quedan como estaban; todo se puede cambiar.</dd></div>
+<div class="campo"><dt>Girar en 3D</dt><dd>El modelo con tus medidas y perfiles, en 3D, sin cambiar el trabajo.</dd></div>
+<div class="campo"><dt>Modelo: … · modificado · Cambiar</dt><dd>El modelo del que partió el ítem; «modificado» si se cambió el diseño. «Cambiar» vuelve a la galería.</dd></div>
+</dl></section>
 <section id="items" class="seccion"><h2>Ítems del trabajo</h2>
 <dl class="campos">
 <div class="campo"><dt>＋ Ítem / ⧉ Duplicar</dt><dd>Agrega uno nuevo o copia el elegido. Un trabajo puede tener varios ítems; la lista de corte y las barras los juntan a todos.</dd></div>
@@ -44,12 +52,14 @@
 <section id="tipo" class="seccion"><h2>Tipo</h2>
 <dl class="campos">
 <div class="campo"><dt>Reja de ventana</dt><dd>Un marco con relleno. Sirve también para paneles de cerco.</dd></div>
-<div class="campo"><dt>Portón batiente 1 hoja / 2 hojas <span class="sello sello-pro">PRO</span></dt><dd>Hojas que abren con bisagras.</dd></div>
-<div class="campo"><dt>Portón corredizo <span class="sello sello-pro">PRO</span></dt><dd>Una hoja que corre sobre un riel.</dd></div>
+<div class="campo"><dt>Portón batiente 1 hoja / 2 hojas</dt><dd>Hojas que abren con bisagras.</dd></div>
+<div class="campo"><dt>Portón corredizo</dt><dd>Una hoja que corre sobre un riel.</dd></div>
 </dl></section>
 <section id="medidas" class="seccion"><h2>Medidas del vano (mm)</h2>
 <dl class="campos">
-<div class="campo"><dt>Ancho / Alto</dt><dd>Medida del hueco a cubrir. Las hojas salen descontando las holguras.</dd></div>
+<div class="campo"><dt>Ancho / Alto</dt><dd>Medida del vano a cubrir (en la reja de ventana, del hueco). Las hojas salen descontando las holguras.</dd></div>
+<div class="campo"><dt>Sobresale a cada costado / arriba / abajo</dt><dd>Reja de ventana sobrepuesta (por delante de la pared): cuánto pasa la reja del hueco de cada lado.</dd></div>
+<div class="campo"><dt>Holgura en el hueco (cada lado)</dt><dd>Reja de ventana adentro del hueco (sin sobresalir): luz entre la reja y el hueco. 0 = la medida del hueco.</dd></div>
 </dl></section>
 <section id="perfiles" class="seccion"><h2>Perfiles</h2>
 <dl class="campos">
@@ -58,6 +68,7 @@
 <div class="campo"><dt>Marco</dt><dd>Perfil del marco de cada hoja (va a inglete, 45°).</dd></div>
 <div class="campo"><dt>Travesaños</dt><dd>Perfil de los travesaños. «Igual que el marco» = el mismo perfil del marco.</dd></div>
 <div class="campo"><dt>Relleno</dt><dd>Perfil de los barrotes o diagonales.</dd></div>
+<div class="campo"><dt>Frente</dt><dd>Con perfiles de dos caras distintas (tubo rectangular, ángulo de alas distintas, planchuela): qué medida va de frente. La lista de corte separa las piezas giradas; las barras se compran juntas.</dd></div>
 </dl></section>
 <section id="relleno" class="seccion"><h2>Relleno</h2>
 <dl class="campos">
@@ -69,7 +80,14 @@
 <div class="campo"><dt>Luz máxima (mm)</dt><dd>Hueco libre máximo entre barras. Se pone la menor cantidad de barras para que todas las luces sean iguales y no pasen de este valor.</dd></div>
 <div class="campo"><dt>Ángulo (°)</dt><dd>Inclinación de diagonales y rombos.</dd></div>
 <div class="campo"><dt>Travesaños</dt><dd>Cuántos travesaños cruzan la hoja (perpendiculares a los barrotes; con chapa, horizontales). Reparten la hoja en tramos iguales.</dd></div>
+<div class="campo"><dt>Repartidos / Doble al centro</dt><dd>Portones: travesaños repartidos en el alto, o dos travesaños al centro con una franja libre entre los dos (a tope).</dd></div>
+<div class="campo"><dt>Franja libre entre los travesaños (mm)</dt><dd>Con el travesaño doble: luz entre las caras de los dos travesaños.</dd></div>
+<div class="campo"><dt>Barrotes en la franja</dt><dd>Con el travesaño doble: barrotes cortos repartidos en el ancho de la franja (0 = franja hueca).</dd></div>
+<div class="campo"><dt>Paños a lo ancho</dt><dd>Portones con chapa ciega: paños separados por parantes del perfil de los travesaños; una chapa por paño.</dd></div>
 <div class="campo"><dt>Armado</dt><dd>A tope = el relleno se corta en cada tramo y apoya contra el travesaño. Pasantes = el relleno va entero de marco a marco y el travesaño queda superpuesto.</dd></div>
+<div class="campo"><dt>Travesaños: Atrás de la chapa / A tope</dt><dd>Chapa ciega: una sola chapa con los travesaños detrás, o un paño de chapa por tramo entre los travesaños.</dd></div>
+<div class="campo"><dt>Cruce: Cruzadas / Mismo plano</dt><dd>Rombos y cuadrícula: las dos familias superpuestas (soldadas en cada cruce) o en el mismo plano (una entera y la otra cortada en tramos).</dd></div>
+<div class="campo"><dt>Travesaños: Adelante / Atrás</dt><dd>Pasantes: si el travesaño va por delante o por detrás de los barrotes.</dd></div>
 <div class="campo"><dt>Espesor chapa (mm)</dt><dd>Solo con chapa ciega: espesor de la chapa.</dd></div>
 </dl></section>
 <section id="holguras" class="seccion"><h2>Holguras del portón</h2>
@@ -88,6 +106,7 @@
 <section id="vista" class="seccion"><h2>Vista previa</h2>
 <dl class="campos">
 <div class="campo"><dt>Colorear piezas</dt><dd>Cada marca con su color. Apagado = dibujo monocromático.</dd></div>
+<div class="campo"><dt>Ver en 3D</dt><dd>La reja o el portón en 3D, en una ventana aparte: se gira con el mouse, con columnas o paredes alrededor y piso de adoquín.</dd></div>
 <div class="campo"><dt>Cotas</dt><dd>Medidas de armado acumuladas desde el canto exterior de cada hoja hasta la cara de cada pieza (lo que se marca con la cinta). También van al DXF (capa COTAS) y al PDF.</dd></div>
 </dl></section>
 <section id="salida" class="seccion"><h2>Lista, barras y salida</h2>

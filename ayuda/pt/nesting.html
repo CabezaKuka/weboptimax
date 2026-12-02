@@ -35,21 +35,22 @@
 <h1>Janela principal: nesting de chapa</h1>
 <p class="intro">Distribui peças em chapas para cortá-las com plasma ou laser, com o menor desperdício possível, e exporta um DXF por chapa para a mesa de corte.</p>
 <p class="intro">Ordem de uso: carregue as peças (DXF, Criar ou Foto) e suas quantidades → escolha chapa, opções e material → DISTRIBUIR → revise o resultado → Exportar DXF.</p>
-<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#encabezado">Cabeçalho</a><a href="#proyecto">Projeto</a><a href="#modulos">Módulos</a><a href="#piezas">Peças</a><a href="#multipieza">DXF com várias peças</a><a href="#plancha">Opções: Chapa</a><a href="#optimizacion">Opções: Otimização</a><a href="#material">Opções: Material</a><a href="#acciones">Distribuir e exportar</a><a href="#resultado">Resultado</a><a href="#exportar">Exportar DXF</a><a href="#presupuesto">Orçamento do trabalho</a></nav>
-<section id="encabezado" class="seccion"><h2>Cabeçalho</h2>
+<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#encabezado">Barra superior</a><a href="#proyecto">Projeto</a><a href="#modulos">Módulos</a><a href="#piezas">Peças</a><a href="#multipieza">DXF com várias peças</a><a href="#plancha">Opções: Chapa</a><a href="#optimizacion">Opções: Otimização</a><a href="#material">Opções: Material</a><a href="#acciones">Distribuir e exportar</a><a href="#resultado">Resultado</a><a href="#exportar">Exportar DXF</a><a href="#presupuesto">Orçamento do trabalho</a></nav>
+<section id="encabezado" class="seccion"><h2>Barra superior</h2>
 <dl class="campos">
+<div class="campo"><dt>Trabalho aberto</dt><dd>O quadro no meio da barra: tipo de trabalho (chapa, barras, guilhotina, portões, escadas ou tremonhas), nome do projeto e se há alterações não salvas. O optiMAX trabalha com um trabalho por vez. Se for de um módulo, um clique volta à janela dele.</dd></div>
 <div class="campo"><dt>?</dt><dd>Abre esta ajuda no navegador (também com F1).</dd></div>
 <div class="campo"><dt>⚙</dt><dd>Configurações do sistema: materiais, perfis, custos, dados da empresa e aparência.</dd></div>
-<div class="campo"><dt>Sobre</dt><dd>Versão instalada, licença e procurar atualizações.</dd></div>
+<div class="campo"><dt>ⓘ</dt><dd>Sobre: versão instalada, licença e procurar atualizações.</dd></div>
 <div class="campo"><dt>Botão da licença</dt><dd>Mostra se é DEMO ou PRO. Na DEMO abre «Ativar PRO».</dd></div>
 </dl></section>
 <section id="proyecto" class="seccion"><h2>Projeto</h2>
 <dl class="campos">
-<div class="campo"><dt>Novo</dt><dd>Começa um trabalho vazio. Se há mudanças sem salvar, pergunta antes.</dd></div>
-<div class="campo"><dt>Abrir… <span class="sello sello-pro">PRO</span></dt><dd>Abre um projeto .nesting salvo (peças, opções, material e a distribuição). Se o projeto é de barras, guilhotina, portões ou tremonhas, abre essa janela.</dd></div>
-<div class="campo"><dt>Salvar / Salvar como… <span class="sello sello-pro">PRO</span></dt><dd>Salva o trabalho em um arquivo .nesting. As peças vão dentro do arquivo: não é preciso guardar os DXF originais.</dd></div>
+<div class="campo"><dt>Novo</dt><dd>Fecha o trabalho aberto (de qualquer tipo) e começa um vazio. Se há alterações não salvas, pergunta antes: Salvar, Não salvar ou Cancelar. Atalho: Ctrl+N.</dd></div>
+<div class="campo"><dt>Abrir… <span class="sello sello-pro">PRO</span></dt><dd>Abre um projeto .nesting salvo (peças, opções, material e a distribuição). Se o projeto for de barras, guilhotina, portões ou tremonhas, abre essa janela. Se o aberto for de outro tipo, oferece fechá-lo antes. Atalho: Ctrl+O.</dd></div>
+<div class="campo"><dt>Salvar / Salvar como… <span class="sello sello-pro">PRO</span></dt><dd>Salva o trabalho aberto (de chapa ou de um módulo) em um arquivo .nesting. As peças vão dentro do arquivo: não é preciso guardar os DXF originais. Atalhos: Ctrl+S e Ctrl+Shift+S.</dd></div>
 </dl></section>
-<section id="modulos" class="seccion"><h2>Módulos</h2><p class="sec-intro">Cada módulo é um trabalho à parte: enquanto há peças de chapa carregadas, os módulos ficam desabilitados (e vice-versa).</p>
+<section id="modulos" class="seccion"><h2>Módulos</h2><p class="sec-intro">Cada módulo é um trabalho à parte: com um trabalho aberto, os botões dos outros ficam apagados. Um clique em um apagado oferece fechar o trabalho aberto (salvando ou não) e passar para ele.</p>
 <dl class="campos">
 <div class="campo"><dt>Barras e tubos</dt><dd>Corte de barras, tubos e cantoneiras de comprimento fixo. Ver «Barras, tubos e cantoneiras».</dd></div>
 <div class="campo"><dt>Guilhotina</dt><dd>Corte de chapa com guilhotina (cortes de lado a lado). Ver «Guilhotina».</dd></div>
@@ -59,7 +60,7 @@
 <section id="piezas" class="seccion"><h2>Peças</h2>
 <dl class="campos">
 <div class="campo"><dt>＋ DXF</dt><dd>Adiciona peças a partir de arquivos DXF (você pode escolher vários). As unidades do arquivo são detectadas sozinhas; se forem duvidosas, a peça mostra um aviso ⚠ com a conversão feita.</dd></div>
-<div class="campo"><dt>✚ Criar</dt><dd>Abre «Criar peça»: formas básicas, planificações de chapa, letras, logos, ícones e painéis vazados. Ver «Criar peça».</dd></div>
+<div class="campo"><dt>✚ Criar</dt><dd>Abre «Criar peça»: primeiro você escolhe a categoria (Placas, Logos, Planificações, Letras, Vazados ou Ícones) e a janela dela se abre. Ver «Criar peça».</dd></div>
 <div class="campo"><dt>◉ Foto</dt><dd>Peça a partir de uma foto sobre a folha de calibração. Ver «Peça a partir de uma foto».</dd></div>
 <div class="campo"><dt>− quantidade +</dt><dd>Quantas peças iguais cortar. 0 = a peça fica na lista mas não é distribuída.</dd></div>
 <div class="campo"><dt>✎</dt><dd>Só em peças criadas no programa: abre de novo «Criar peça» com seus dados para alterá-la.</dd></div>
