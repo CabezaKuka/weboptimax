@@ -100,9 +100,9 @@ document.querySelectorAll(".js-descarga").forEach(a => {
   });
 });
 
-// Pestañas de forma de pago, en este orden: ID de Binance, USDT BEP-20, QR del BNB
+// Pestañas de forma de pago, en este orden: Tarjeta (solo informa: se paga desde el programa), ID de Binance, USDT BEP-20, QR del BNB
 // (en Bolivia abre la del QR; en otros países, la del ID de Binance)
-const FORMAS = T.formas;   // {binance, usdt, qr}: el orden de las claves es el de las pestañas
+const FORMAS = T.formas;   // {tarjeta, binance, usdt, qr}: el orden de las claves es el de las pestañas
 let formaPago = "binance";
 function elegirPago(forma) {
   formaPago = forma;
@@ -111,7 +111,13 @@ function elegirPago(forma) {
     document.getElementById("panel-" + f).hidden = f !== forma;
   }
   document.getElementById("mensaje-form").textContent = "";
-  if (!document.getElementById("envio").hidden) prepararMensaje(false);   // el mensaje ya armado cambia de forma de pago
+  // Con tarjeta no hay comprobante que mandar: se esconde el formulario de WhatsApp (queda el chip de consultas)
+  const manual = forma !== "tarjeta", f = document.getElementById("form-comprobante");
+  f.querySelectorAll("label, button[type=submit], #mensaje-form, #envio, p.tenue:not(.js-solo-tarjeta)").forEach(e => {
+    if (e.id === "envio") e.hidden = e.hidden || !manual; else e.hidden = !manual;
+  });
+  f.querySelector(".js-solo-tarjeta").hidden = manual;
+  if (manual && !document.getElementById("envio").hidden) prepararMensaje(false);   // el mensaje ya armado cambia de forma de pago
 }
 for (const f of Object.keys(FORMAS)) document.getElementById("tab-" + f).addEventListener("click", () => elegirPago(f));
 document.querySelector(".pestanas").addEventListener("keydown", ev => {

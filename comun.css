@@ -199,7 +199,7 @@ footer .envoltura{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 footer img{height:22px;width:auto}
 
 /* Pestañas de forma de pago */
-.pestanas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--acero);border:1px solid var(--acero-3);border-radius:6px;padding:5px}
+.pestanas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--acero);border:1px solid var(--acero-3);border-radius:6px;padding:5px}
 .pestanas button{font:600 1rem/1.2 var(--f-texto);color:var(--tenue);background:transparent;border:0;border-radius:4px;padding:10px 8px;cursor:pointer;display:grid;gap:2px;text-align:center}
 .pestanas button small{font-weight:400;font-size:.82rem}
 .pestanas button[aria-selected="true"]{background:var(--acero-3);color:var(--texto);box-shadow:inset 0 -2px 0 var(--rojo)}
@@ -210,6 +210,8 @@ footer img{height:22px;width:auto}
 .qr-banco-texto .pago-red{width:100%}
 @media (max-width:520px){.qr-banco{grid-template-columns:1fr}.qr-banco img{max-width:300px;margin-inline:auto}}
 
+@media (max-width:560px){.pestanas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tarjeta-pago{display:grid;gap:16px}.tarjeta-marcas{display:flex;gap:12px;align-items:center}.tarjeta-marcas img{width:92px;height:auto;border-radius:6px;background:#fff}
 @media (max-width:420px){.pestanas button{font-size:.92rem;padding:9px 4px}}
 
 /* ID de Binance (en el lugar del QR) */
