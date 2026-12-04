@@ -37,6 +37,7 @@ rep('href="comun.css"', 'href="../comun.css"', 1)
 rep('src="comun.js"', 'src="../comun.js"', 1)
 rep('<a href="ayuda/">Ayuda</a>', '<a href="../ayuda/pt/">Ajuda</a>', 1)
 rep('<a href="ayuda/">Ayuda del programa</a>', '<a href="../ayuda/pt/">Ajuda do programa</a>', 1)
+rep('<a href="/privacidad/">Política de privacidad</a>', '<a href="/privacidad/" hreflang="es">Política de privacidade (em espanhol)</a>', 1)
 rep('optiMAX en Facebook', 'optiMAX no Facebook', 4)
 rep('optiMAX Taller: la app para el celular', 'optiMAX Taller: o app para celular (em espanhol)', 1)
 
