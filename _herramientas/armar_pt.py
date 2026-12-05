@@ -59,9 +59,7 @@ window.T = {
   enlaceCopiado: "Link copiado: cole no seu WhatsApp ou e-mail e abra no computador.",
   abriEnlace: "Abra este link no seu computador: ",
   compartirTexto: "Baixe a DEMO do optiMAX no computador (Windows):",
-  enlaceCorto: "Link para o meu PC", enlaceLargo: "Enviar o link para o meu PC",
-  soloPC: "O optiMAX é para PC com Windows: envie o link para você mesmo e baixe no computador.",
-  sinDescarga: "O download será liberado nos próximos dias. Enquanto isso, fale com a gente pelo WhatsApp +591 78516826.",
+  enlacePC: "Link para o PC",
   formas: {tarjeta: "Cartão (pago pelo programa)", binance: "ID da Binance, 49 USDT", usdt: "USDT BEP-20, 49 USDT", qr: "QR do BNB (Bolívia), 590 Bs"},
   comprarBs: "Comprar o PRO por 590 Bs",
   precioBsDetalle: "ou 49 USDT de outros países. Pagamento único, um PC.",
@@ -102,8 +100,15 @@ P = [
 ('<span>Windows 10 y 11</span><span>DXF estándar</span><span>En español</span><span>Funciona sin internet</span><span>DEMO sin vencimiento</span>',
  '<span>Windows 10 e 11</span><span>DXF padrão</span><span>Em português</span><span>Funciona sem internet</span><span>DEMO sem vencimento</span>'),
 ('aria-label="Ampliar captura del nesting"', 'aria-label="Ampliar a captura do nesting"'),
-('alt="optiMAX con 46 piezas distribuidas en una plancha, en el tema optiMAX"', 'alt="optiMAX com 46 peças distribuídas em uma chapa, no tema optiMAX"'),
-('<figcaption>46 piezas distribuidas en una plancha. De fondo, la mesa plasma del taller donde se desarrolla optiMAX, en Santa Cruz de la Sierra.</figcaption>', '<figcaption>46 peças distribuídas em uma chapa. Ao fundo, a mesa de plasma da oficina onde o optiMAX é desenvolvido, em Santa Cruz de la Sierra (Bolívia).</figcaption>'),
+('alt="optiMAX con piezas distribuidas en la plancha y resumen de aprovechamiento"', 'alt="optiMAX com as peças distribuídas na chapa e o resumo de aproveitamento"'),
+('aria-label="Ampliar captura de la pantalla de inicio"', 'aria-label="Ampliar a captura da tela inicial"'),
+('alt="Pantalla de inicio de optiMAX con los módulos de fabricación y el menú Crear pieza"', 'alt="Tela inicial do optiMAX com os módulos de fabricação e o menu Criar peça"'),
+('<figcaption>Pantalla de inicio de optiMAX. De fondo, la mesa plasma del taller donde se desarrolla optiMAX, en Santa Cruz de la Sierra.</figcaption>', '<figcaption>Tela inicial do optiMAX. Ao fundo, a mesa de plasma da oficina onde o optiMAX é desenvolvido, em Santa Cruz de la Sierra (Bolívia).</figcaption>'),
+('>Disponible en Microsoft Store<', '>Disponível na Microsoft Store<'),
+('>Enlace para PC<', '>Link para o PC<'),
+('9NVV7JV07V36?hl=es-ES', '9NVV7JV07V36?hl=pt-BR'),
+('microsoft-store-es.svg', 'microsoft-store-pt.svg'),
+('alt="Descargar desde Microsoft Store"', 'alt="Baixar na Microsoft Store"'),
 
 # Funciones: tarjetas
 ('<h2>Todo el trabajo de corte en un solo programa</h2>', '<h2>Todo o trabalho de corte em um só programa</h2>'),
@@ -160,7 +165,7 @@ P = [
 ('<li>Agujeros para colgar o atornillar, y fondo liso o calado decorativo</li>', '<li>Furos para pendurar ou parafusar, e fundo liso ou vazado decorativo</li>'),
 ('<li>Sin cartel: solo las letras, al ancho exacto que necesitás, en DXF</li>', '<li>Sem placa: só as letras, na largura exata que você precisa, em DXF</li>'),
 ('aria-label="Ampliar captura de Letras para cartel"', 'aria-label="Ampliar a captura de Letras para placa"'),
-('alt="Ventana Crear pieza con un cartel tipo escudo de 700 × 500 mm con el texto PANADERÍA ARTESANAL calado y fondo calado"', 'alt="Janela Criar peça com uma placa tipo escudo de 700 × 500 mm com o texto PANADERÍA ARTESANAL vazado e fundo vazado"'),
+('alt="Herramienta Letras para cartel con el texto optiMAX preparado para cortar"', 'alt="Ferramenta Letras para placa com o texto optiMAX preparado para corte"'),
 ('alt="Cartel tipo escudo cortado en chapa y pintado de rojo"', 'alt="Placa tipo escudo cortada em chapa e pintada de vermelho"'),
 ('<h3>Logos e imágenes <span class="sello sello-pro">PRO</span></h3><p>El logo que te manda el cliente en PNG o JPG pasa directo a pieza para cortar. Ponés la medida y optiMAX separa el dibujo del fondo, suaviza el borde y agrega los puentes.</p>',
  '<h3>Logos e imagens <span class="sello sello-pro">PRO</span></h3><p>O logo que o cliente manda em PNG ou JPG vira direto uma peça para cortar. Informe a medida e o optiMAX separa o desenho do fundo, suaviza a borda e adiciona as pontes.</p>'),
@@ -169,7 +174,7 @@ P = [
 ('<li>Limpia manchas y el escalonado de los píxeles</li>', '<li>Limpa manchas e o serrilhado dos pixels</li>'),
 ('<li>Con o sin cartel alrededor, con las mismas formas y agujeros que las letras</li>', '<li>Com ou sem placa em volta, com os mesmos formatos e furos das letras</li>'),
 ('aria-label="Ampliar captura de Logo / imagen"', 'aria-label="Ampliar a captura de Logo / imagem"'),
-('alt="Ventana Crear pieza con un logo calado en un cartel circular de 400 mm"', 'alt="Janela Criar peça com um logo vazado em uma placa circular de 400 mm"'),
+('alt="Herramienta Logo e imagen con el logotipo de optiMAX trazado para corte"', 'alt="Ferramenta Logo e imagem com o logotipo optiMAX traçado para corte"'),
 ('alt="Panel de chapa roja con un león calado"', 'alt="Painel de chapa vermelha com um leão vazado"'),
 ('<h3>Pieza desde una foto <span class="sello sello-demo">Detectar en DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Sacás una foto de una pieza apoyada sobre la hoja de calibración y optiMAX te da el contorno medido, listo para el nesting.</p>',
  '<h3>Peça a partir de uma foto <span class="sello sello-demo">Detectar na DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Tire uma foto da peça apoiada sobre a folha de calibração e o optiMAX entrega o contorno medido, pronto para o nesting.</p>'),
@@ -177,7 +182,7 @@ P = [
 ('<li>Ajustás el contorno si hace falta</li>', '<li>Ajuste o contorno se precisar</li>'),
 ('<li>Lo agregás al nesting o lo exportás en DXF (PRO)</li>', '<li>Adicione ao nesting ou exporte em DXF (PRO)</li>'),
 ('aria-label="Ampliar captura de Pieza desde una foto"', 'aria-label="Ampliar a captura de Peça a partir de uma foto"'),
-('alt="Ventana Pieza desde una foto con el contorno detectado y sus medidas"', 'alt="Janela Peça a partir de uma foto com o contorno detectado e suas medidas"'),
+('alt="Ventana Pieza desde una foto con el contorno de un engranaje y sus medidas"', 'alt="Janela Peça a partir de uma foto com o contorno de uma engrenagem e suas medidas"'),
 ('<h3>Costos y presupuesto <span class="sello sello-pro">PRO</span></h3><p>Con el precio de la chapa y los datos de tu máquina calcula metros de corte, perforaciones, tiempo estimado y costo de cada pieza.</p>',
  '<h3>Custos e orçamento <span class="sello sello-pro">PRO</span></h3><p>Com o preço da chapa e os dados da sua máquina, calcula metros de corte, perfurações, tempo estimado e custo de cada peça.</p>'),
 ('<li>Descuenta el sobrante que se puede reutilizar</li>', '<li>Desconta a sobra que pode ser reaproveitada</li>'),
@@ -191,7 +196,7 @@ P = [
 ('<li>Lista de corte en PDF con la medida de cada tramo</li>', '<li>Lista de corte em PDF com a medida de cada pedaço</li>'),
 ('<li>Precio por pieza según el costo de la barra</li>', '<li>Preço por peça conforme o custo da barra</li>'),
 ('aria-label="Ampliar captura de barras"', 'aria-label="Ampliar a captura de barras"'),
-('alt="Distribución de cortes en barras de 6.000 mm y resumen del aprovechamiento"', 'alt="Distribuição dos cortes em barras de 6.000 mm e resumo do aproveitamento"'),
+('alt="Distribución de cortes por barra y resumen del aprovechamiento"', 'alt="Distribuição dos cortes por barra e resumo do aproveitamento"'),
 ('<h3>Guillotina (cizalla) <span class="sello sello-demo">DEMO hasta 5 piezas</span> <span class="sello sello-pro">PRO</span></h3><p>Para rectángulos que cortás con cizalla: cortes de lado a lado, como trabaja la máquina, respetando el largo máximo de corte.</p>',
  '<h3>Guilhotina (tesoura) <span class="sello sello-demo">DEMO até 5 peças</span> <span class="sello sello-pro">PRO</span></h3><p>Para retângulos cortados na tesoura: cortes de lado a lado, como a máquina trabalha, respeitando o comprimento máximo de corte.</p>'),
 ('<li>Cortes numerados en el orden en que se hacen</li>', '<li>Cortes numerados na ordem em que são feitos</li>'),
@@ -208,7 +213,9 @@ P = [
 ('<li>Plano en PDF, DXF y copia para Excel (PRO); perfiles en mm o pulgadas</li>', '<li>Desenho em PDF, DXF e cópia para o Excel (PRO); perfis em mm ou polegadas</li>'),
 ('<li>En la DEMO: reja de ventana de hasta 1.500 × 1.000 mm</li>', '<li>Na DEMO: grade de janela de até 1.500 × 1.000 mm</li>'),
 ('aria-label="Ampliar captura de rejas y portones"', 'aria-label="Ampliar a captura de grades e portões"'),
-('alt="Ventana Rejas y portones con un portón batiente de 2 hojas de 3.000 × 2.000 mm: 78 piezas, 11 barras, 123 kg"', 'alt="Janela Grades e portões com um portão de 2 folhas de 3.000 × 2.000 mm: 78 peças, 11 barras, 123 kg"'),
+('aria-label="Ampliar galería de portones"', 'aria-label="Ampliar a galeria de portões"'),
+('alt="Galería de modelos de portones en optiMAX"', 'alt="Galeria de modelos de portões no optiMAX"'),
+('alt="Ventana Rejas y portones con un portón de dos hojas y su lista de corte"', 'alt="Janela Grades e portões com um portão de duas folhas e sua lista de corte"'),
 ('aria-label="Ampliar plano con medidas en PDF"', 'aria-label="Ampliar o desenho com medidas em PDF"'),
 ('alt="Plano en PDF del portón batiente de 2 hojas con cotas acumuladas y piezas marcadas por letra"', 'alt="Desenho em PDF do portão de abrir de 2 folhas com cotas acumuladas e peças marcadas por letra"'),
 
@@ -308,8 +315,13 @@ P = [
 ('<td>Actualizaciones gratis</td>', '<td>Atualizações grátis</td>'),
 
 # Descargar
-('<h2>Descargá la DEMO</h2>', '<h2>Baixe a DEMO</h2>'),
-('<p>optiMAX es un programa de escritorio para Windows. Se instala como cualquier programa, sin nada extra.</p>', '<p>O optiMAX é um programa de computador para Windows. Instala como qualquer programa, sem nada extra.</p>'),
+('>Descargá optiMAX gratis<', '>Baixe o optiMAX grátis<'),
+('<strong>Para PC con Windows 10 u 11 de 64 bits.</strong> Probá la DEMO antes de comprar. Algunas funciones requieren una licencia PRO.', '<strong>Para PC com Windows 10 ou 11 de 64 bits.</strong> Teste a DEMO antes de comprar. Alguns recursos exigem uma licença PRO.'),
+('Publicación oficial, instalación sencilla y actualizaciones automáticas al instalar desde la tienda.', 'Publicação oficial, instalação simples e atualizações automáticas para quem instala pela loja.'),
+('Descargar instalador EXE desde GitHub', 'Baixar instalador EXE pelo GitHub'),
+('Compartir enlace para mi PC', 'Compartilhar link para o meu PC'),
+('Usá la app de Taller para hacer cálculos y optimizar cortes desde el celular.', 'Use o app optiMAX Taller para fazer cálculos e otimizar cortes pelo celular.'),
+('Requisitos del sistema', 'Requisitos do sistema'),
 ('<dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd>', '<dt>Sistema</dt><dd>Windows 10 ou 11 de 64 bits</dd>'),
 ('<dt>Procesador</dt><dd>x64 de 4 núcleos o más recomendado; el cálculo usa varios núcleos a la vez</dd>', '<dt>Processador</dt><dd>x64 de 4 núcleos ou mais recomendado; o cálculo usa vários núcleos ao mesmo tempo</dd>'),
 ('<dt>Memoria</dt><dd>4 GB mínimo, 8 GB recomendado</dd>', '<dt>Memória</dt><dd>4 GB mínimo, 8 GB recomendado</dd>'),
@@ -351,7 +363,7 @@ P = [
 ('aria-label="Ampliar captura de escaleras"', 'aria-label="Ampliar a captura de escadas"'),
 ('aria-label="Ampliar vista 3D"', 'aria-label="Ampliar vista 3D"'),
 ('alt="Ventana Escaleras con una escalera en L con descanso: lista de corte, vista lateral y planta"', 'alt="Janela Escadas com uma escada em L com patamar: lista de corte, vista lateral e planta"'),
-('alt="Vista 3D de una escalera en L con descanso, baranda y revisión de encastre sin problemas"', 'alt="Vista 3D de uma escada em L com patamar, guarda-corpo e revisão de encaixe sem problemas"'),
+('alt="Vista 3D de una escalera en L con descanso"', 'alt="Vista 3D de uma escada em L com patamar"'),
 ('alt="Vista 3D de una escalera recta con baranda de pasamanos y parantes"', 'alt="Vista 3D de uma escada reta com guarda-corpo de corrimão e montantes"'),
 ('alt="Galería de modelos de escalera: recta, recta con descanso, en L y en U"', 'alt="Galeria de modelos de escada: reta, reta com patamar, em L e em U"'),
 ('alt="Vista 3D de un portón batiente de 2 hojas con travesaño doble y barrotes, entre dos paredes de ladrillo"', 'alt="Vista 3D de um portão de 2 folhas com travessa dupla e barras, entre duas paredes de tijolo"'),
@@ -412,14 +424,13 @@ P = [
 # Pie, barra móvil, flotante y diálogos
 ('<span>Desarrollado por GMSoftware, Santa Cruz de la Sierra, Bolivia</span>', '<span>Desenvolvido pela GMSoftware, Santa Cruz de la Sierra, Bolívia</span>'),
 ('<span>Ventas: +591 77626675</span>', '<span>Vendas: +591 77626675</span>'),
-('data-movil="Enviar la DEMO a mi PC"', 'data-movil="Enviar a DEMO para o meu PC"'),
 ('aria-label="Consultas por WhatsApp, asistente automático"', 'aria-label="Dúvidas pelo WhatsApp, assistente automático"'),
 ('</svg><span>Consultas</span></a>', '</svg><span>Dúvidas</span></a>'),
 ('aria-label="Detalle del módulo"', 'aria-label="Detalhe do módulo"'),
 ('aria-label="Cerrar">✕</button>', 'aria-label="Fechar">✕</button>'),
 ('aria-label="Captura ampliada"', 'aria-label="Captura ampliada"'),
 ('<button type="button" id="cerrar-visor">Cerrar</button>', '<button type="button" id="cerrar-visor">Fechar</button>'),
-('<h2 id="instalar-titulo">Tu descarga empezó</h2>', '<h2 id="instalar-titulo">Seu download começou</h2>'),
+('<h2 id="instalar-titulo">Instalá optiMAX desde el EXE</h2>', '<h2 id="instalar-titulo">Instale o optiMAX pelo EXE</h2>'),
 ('<p class="tenue">Para instalar, abrí el archivo descargado.</p>', '<p class="tenue">Para instalar, abra o arquivo baixado.</p>'),
 ('''<p class="instalar-aviso"><b>¿Windows muestra un aviso de seguridad?</b> Es un control habitual de Windows al instalar.
       Tocá «Más información» y después «Ejecutar de todas formas». optiMAX está
@@ -448,7 +459,7 @@ P = [
       o optiMAX é distribuído sem esse certificado. O instalador é o que a GMSoftware publica no seu repositório oficial no
       GitHub: baixe sempre em optimax.lat.</p></details>'''),
 ('<span>¿Dudas para instalar? Escribinos</span>', '<span>Dúvidas para instalar? Fale com a gente</span>'),
-('<span class="tenue">¿No empezó? <a id="descarga-otra" href="#">Descargalo de nuevo</a></span>', '<span class="tenue">Não começou? <a id="descarga-otra" href="#">Baixe de novo</a></span>'),
+('>¿No empezó? <a class="js-exe" data-origen="reintento">Descargalo de nuevo<', '>Não começou? <a class="js-exe" data-origen="reintento">Baixe de novo<'),
 ]
 for a, b in P:
     rep(a, b)
@@ -460,7 +471,7 @@ print("pt/index.html generado,", len(P), "pares")
 v = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", s, flags=re.S)
 textos = [t.strip() for t in re.sub(r"<[^>]+>", "\n", v).split("\n") if t.strip()]
 textos += re.findall(r'(?:alt|aria-label|placeholder|title|content)="([^"]*)"', v)
-esp = re.compile(r"\b(el|los|las|del|una|un|es|con|desde|hasta|tu|tus|pieza|piezas|plancha|planchas|también|y|ción|ciones)\b|ñ|¿|¡", re.I)
+esp = re.compile(r"\b(el|los|las|del|una|un|es|con|hasta|tu|tus|pieza|piezas|plancha|planchas|también|y|ción|ciones)\b|ñ|¿|¡", re.I)
 dudosos = [t for t in textos if esp.search(t) and t not in ("Español", "ES")
            and "Santa Cruz de la Sierra" not in t]
 for t in dudosos: print("  ¿sin traducir?", t[:120])

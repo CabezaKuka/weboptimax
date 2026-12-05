@@ -40,9 +40,8 @@ idb.textContent = CONFIG.idBinance;
 copiarTexto(document.getElementById("copiar-id"), idb, CONFIG.idBinance, document.getElementById("copiado-id"),
             T.idCopiado, T.idSeleccionado);
 
-// Descarga: arranca sola (enlace directo) y a la vez se abren los pasos de instalación
+// La guía de instalación se abre al elegir el EXE de GitHub.
 const instalar = document.getElementById("instalar");
-document.getElementById("descarga-otra").href = CONFIG.urlDescarga || "#descargar";
 document.querySelectorAll(".js-vt").forEach(vt => { if (CONFIG.virusTotal) vt.href = CONFIG.virusTotal; });  // sin URL queda como texto
 document.getElementById("cerrar-instalar").addEventListener("click", () => instalar.close());
 instalar.addEventListener("click", ev => { if (ev.target === instalar) instalar.close(); });
@@ -55,50 +54,37 @@ const esMovil = (() => {
     return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;   // iPad que se presenta como Mac
   } catch (e) { return false; }
 })();
-function avisoDescarga(a, texto) {
-  document.querySelectorAll(".js-mensaje-descarga").forEach(m => m.textContent = "");
-  const zona = a.closest("section") || document;
-  const m = zona.querySelector(".js-mensaje-descarga") || document.querySelector(".js-mensaje-descarga");
-  if (m) m.textContent = texto;
-}
-function compartirEnlace(a) {
-  const url = T.urlCompartir;   // enlace que se manda a sí mismo quien entra desde el celular
-  const listo = T.enlaceCopiado;
-  const copiar = () => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(() => avisoDescarga(a, listo))
-        .catch(() => avisoDescarga(a, T.abriEnlace + url));
-    } else avisoDescarga(a, T.abriEnlace + url);
-  };
+async function compartirEnlace() {
+  const aviso = document.getElementById("mensaje-compartir");
+  const enlace = document.getElementById("enlace-compartir");
+  const url = T.urlCompartir;
+  aviso.textContent = "";
+  enlace.hidden = true;
   if (navigator.share) {
-    navigator.share({title: "optiMAX DEMO", text: T.compartirTexto, url: url})
-      .catch(err => { if (!err || err.name !== "AbortError") copiar(); });
-  } else copiar();
+    try {
+      await navigator.share({title: "optiMAX DEMO", text: T.compartirTexto, url});
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    aviso.textContent = T.enlaceCopiado;
+  } catch {
+    aviso.textContent = T.abriEnlace;
+    enlace.href = url;
+    enlace.textContent = url;
+    enlace.hidden = false;
+  }
 }
 if (esMovil) {
+  document.querySelectorAll(".js-solo-movil").forEach(el => { el.hidden = false; });
+  document.querySelectorAll(".js-store, .js-opciones-windows").forEach(el => { el.hidden = true; });
   document.querySelectorAll(".js-descarga").forEach(a => {
-    a.textContent = a.dataset.movil || (a.classList.contains("boton-chico") ? T.enlaceCorto : T.enlaceLargo);
-    a.href = "#descargar";
-    a.addEventListener("click", ev => { ev.preventDefault(); compartirEnlace(a); });
+    a.textContent = T.enlacePC;
   });
-  document.querySelectorAll(".js-mensaje-descarga").forEach(m =>
-    m.textContent = T.soloPC);
 }
-document.querySelectorAll(".js-descarga").forEach(a => {
-  if (esMovil) return;
-  if (CONFIG.urlDescarga) {
-    a.href = CONFIG.urlDescarga;
-    a.addEventListener("click", () => setTimeout(() => { if (instalar.showModal && !instalar.open) instalar.showModal(); }, 150));
-    return;
-  }
-  a.addEventListener("click", ev => {
-    ev.preventDefault();
-    document.querySelectorAll(".js-mensaje-descarga").forEach(m => m.textContent = "");
-    const zona = a.closest("section") || document;
-    const m = zona.querySelector(".js-mensaje-descarga") || document.querySelector(".js-mensaje-descarga");
-    m.textContent = T.sinDescarga;
-  });
-});
 
 // Pestañas de forma de pago, en este orden: Tarjeta (solo informa: se paga desde el programa), ID de Binance, USDT BEP-20, QR del BNB
 // (en Bolivia abre la del QR; en otros países, la del ID de Binance)
@@ -197,10 +183,29 @@ document.getElementById("form-comprobante").addEventListener("submit", ev => {
 const conIdioma = datos => Object.assign({idioma: T.idioma}, datos || {});
 function evento(nombre, datos) { try { if (window.fbq) fbq("track", nombre, conIdioma(datos)); } catch (e) {} }
 function eventoPropio(nombre, datos) { try { if (window.fbq) fbq("trackCustom", nombre, conIdioma(datos)); } catch (e) {} }
-document.querySelectorAll(".js-descarga").forEach(a => a.addEventListener("click", () => {
-  if (esMovil) eventoPropio("EnlacePC", {content_name: "optiMAX DEMO"});   // celular: no es una descarga
-  else evento("Lead", {content_name: "optiMAX DEMO"});                     // PC: descarga real
+const productoPC = "optiMAX DEMO";
+document.querySelectorAll(".js-store").forEach(a => a.addEventListener("click", () => {
+  eventoPropio("ClicMicrosoftStore", {content_name: productoPC, origen: a.dataset.origen});
 }));
+document.querySelector(".js-compartir").addEventListener("click", () => {
+  eventoPropio("EnlacePC", {content_name: productoPC});
+  compartirEnlace();
+});
+document.querySelectorAll('a[href="/taller/"], a[data-taller]').forEach(a => a.addEventListener("click", () => {
+  eventoPropio("ClicOptiMAXTaller", {destino: a.dataset.taller || "pagina"});
+}));
+if (!esMovil && CONFIG.urlDescarga) {
+  document.querySelectorAll(".js-exe").forEach(a => {
+    a.href = CONFIG.urlDescarga;
+    a.hidden = false;
+    a.addEventListener("click", () => {
+      eventoPropio("ClicDescargaDirecta", {content_name: productoPC, origen: a.dataset.origen});
+      if (instalar.open) return;
+      evento("Lead", {content_name: productoPC});
+      if (instalar.showModal) instalar.showModal();
+    });
+  });
+}
 document.getElementById("abrir-wa").addEventListener("click", () =>
   evento("InitiateCheckout", formaPago === "qr" ? {content_name: "optiMAX PRO", value: 590, currency: "BOB"}
                                                 : {content_name: "optiMAX PRO", value: 49, currency: "USD"}));
@@ -305,9 +310,15 @@ document.querySelectorAll(".js-video-yt").forEach(b => b.addEventListener("click
     if (ids.includes(location.hash.slice(1))) history.replaceState(null, "", location.pathname + location.search);
     if (origen) { origen.focus({preventScroll: true}); origen = null; }
   });
-  dlg.querySelector(".md-descarga").addEventListener("click", () => {
+  dlg.querySelector(".md-descarga").addEventListener("click", ev => {
     eventoPropio("DescargaDesdeModulo", {modulo: ids[i].slice(2)});
-    if (!esMovil) dlg.close();
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    origen = null;
+    dlg.close();
+    if (location.hash !== "#descargar") location.hash = "descargar";
+    else document.getElementById("descargar").scrollIntoView();
+    document.getElementById("descarga-titulo").focus({preventScroll: true});
   });
   // Enlaces del menú (#f-foto, #f-letras…) abren el detalle de ese módulo
   const deHash = () => {
