@@ -303,7 +303,7 @@ body{background:
 .portada h1 .acento{background:linear-gradient(95deg,#ff7a2e,var(--rojo) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .etiqueta{display:inline-flex;align-items:center;gap:8px;font:600 .82rem/1 var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);border:1px solid var(--acero-3);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 12px;margin-bottom:20px}
 .etiqueta i{width:7px;height:7px;border-radius:50%;background:var(--rojo);box-shadow:0 0 10px var(--rojo);font-style:normal}
-.fondo-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;z-index:0;pointer-events:none}
+.fondo-portada,.foto-portada{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 .portada::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:
   linear-gradient(90deg,var(--acero) 22%,rgba(26,31,36,.78) 52%,rgba(26,31,36,.35)),
   linear-gradient(0deg,var(--acero),transparent 30%)}
@@ -574,11 +574,16 @@ body{background:
 .boton-linea:hover{background:#f7f8fa}
 .boton-rojo{box-shadow:0 8px 22px -10px rgba(227,18,11,.6)}
 /* Portada: video aclarado */
-.fondo-portada{opacity:.4;filter:grayscale(.15)}
+.fondo-portada,.foto-portada{opacity:.4;filter:grayscale(.15)}
+.fondo-portada:not(.reproduciendo){visibility:hidden}
 .portada::after{background:
   linear-gradient(90deg,var(--acero) 22%,rgba(243,245,247,.72) 50%,rgba(243,245,247,.15)),
   linear-gradient(0deg,var(--acero),transparent 30%)}
-@media (max-width:900px){.portada::after{background:linear-gradient(180deg,rgba(243,245,247,.62),var(--acero) 75%)}}
+@media (max-width:900px){
+  .fondo-portada{display:none}
+  .portada::after{background:linear-gradient(180deg,rgba(243,245,247,.62),var(--acero) 75%)}
+}
+@media (min-width:901px){.portada:has(.fondo-portada.reproduciendo) .foto-portada{visibility:hidden}}
 .etiqueta{background:#fff;border-color:var(--acero-3)}
 .paises svg{box-shadow:0 0 0 1px rgba(20,30,40,.15)}
 .chips-modulos li{background:#fff;border-color:var(--acero-3)}

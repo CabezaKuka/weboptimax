@@ -33,6 +33,7 @@ rep('<title>optiMAX: nesting, desarrollos de chapa y cortes para talleres metal√
 # ---------- Rutas (la p√°gina vive en /pt/) ----------
 for a in ('src="img/', 'href="img/', 'src="video/', 'poster="video/', 'href="fuentes/'):
     rep(a, a.replace('="', '="../'))
+s = re.sub(r'(?<=srcset=")[^"]+', lambda m: re.sub(r'(^|,\s*)(?=(?:img|video)/)', r'\1../', m[0]), s)
 rep('href="comun.css"', 'href="../comun.css"', 1)
 rep('src="comun.js"', 'src="../comun.js"', 1)
 rep('<a href="ayuda/">Ayuda</a>', '<a href="../ayuda/pt/">Ajuda</a>', 1)

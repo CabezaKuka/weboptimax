@@ -96,6 +96,10 @@ function elegirPago(forma) {
     document.getElementById("tab-" + f).setAttribute("aria-selected", String(f === forma));
     document.getElementById("panel-" + f).hidden = f !== forma;
   }
+  if (forma === "qr") {
+    const imagen = document.getElementById("img-qr-bnb");
+    if (!imagen.hasAttribute("src")) imagen.src = document.getElementById("bajar-qr").href;
+  }
   document.getElementById("mensaje-form").textContent = "";
   // Con tarjeta no hay comprobante que mandar: se esconde el formulario de WhatsApp (queda el chip de consultas)
   const manual = forma !== "tarjeta", f = document.getElementById("form-comprobante");
@@ -331,16 +335,20 @@ document.querySelectorAll(".js-video-yt").forEach(b => b.addEventListener("click
 })();
 
 // Videos: no se piden hasta que la página terminó de cargar (no compiten con la primera pantalla) y recién
-// cuando están cerca de verse. Con movimiento reducido, ahorro de datos o conexión 2G/3G el video de fondo
-// queda solo con su póster y el otro se reproduce a mano (con controles, sin descargarse antes).
+// cuando están cerca de verse. La portada móvil usa una imagen fija. Con movimiento reducido,
+// ahorro de datos o conexión 2G/3G se conserva el póster y el video del taller se reproduce a mano.
 (function () {
   const videos = document.querySelectorAll("video[data-src]");
   if (!videos.length) return;
   const con = navigator.connection || {};
   const manual = matchMedia("(prefers-reduced-motion: reduce)").matches || !!con.saveData || /^(slow-2g|2g|3g)$/.test(con.effectiveType || "");
+  const portadaMovil = matchMedia("(max-width: 900px)");
   const cargar = v => {
     if (!v.dataset.src) return;
-    if (manual && v.classList.contains("fondo-portada")) return;
+    if (v.classList.contains("fondo-portada")) {
+      if (manual || portadaMovil.matches) return;
+      v.addEventListener("playing", () => v.classList.add("reproduciendo"), {once: true});
+    }
     v.src = v.dataset.src; v.removeAttribute("data-src");
     if (manual) { v.controls = true; return; }
     const p = v.play(); if (p && p.catch) p.catch(() => {});

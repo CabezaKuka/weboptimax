@@ -26,14 +26,37 @@
 <link rel="stylesheet" href="../comun.css">
 <!-- Meta Pixel Code (optiMAX-WEB) -->
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
+(function () {
+  if (window.fbq) return;
+  function fbq() {
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
+  }
+  window.fbq = fbq;
+  if (!window._fbq) window._fbq = fbq;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+
+  // Encola desde el inicio. Un clic adelanta la descarga en visitas breves.
+  var solicitado = false;
+  function cargarPixel() {
+    if (solicitado) return;
+    solicitado = true;
+    clearTimeout(limite);
+    window.removeEventListener('click', cargarPixel, true);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
+  var limite = setTimeout(cargarPixel, 5500);
+  window.addEventListener('click', cargarPixel, true);
+  window.addEventListener('load', function () {
+    setTimeout(cargarPixel, Math.max(0, 4000 - performance.now()));
+  }, {once: true});
+})();
 // external_id: identificador anónimo por navegador (mejora la coincidencia de eventos en Meta)
 var oxEid = null;
 try {
@@ -75,7 +98,11 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
 
 <main id="inicio">
   <section class="portada">
-    <video class="fondo-portada" data-src="../video/plasma-corte.mp4" poster="../video/plasma-corte.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <picture aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../video/plasma-corte-movil.webp">
+      <img class="foto-portada" src="../video/plasma-corte.jpg" fetchpriority="high" alt="">
+    </picture>
+    <video class="fondo-portada" data-src="../video/plasma-corte.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="envoltura">
       <div>
         <div class="cabecera-portada">
@@ -116,22 +143,22 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
         <div class="mods-grupo">
           <div class="mods-cab"><span class="grupo-etq etq-cnc">Com a sua CNC</span><span>Peças para plasma, oxicorte ou laser, em DXF padrão</span></div>
           <ul class="mods-grid">
-          <li><button class="mod" type="button" data-mod="f-nesting" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-nesting.webp" width="1600" height="867" loading="lazy" alt="optiMAX com as peças distribuídas na chapa e o resumo de aproveitamento"><span class="mod-sello">Na DEMO</span></span><span class="mod-nombre">Nesting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Distribui seus DXF na chapa com o menor desperdício</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-desarrollos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-desarrollo.webp" width="1380" height="820" loading="lazy" alt="Janela Criar peça com a planificação de uma transição retangular para redonda"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Planificação de chapas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Derivações em T, curvas, cones, transições e helicoides</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-letras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-letras.webp" width="1600" height="867" loading="lazy" alt="Ferramenta Letras para placa com o texto optiMAX preparado para corte"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Letras e placas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Texto vazado na chapa, com pontes e o formato da placa</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-logos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-logo.webp" width="1600" height="867" loading="lazy" alt="Ferramenta Logo e imagem com o logotipo optiMAX traçado para corte"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Logos e imagens<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Do PNG ou JPG do cliente a uma peça para cortar</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-foto" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-foto-dxf.webp" width="1600" height="867" loading="lazy" alt="Janela Peça a partir de uma foto com o contorno de uma engrenagem e suas medidas"><span class="mod-sello">Detectar na DEMO</span></span><span class="mod-nombre">Foto para DXF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">O contorno medido de uma peça a partir de uma foto</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-costos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-presupuesto.webp" width="1200" height="709" loading="lazy" alt="Orçamento do trabalho com peças, metragem de corte, tempo estimado e preço total"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Custos e orçamento<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Metros de corte, tempo e custo de cada peça</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-nesting" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-nesting.webp" srcset="../img/cap-nesting-360.webp 360w, ../img/cap-nesting-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="optiMAX com as peças distribuídas na chapa e o resumo de aproveitamento"><span class="mod-sello">Na DEMO</span></span><span class="mod-nombre">Nesting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Distribui seus DXF na chapa com o menor desperdício</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-desarrollos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-desarrollo.webp" srcset="../img/cap-desarrollo-360.webp 360w, ../img/cap-desarrollo-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1380" height="820" loading="lazy" alt="Janela Criar peça com a planificação de uma transição retangular para redonda"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Planificação de chapas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Derivações em T, curvas, cones, transições e helicoides</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-letras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-letras.webp" srcset="../img/cap-letras-360.webp 360w, ../img/cap-letras-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="Ferramenta Letras para placa com o texto optiMAX preparado para corte"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Letras e placas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Texto vazado na chapa, com pontes e o formato da placa</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-logos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-logo.webp" srcset="../img/cap-logo-360.webp 360w, ../img/cap-logo-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="Ferramenta Logo e imagem com o logotipo optiMAX traçado para corte"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Logos e imagens<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Do PNG ou JPG do cliente a uma peça para cortar</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-foto" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-foto-dxf.webp" srcset="../img/cap-foto-dxf-360.webp 360w, ../img/cap-foto-dxf-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="Janela Peça a partir de uma foto com o contorno de uma engrenagem e suas medidas"><span class="mod-sello">Detectar na DEMO</span></span><span class="mod-nombre">Foto para DXF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">O contorno medido de uma peça a partir de uma foto</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-costos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-presupuesto.webp" srcset="../img/cap-presupuesto-360.webp 360w, ../img/cap-presupuesto-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1200" height="709" loading="lazy" alt="Orçamento do trabalho com peças, metragem de corte, tempo estimado e preço total"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Custos e orçamento<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Metros de corte, tempo e custo de cada peça</span></button></li>
           </ul>
         </div>
         <div class="mods-grupo sin-cnc">
           <div class="mods-cab"><span class="grupo-etq etq-sin">Sem CNC</span><span>Para a oficina que trabalha com serra, tesoura e máquina de solda</span></div>
           <ul class="mods-grid">
-          <li><button class="mod" type="button" data-mod="f-barras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-barras.webp" width="1600" height="867" loading="lazy" alt="Distribuição dos cortes por barra e resumo do aproveitamento"><span class="mod-sello">DEMO: 5 peças</span></span><span class="mod-nombre">Barras e tubos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Quantas barras comprar e como cortar cada uma</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-guillotina" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-guillotina.webp" width="1280" height="780" loading="lazy" alt="Janela da guilhotina com a distribuição das peças e os cortes numerados"><span class="mod-sello">DEMO: 5 peças</span></span><span class="mod-nombre">Guilhotina<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Cortes de lado a lado, numerados em ordem</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-rejas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-rejas.webp" width="1600" height="867" loading="lazy" alt="Janela Grades e portões com um portão de duas folhas e sua lista de corte"><span class="mod-sello">Grade na DEMO</span></span><span class="mod-nombre">Grades e portões<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Desenho, lista de corte e barras a comprar</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-escaleras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-escaleras.webp" width="1600" height="867" loading="lazy" alt=""><span class="mod-sello">Reta na DEMO</span></span><span class="mod-nombre">Escadas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Longarina, esquadros, degraus dobrados e guarda-corpo, com vista 3D</span></button></li>
-          <li><button class="mod" type="button" data-mod="f-tolvas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-tolvas.webp" width="1320" height="800" loading="lazy" alt=""><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Tremonhas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Da capacidade às chapas, aos pés e à lista de corte</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-barras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-barras.webp" srcset="../img/cap-barras-360.webp 360w, ../img/cap-barras-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="Distribuição dos cortes por barra e resumo do aproveitamento"><span class="mod-sello">DEMO: 5 peças</span></span><span class="mod-nombre">Barras e tubos<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Quantas barras comprar e como cortar cada uma</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-guillotina" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-guillotina.webp" srcset="../img/cap-guillotina-360.webp 360w, ../img/cap-guillotina-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1280" height="780" loading="lazy" alt="Janela da guilhotina com a distribuição das peças e os cortes numerados"><span class="mod-sello">DEMO: 5 peças</span></span><span class="mod-nombre">Guilhotina<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Cortes de lado a lado, numerados em ordem</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-rejas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-rejas.webp" srcset="../img/cap-rejas-360.webp 360w, ../img/cap-rejas-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt="Janela Grades e portões com um portão de duas folhas e sua lista de corte"><span class="mod-sello">Grade na DEMO</span></span><span class="mod-nombre">Grades e portões<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Desenho, lista de corte e barras a comprar</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-escaleras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-escaleras.webp" srcset="../img/cap-escaleras-360.webp 360w, ../img/cap-escaleras-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="867" loading="lazy" alt=""><span class="mod-sello">Reta na DEMO</span></span><span class="mod-nombre">Escadas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Longarina, esquadros, degraus dobrados e guarda-corpo, com vista 3D</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-tolvas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-tolvas.webp" srcset="../img/cap-tolvas-360.webp 360w, ../img/cap-tolvas-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1320" height="800" loading="lazy" alt=""><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Tremonhas<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Da capacidade às chapas, aos pés e à lista de corte</span></button></li>
           </ul>
         </div>
       </div>
@@ -486,7 +513,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
 
         <div class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
           <div class="qr-banco">
-            <img id="img-qr-bnb" src="../img/qr-bnb.jpg" width="640" height="1002" alt="QR de cobrança do Banco Nacional da Bolívia de 590 Bs, referente à licença optiMAX PRO">
+            <img id="img-qr-bnb" width="640" height="1002" loading="lazy" alt="QR de cobrança do Banco Nacional da Bolívia de 590 Bs, referente à licença optiMAX PRO">
             <div class="qr-banco-texto">
               <div class="pago-red"><span>QR do Banco Nacional da Bolívia</span><span>Valor: 590 Bs</span></div>
               <p class="tenue">Escaneie o QR com o app do seu banco ou carteira. O valor já está preenchido.</p>
