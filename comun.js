@@ -330,10 +330,28 @@ document.querySelectorAll(".js-video-yt").forEach(b => b.addEventListener("click
   deHash();
 })();
 
-// Videos: respetar movimiento reducido
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("video[autoplay]").forEach(v => { v.removeAttribute("autoplay"); v.pause(); if (!v.classList.contains("fondo-portada")) v.controls = true; });
-}
+// Videos: no se piden hasta que la página terminó de cargar (no compiten con la primera pantalla) y recién
+// cuando están cerca de verse. Con movimiento reducido, ahorro de datos o conexión 2G/3G el video de fondo
+// queda solo con su póster y el otro se reproduce a mano (con controles, sin descargarse antes).
+(function () {
+  const videos = document.querySelectorAll("video[data-src]");
+  if (!videos.length) return;
+  const con = navigator.connection || {};
+  const manual = matchMedia("(prefers-reduced-motion: reduce)").matches || !!con.saveData || /^(slow-2g|2g|3g)$/.test(con.effectiveType || "");
+  const cargar = v => {
+    if (!v.dataset.src) return;
+    if (manual && v.classList.contains("fondo-portada")) return;
+    v.src = v.dataset.src; v.removeAttribute("data-src");
+    if (manual) { v.controls = true; return; }
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  };
+  const iniciar = () => {
+    if (!("IntersectionObserver" in window)) { videos.forEach(cargar); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); cargar(e.target); } }), {rootMargin: "300px"});
+    videos.forEach(v => io.observe(v));
+  };
+  if (document.readyState === "complete") iniciar(); else addEventListener("load", iniciar);
+})();
 
 // Selector de idioma: guarda la elección (así la portada no vuelve a redirigir) y conserva ?codigo= y el #ancla
 document.querySelectorAll(".js-idioma").forEach(a => a.addEventListener("click", () => {
