@@ -31,7 +31,7 @@ rep('<title>optiMAX: nesting, desarrollos de chapa y cortes para talleres metal�
     '<title>optiMAX: nesting, planificação de chapas e cortes para serralherias e metalúrgicas</title>', 1)
 
 # ---------- Rutas (la página vive en /pt/) ----------
-for a in ('src="img/', 'href="img/', 'src="video/', 'poster="video/'):
+for a in ('src="img/', 'href="img/', 'src="video/', 'poster="video/', 'href="fuentes/'):
     rep(a, a.replace('="', '="../'))
 rep('href="comun.css"', 'href="../comun.css"', 1)
 rep('src="comun.js"', 'src="../comun.js"', 1)

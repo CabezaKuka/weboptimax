@@ -1,3 +1,10 @@
+/* Fuentes propias (Saira Condensed y Barlow, licencia SIL OFL en fuentes/): antes se pedían a Google Fonts */
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/saira-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fuentes/saira-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fuentes/saira-condensed-800.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fuentes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fuentes/barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fuentes/barlow-600.woff2) format("woff2")}
 /* Concepto: chapa de acero bajo la luz del plasma. Fondo acero azulado, rojo de la marca solo para acciones,
    blanco caliente del arco para lo que importa. Marcas de registro de plancha como único ornamento. */
 :root{
