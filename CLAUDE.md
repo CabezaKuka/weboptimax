@@ -73,5 +73,6 @@ Antes de cada cambio grande en producción, crear una rama marcador sobre `main`
 - Pixel de Meta (`fbq`), con los eventos personalizados `VerVideo`, `VerModulo` (al abrir o pasar de módulo en el detalle de Funciones) y `DescargaDesdeModulo` (botón de descarga dentro del detalle).
 - Funciones: tarjetas `.mod` (data-mod = id del artículo) que abren el diálogo `#mod-detalle`; el contenido de cada módulo son los `<article class="hub-panel">` guardados en `.mod-fuente`. Los enlaces `#f-…` del menú abren el detalle de ese módulo.
 - Lógica de descarga (`.js-descarga`) y de pago (pestañas, QR, mensaje de WhatsApp), en `comun.js`.
+- Videos (`plasma-corte.mp4` de fondo y `plasma-chispas.mp4`): llevan `data-src` y sin `src` ni `autoplay`; `comun.js` les pone el `src` y los reproduce recién después del evento `load` y cuando están cerca de verse (no en 2G/3G, ahorro de datos ni movimiento reducido). Así no compiten con la primera pantalla (en móvil lenta el LCP era de 6 s). Están comprimidos a 854×480 (469 KB y 202 KB); si se reemplazan, mantener el peso bajo.
 - Precio en Bs para visitantes de Bolivia (detección por zona horaria; `.js-precio-pro`).
 - Para probar en local hace falta un servidor (`python -m http.server 8000`): abierto como archivo, el video de YouTube da error 153.
