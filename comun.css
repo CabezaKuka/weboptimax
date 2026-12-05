@@ -581,7 +581,7 @@ body{background:
   linear-gradient(0deg,var(--acero),transparent 30%)}
 @media (max-width:900px){
   .fondo-portada{display:none}
-  .portada::after{background:linear-gradient(180deg,rgba(243,245,247,.62),var(--acero) 75%)}
+  .portada::after{background:linear-gradient(180deg,rgba(243,245,247,.25),var(--acero) 75%)}
 }
 @media (min-width:901px){.portada:has(.fondo-portada.reproduciendo) .foto-portada{visibility:hidden}}
 .etiqueta{background:#fff;border-color:var(--acero-3)}
