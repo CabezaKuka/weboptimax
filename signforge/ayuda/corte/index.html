@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisar el corte · Ayuda de SignForge</title>
 <link rel="canonical" href="https://optimax.lat/signforge/ayuda/corte/">
 <link rel="stylesheet" href="../ayuda.css">
+</head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header>
   <a href="../index.html" aria-label="Inicio de la ayuda de SignForge">
-    <img src="../signforge.png" alt="SignForge" width="120" height="59">
+    <img src="../signforge.png" alt="SignForge" width="110" height="62">
   </a>
-  <span>Manual de SignForge</span>
+  <span>Ayuda</span>
+  <a class="activar" href="../activacion/index.html">Activar Pro</a>
 </header>
 <div class="manual">
   <nav class="temas" aria-label="Temas del manual"><a href="../index.html">Inicio</a>
@@ -22,27 +25,39 @@
 <a href="../activacion/index.html">Activar Pro</a></nav>
   <main id="contenido">
     <h1>Revisar el corte</h1>
-    <nav class="indice" aria-label="En esta página"><ul><li><a href="#islas">Islas sin unir</a></li>
+<nav class="indice" aria-label="En esta página"><p>En esta página</p><ul><li><a href="#islas">Islas sin unir</a></li>
 <li><a href="#puentes">Puentes automáticos y manuales</a></li>
 <li><a href="#zonas-angostas">Zonas angostas</a></li>
 <li><a href="#fuera-de-la-chapa">Elementos fuera de la chapa</a></li>
 <li><a href="#perforaciones">Perforaciones y distancias</a></li>
 <li><a href="#perforaciones-superpuestas">Perforaciones unidas a un calado</a></li></ul></nav>
-    <p>Abrí <strong>Revisar corte</strong> para ver los contornos, puentes y avisos. <strong>Ir a la zona</strong> centra un problema en el lienzo y recorre sus zonas si hay varias. <strong>Cómo resolverlo</strong> abre el tema del bloqueo. Volvé a <strong>Diseño</strong> para editar.</p>
+<p>Abrí <strong>Revisar corte</strong> para ver los contornos, puentes y avisos. <strong>Ir a la zona</strong> centra un problema en el lienzo y recorre sus zonas si hay varias. <strong>Cómo resolverlo</strong> abre el tema del bloqueo. Volvé a <strong>Diseño</strong> para editar.</p>
+<section class="seccion" aria-labelledby="islas">
 <h2 id="islas">Islas sin unir</h2>
 <p>Una isla es una parte de chapa que queda separada al cortar. Puede aparecer en el centro de una <strong>O</strong>, en los huecos de una <strong>B</strong> o un <strong>8</strong>, o dentro de un gráfico. SignForge bloquea la exportación si quedan islas sin unir.</p>
 <ol><li>Usá <strong>Ir a la zona</strong> para ver qué parte queda suelta.</li><li>Probá <strong>Corregir</strong> o activá <strong>Puentes automáticos</strong>. Si hace falta, aumentá el ancho de puente o probá <strong>2 por isla</strong>.</li><li>Si necesitás unir dos puntos concretos, agregá <a href="../corte/index.html#puentes">un puente manual</a>.</li><li>Regenerá y volvé a la vista de corte para comprobar que la chapa queda conectada.</li></ol>
+</section>
+<section class="seccion" aria-labelledby="puentes">
 <h2 id="puentes">Puentes automáticos y manuales</h2>
 <p>Los puentes son franjas de chapa que se conservan para unir partes del diseño. El ancho se ajusta en milímetros en <strong>Ajustes de corte</strong>. Elegí Automático, 1 o 2 por isla según el resultado.</p>
 <p>Para agregar uno a mano, entrá en <strong>Diseño</strong>, activá <strong>Editar puentes en el lienzo</strong> y arrastrá de chapa a chapa cruzando el hueco. Podés moverlo con sus puntos o usar <strong>Quitar puente seleccionado</strong>. Si es inválido, revisá que ambos extremos se apoyen en chapa y regenerá.</p>
+</section>
+<section class="seccion" aria-labelledby="zonas-angostas">
 <h2 id="zonas-angostas">Zonas angostas</h2>
 <p>Activá <strong>Marcar zonas</strong>. Si el aviso es de chapa angosta, revisá la separación entre letras, el ancho de puentes y la distancia al borde. Si es de calado angosto, revisá el tamaño de la abertura y el detalle del gráfico. Contrastá el resultado con el espesor y el proceso de tu taller.</p>
+</section>
+<section class="seccion" aria-labelledby="fuera-de-la-chapa">
 <h2 id="fuera-de-la-chapa">Elementos fuera de la chapa</h2>
 <p>Volvé a <strong>Diseño</strong> y mové, achicá o girá el elemento hasta que quede dentro. Si el proyecto admite mayor tamaño, ajustá las medidas de la chapa. El corte se bloquea mientras haya geometría que sobresale.</p>
+</section>
+<section class="seccion" aria-labelledby="perforaciones">
 <h2 id="perforaciones">Perforaciones y distancias</h2>
 <p>Seleccioná <strong>Chapa</strong> y abrí <strong>Perforaciones de fijación</strong>. Revisá el diámetro y la distancia a los calados. Si un agujero es demasiado chico, ajustalo según el tornillo y el equipo de corte.</p>
+</section>
+<section class="seccion" aria-labelledby="perforaciones-superpuestas">
 <h2 id="perforaciones-superpuestas">Perforaciones unidas a un calado</h2>
 <p>Cuando un agujero se une a un calado, pierde su contorno independiente. Reducí el diámetro si el montaje lo permite, mové el elemento que invade el agujero o ajustá la chapa. Regenerá y verificá que la perforación aparezca separada otra vez.</p>
+</section>
   </main>
 </div>
 </body>

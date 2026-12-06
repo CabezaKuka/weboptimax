@@ -1,17 +1,20 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guardar y exportar · Ayuda de SignForge</title>
 <link rel="canonical" href="https://optimax.lat/signforge/ayuda/exportar/">
 <link rel="stylesheet" href="../ayuda.css">
+</head>
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header>
   <a href="../index.html" aria-label="Inicio de la ayuda de SignForge">
-    <img src="../signforge.png" alt="SignForge" width="120" height="59">
+    <img src="../signforge.png" alt="SignForge" width="110" height="62">
   </a>
-  <span>Manual de SignForge</span>
+  <span>Ayuda</span>
+  <a class="activar" href="../activacion/index.html">Activar Pro</a>
 </header>
 <div class="manual">
   <nav class="temas" aria-label="Temas del manual"><a href="../index.html">Inicio</a>
@@ -22,17 +25,23 @@
 <a href="../activacion/index.html">Activar Pro</a></nav>
   <main id="contenido">
     <h1>Guardar y exportar</h1>
-    <nav class="indice" aria-label="En esta página"><ul><li><a href="#proyecto">Guardar el proyecto editable</a></li>
+<nav class="indice" aria-label="En esta página"><p>En esta página</p><ul><li><a href="#proyecto">Guardar el proyecto editable</a></li>
 <li><a href="#formatos">Elegir el formato de corte</a></li>
 <li><a href="#cam">Comprobar el resultado en el CAM</a></li></ul></nav>
-    <h2 id="proyecto">Guardar el proyecto editable</h2>
+<section class="seccion" aria-labelledby="proyecto">
+<h2 id="proyecto">Guardar el proyecto editable</h2>
 <p>Usá <strong>Archivo → Guardar</strong> para conservar el proyecto <strong>.sfg</strong>, con sus textos, medidas, gráficos y capas. Usá <strong>Guardar como…</strong> para hacer una copia con otro nombre. El <strong>.sfg</strong> se abre en SignForge para seguir editando.</p>
+</section>
+<section class="seccion" aria-labelledby="formatos">
 <h2 id="formatos">Elegir el formato de corte</h2>
 <p>Usá el selector junto a <strong>Exportar…</strong>.</p>
 <ul><li><strong>DXF R12</strong> para CAM que trabajan con la versión clásica. Elegí milímetros al importarlo.</li><li><strong>DXF R2010</strong> si tu CAM admite esa versión. El DXF declara milímetros.</li><li><strong>SVG</strong> para programas que importan SVG. El tamaño está declarado en milímetros.</li></ul>
 <p>Si la exportación está bloqueada, revisá <a href="../corte/index.html">los avisos de corte</a>. Si se agotó el cupo gratuito, consultá <a href="../activacion/index.html">cómo activar Pro</a>.</p>
+</section>
+<section class="seccion" aria-labelledby="cam">
 <h2 id="cam">Comprobar el resultado en el CAM</h2>
 <ol><li>Importá el archivo y medí el ancho y alto en el CAM. Confirmá que coincidan con SignForge.</li><li>Revisá que los contornos estén cerrados y que las perforaciones y puentes se vean como esperabas.</li><li>Confirmá que el CAM corte las aberturas interiores antes del perímetro. Si reordena las trayectorias, revisá su simulación.</li><li>Ajustá en el CAM los parámetros de máquina, la compensación de corte y las entradas. Hacé una prueba antes del trabajo definitivo.</li></ol>
+</section>
   </main>
 </div>
 </body>
