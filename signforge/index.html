@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SignForge: diseñá carteles y preparás el archivo de corte DXF o SVG, para Windows</title>
+<meta name="description" content="SignForge para Windows: diseñá carteles calados y en relieve, ajustá el texto a las medidas, agregá tu logo, revisá puentes y perforaciones y exportá a DXF R12, DXF R2010 o SVG. Demo gratis.">
+<meta property="og:title" content="SignForge: carteles personalizados y archivo de corte">
+<meta property="og:description" content="Elegí una plantilla, ajustá el texto a las medidas del trabajo, agregá tu logo y revisá los puentes y las perforaciones antes de exportar a DXF o SVG.">
+<meta property="og:image" content="https://optimax.lat/signforge/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://optimax.lat/signforge/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://optimax.lat/signforge/">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<link rel="preload" href="../fuentes/saira-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun.css">
+<style>
+.sf .barra .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.sf .marca-logo{display:block;background:#fff;border-radius:6px;padding:4px 9px;height:34px;width:auto}
+.sf-eyebrow{font:700 .8rem/1.2 var(--f-texto);text-transform:uppercase;letter-spacing:.14em;color:var(--rojo)}
+.sf-portada{padding-block:clamp(28px,5vw,64px) clamp(36px,5vw,64px)}
+.sf-portada .envoltura{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(20px,4vw,48px);align-items:center}
+.sf-portada h1{font-size:clamp(2.7rem,6.4vw,4.6rem);margin:10px 0 16px}
+.sf-portada p.lead{font-size:1.12rem;color:var(--tenue);max-width:46ch}
+.sf-acciones{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 18px}
+.sf-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.sf-chips li{font-size:.88rem;color:var(--tenue);border:1px solid var(--linea);border-radius:999px;padding:4px 12px;background:var(--acero-2)}
+.sf-shot{margin:0;border-radius:12px;overflow:hidden;box-shadow:var(--sombra);background:var(--acero-2);border:1px solid var(--acero-3);position:relative}
+.sf-shot img{width:100%;height:auto;display:block}
+.sf-shot figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600;color:#1a1f24}
+.sf-funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sf-f{background:var(--acero-2);border:1px solid var(--acero-3);border-top:4px solid var(--rojo);border-radius:12px;padding:20px;box-shadow:var(--sombra)}
+.sf-f h3{font-size:1.45rem;margin-bottom:8px}
+.sf-f p{color:var(--tenue);font-size:.98rem}
+.sf-galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sf-galeria .sf-shot img{aspect-ratio:16/9;object-fit:cover}
+.sf-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.sf-revision{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
+.sf-revision ul{margin:14px 0 0;padding-left:20px;line-height:1.75;color:var(--tenue)}
+.sf-revision ul strong{color:var(--texto)}
+.sf-tabla{width:100%;max-width:900px;margin-inline:auto;border-collapse:collapse;background:var(--acero-2);border-radius:12px;overflow:hidden;box-shadow:var(--sombra)}
+.sf-tabla th,.sf-tabla td{padding:12px 16px;border-bottom:1px solid var(--acero-3);text-align:left;vertical-align:top}
+.sf-tabla thead th{font:700 1.15rem var(--f-titulo);background:var(--acero-3)}
+.sf-tabla td:not(:first-child),.sf-tabla th:not(:first-child){text-align:center;width:26%}
+.sf-si{color:var(--ok);font-weight:700}
+.sf-nota{font-size:.92rem;color:var(--tenue);text-align:center;margin-top:18px}
+.sf-compra{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;max-width:1000px;margin:36px auto 0;background:var(--acero-2);border:2px solid var(--rojo);border-radius:14px;padding:clamp(18px,3vw,30px);box-shadow:var(--sombra)}
+.sf-compra h3{font-size:1.9rem;margin:6px 0 10px}
+.sf-compra p{color:var(--tenue)}
+.sf-compra ul{margin:12px 0 0;padding-left:20px;line-height:1.75}
+.sf-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:paso;padding:0;margin:0;list-style:none}
+.sf-pasos li{background:var(--acero-2);border:1px solid var(--acero-3);border-radius:12px;padding:20px 20px 20px 64px;position:relative}
+.sf-pasos li::before{counter-increment:paso;content:counter(paso);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--rojo);color:#fff;font:700 1.1rem/32px var(--f-titulo);text-align:center}
+.sf-pasos h3{font-size:1.3rem;margin-bottom:6px}
+.sf-pasos p{color:var(--tenue)}
+.sf-preg{max-width:820px}
+.sf-preg details{border-bottom:1px solid var(--acero-3);padding:16px 0}
+.sf-preg summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+.sf-preg details p{margin-top:10px;color:var(--tenue)}
+.sf-final{text-align:center}
+.sf-final h2{margin-bottom:12px}
+.sf-final .sf-acciones{justify-content:center}
+.sf-barra-cel{display:none}
+@media (max-width:1000px){.sf-funcs{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  .sf-portada .envoltura,.sf-revision,.sf-compra,.sf-pasos,.sf-dos{grid-template-columns:1fr}
+  .sf-portada .sf-shot{order:-1}
+  .sf-funcs,.sf-galeria{grid-template-columns:1fr}
+  .sf-tabla th,.sf-tabla td{padding:10px 8px;font-size:.92rem}
+  .sf-shot figcaption{font-size:.78rem;padding:4px 10px;left:8px;bottom:8px}
+  .sf-barra-cel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(26,31,36,.96);border-top:1px solid var(--acero-3);backdrop-filter:blur(8px)}
+  .sf-barra-cel .boton{flex:1;padding:12px 10px}
+  body.sf{padding-bottom:76px}
+}
+@media (max-width:560px){.sf .barra nav{display:none}}
+</style>
+<!-- Meta Pixel Code (optiMAX-WEB) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+// external_id: el mismo identificador anónimo por navegador que optimax.lat
+var oxEid = null;
+try {
+  oxEid = localStorage.getItem('ox_eid');
+  if (!oxEid) {
+    oxEid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    localStorage.setItem('ox_eid', oxEid);
+  }
+} catch (e) { oxEid = null; }
+fbq('init', '4773464836310644', oxEid ? {external_id: oxEid} : {});
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body class="sf">
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></noscript>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="SignForge, inicio"><img class="marca-logo" src="img/logo-signforge-200.webp" alt="SignForge" width="200" height="48"></a>
+    <nav aria-label="Secciones">
+      <a href="#funciones">Funciones</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#revision">Revisión</a>
+      <a href="#precios">Demo y Pro</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="boton boton-rojo boton-chico js-descarga-sf" href="#descargar">Descargar demo</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="sf-portada">
+    <div class="envoltura">
+      <div>
+        <p class="sf-eyebrow">Para Windows · Corte CNC</p>
+        <h1>Diseñá carteles y prepará el archivo de corte</h1>
+        <p class="lead">Diseñá carteles personalizados y prepará el archivo de corte. Elegí una plantilla, ajustá el texto a las medidas del trabajo, agregá tu logo y revisá los puentes y las perforaciones antes de exportar a DXF o SVG.</p>
+        <div class="sf-acciones">
+          <a class="boton boton-rojo js-descarga-sf" href="#descargar">Descargar demo</a>
+          <a class="boton boton-linea" href="#ejemplos">Ver ejemplos</a>
+          <a class="boton boton-linea" href="#precios" data-evento="SignForgeVerPro">Comprar SignForge Pro</a>
+        </div>
+        <ul class="sf-chips">
+          <li>Demo gratis</li>
+          <li>DXF R12, DXF R2010 y SVG</li>
+          <li>Pago único por PC</li>
+          <li>Sin conexión una vez activada</li>
+        </ul>
+      </div>
+      <figure class="sf-shot"><img src="img/pantalla.webp" width="1600" height="867" fetchpriority="high" alt="Pantalla de SignForge con un cartel con la palabra SERRANO y EST. 1998, con marco de arco escalonado y dos perforaciones de fijación"><figcaption>Un cartel listo para cortar, en milímetros</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="seccion" id="funciones">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Todo lo que necesitás para llegar al archivo de corte</h2>
+        <p>Del diseño al DXF o SVG en un solo programa, con las medidas reales del trabajo y sin sorpresas en la mesa de corte.</p>
+      </div>
+      <div class="sf-funcs">
+        <article class="sf-f"><h3>18 plantillas editables</h3><p>Creá carteles familiares, números de casa, monogramas, placas para comercios, carteles de campo, marcadores de jardín y medallones de golf. Podés editar o quitar el adorno de la plantilla.</p></article>
+        <article class="sf-f"><h3>Carteles calados y en relieve</h3><p>Elegí la composición y cambiá el marco exterior con un selector visual de 13 formas, entre ellas rectángulos, óvalos, arcos y escudos.</p></article>
+        <article class="sf-f"><h3>Texto a medida</h3><p>Usá una fuente distinta para cada línea. Ajustá la altura real de las mayúsculas en milímetros, el espaciado y la escala. Incluye kerning y ligaduras en las fuentes compatibles.</p></article>
+        <article class="sf-f"><h3>Logos PNG y pictogramas</h3><p>Importá varios PNG y convertilos en siluetas de corte. Ajustá la máscara, el suavizado y la limpieza de detalles chicos. También podés insertar 45 pictogramas vectoriales organizados por categoría.</p></article>
+        <article class="sf-f"><h3>Edición visual y capas</h3><p>Mové, escalá y girá cada elemento o un grupo completo desde el lienzo. Alineá y distribuí objetos, ordená las capas, renombrá, ocultá o bloqueá elementos. Incluye reglas en milímetros, grilla, guías de alineación, copiar, duplicar, deshacer y rehacer.</p></article>
+        <article class="sf-f"><h3>Puentes y perforaciones</h3><p>Generá puentes automáticos, elegí uno o dos por isla y ajustá el ancho. También podés dibujar y editar puentes manualmente. Configurá la cantidad de perforaciones de fijación y el diámetro de cada una.</p></article>
+        <article class="sf-f"><h3>Revisión antes de cortar</h3><p>Inspeccioná contornos, puentes y perforaciones en Vista de corte. Los avisos te llevan a zonas angostas, agujeros problemáticos o islas. SignForge propone correcciones y bloquea la exportación cuando quedan islas sin unir, elementos fuera del área de diseño o perforaciones unidas a un calado.</p></article>
+        <article class="sf-f"><h3>Proyectos editables y archivos de corte</h3><p>Guardá textos, medidas, capas y gráficos dentro del proyecto .sfg. Exportá contornos cerrados en DXF R12, DXF R2010 o SVG. En DXF, los contornos interiores se escriben antes del perímetro exterior.</p></article>
+        <article class="sf-f"><h3>Ayuda integrada</h3><p>Abrí el manual desde Ayuda o usá F1 para consultar el tema correspondiente. El instalador incluye una copia para usar sin conexión.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="ejemplos">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Ejemplos hechos con SignForge</h2>
+        <p>Carteles de campo, de comercio, de familia, señalética y logos propios. Cada uno con su marco, sus puentes y sus perforaciones de fijación.</p>
+      </div>
+      <div class="sf-galeria">
+        <figure class="sf-shot"><img src="img/estancia.webp" width="1600" height="867" loading="lazy" alt="Cartel con el logotipo signFORGE y la leyenda EST. 2025 con marco de arco escalonado"><figcaption>Tu logo, convertido en silueta de corte</figcaption></figure>
+        <figure class="sf-shot"><img src="img/refugio.webp" width="1600" height="867" loading="lazy" alt="Cartel EL REFUGIO ESTANCIA FAMILIAR con arco arriba y cuatro pinos"><figcaption>Carteles de campo</figcaption></figure>
+        <figure class="sf-shot"><img src="img/cafe.webp" width="1600" height="867" loading="lazy" alt="Cartel de café con una taza, vapor y la palabra CAFÉ"><figcaption>Placas para comercios</figcaption></figure>
+        <figure class="sf-shot"><img src="img/banos.webp" width="1600" height="867" loading="lazy" alt="Pictograma de baño de mujer dentro de un círculo"><figcaption>Pictogramas vectoriales</figcaption></figure>
+        <figure class="sf-shot"><img src="img/wifi.webp" width="1600" height="867" loading="lazy" alt="Cartel WIFI con el símbolo de señal dentro de un círculo"><figcaption>Marcos de 13 formas</figcaption></figure>
+        <figure class="sf-shot"><img src="img/logo.webp" width="1600" height="867" loading="lazy" alt="Logotipo signFORGE importado y centrado sobre un cartel con SANTA CRUZ"><figcaption>Texto y logo, en capas</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="revision">
+    <div class="envoltura">
+      <div class="sf-revision">
+        <div>
+          <p class="sf-eyebrow">Revisión antes de cortar</p>
+          <h2>Mirá el corte antes de gastar la chapa</h2>
+          <p class="tenue" style="margin-top:12px">La Vista de corte muestra los contornos, los puentes y las perforaciones tal como van a salir. Los avisos te llevan directo a la zona del problema.</p>
+          <ul>
+            <li><strong>Zonas angostas</strong>, agujeros problemáticos e islas sin unir.</li>
+            <li><strong>Correcciones propuestas</strong> por SignForge.</li>
+            <li><strong>Exportación bloqueada</strong> si quedan islas sin unir, elementos fuera del área de diseño o perforaciones unidas a un calado.</li>
+          </ul>
+          <div class="sf-acciones"><a class="boton boton-rojo js-descarga-sf" href="#descargar">Probar la demo</a></div>
+        </div>
+        <figure class="sf-shot"><img src="img/vista-corte.webp" width="1600" height="867" loading="lazy" alt="Vista de corte de SignForge con los contornos, los puentes en verde y los avisos de zonas angostas"><figcaption>Vista de corte con puentes y avisos</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="precios">
+    <div class="envoltura">
+      <div class="intro" style="margin-inline:auto;text-align:center">
+        <p class="sf-eyebrow">Demo y Pro</p>
+        <h2>Probala gratis. Exportá sin límite con Pro.</h2>
+        <p>Con la demo creás, editás, guardás y reabrís proyectos sin vencimiento, y exportás hasta 3 diseños distintos.</p>
+      </div>
+      <table class="sf-tabla">
+        <thead><tr><th></th><th>Demo</th><th>SignForge Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Crear, editar, guardar y reabrir proyectos</td><td class="sf-si">Sí</td><td class="sf-si">Sí</td></tr>
+          <tr><td>Exportar en DXF R12, DXF R2010 y SVG</td><td>Hasta 3 diseños distintos</td><td class="sf-si">Sin límite de diseños</td></tr>
+          <tr><td>Volver a exportar un diseño en otro formato</td><td>Sí, usa el mismo cupo</td><td class="sf-si">Sí</td></tr>
+          <tr><td>Licencia</td><td>Gratis</td><td>Pago único por PC, con uso sin conexión una vez activada</td></tr>
+        </tbody>
+      </table>
+      <div class="sf-compra" id="comprar">
+        <div>
+          <p class="sf-eyebrow">SignForge Pro</p>
+          <h3>Comprala desde el programa</h3>
+          <p>En la demo tocá <strong>Demo · Comprar Pro</strong>, escribí tu nombre o empresa y elegí <strong>Comprar con tarjeta</strong>. Vas a ver el importe antes de pagar y, cuando se confirma el pago, SignForge se activa solo en esa PC.</p>
+          <ul>
+            <li>Pago con Visa o Mastercard.</li>
+            <li>Licencia de pago único para la PC.</li>
+            <li>Después de activarla, editás y exportás sin conexión.</li>
+          </ul>
+          <div class="sf-acciones"><a class="boton boton-rojo js-descarga-sf" href="#descargar">Descargar demo</a><a class="boton boton-linea js-consultas-sf" href="#consulta" target="_blank" rel="noopener">Hacer una consulta</a></div>
+        </div>
+        <figure class="sf-shot"><img src="img/activar.webp" width="1600" height="867" loading="lazy" alt="Ventana Activá SignForge Pro con el código de la PC, el pago con tarjeta y el campo para pegar una clave"><figcaption>Activar Pro desde el programa</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="descargar">
+    <div class="envoltura">
+      <div class="intro"><h2>Empezá en tres pasos</h2></div>
+      <ol class="sf-pasos">
+        <li><h3>Elegí una plantilla</h3><p>Partí de un cartel familiar, un número de casa, un monograma o una placa, y cambiá el marco exterior.</p></li>
+        <li><h3>Ajustá a tu trabajo</h3><p>Escribí el texto, elegí las fuentes, poné las medidas en milímetros y sumá tu logo o un pictograma.</p></li>
+        <li><h3>Revisá y exportá</h3><p>Controlá los puentes y las perforaciones en Vista de corte y exportá a DXF R12, DXF R2010 o SVG.</p></li>
+      </ol>
+      <div class="sf-acciones" style="justify-content:center;margin-top:28px"><a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo para Windows</a></div>
+      <p class="sf-nota">Para Windows. Los proyectos se guardan como archivos .sfg y se abren con SignForge.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <div class="envoltura sf-preg">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Cuánto puedo hacer con la demo?</summary><p>Podés crear, editar, guardar y reabrir proyectos, y exportar hasta 3 diseños distintos. Volver a exportar el mismo diseño en otro formato usa el mismo cupo.</p></details>
+      <details><summary>¿En qué formatos exporta?</summary><p>DXF R12, DXF R2010 y SVG, con contornos cerrados. En DXF, los contornos interiores se escriben antes del perímetro exterior.</p></details>
+      <details><summary>¿Por qué no me deja exportar?</summary><p>SignForge bloquea la exportación cuando quedan islas sin unir, elementos fuera del área de diseño o perforaciones unidas a un calado. Los avisos te llevan a la zona y proponen correcciones.</p></details>
+      <details><summary>¿Cómo funciona la licencia Pro?</summary><p>Es un pago único por PC. Se compra con tarjeta desde el programa y, una vez activada, se usa sin conexión.</p></details>
+      <details><summary>¿Puedo usar mi logo?</summary><p>Sí. Importás uno o varios PNG y se convierten en siluetas de corte, con ajuste de máscara, suavizado y limpieza de detalles chicos. También hay 45 pictogramas vectoriales.</p></details>
+      <details><summary>¿Hay manual?</summary><p>Sí. Se abre desde Ayuda o con F1, en el tema que estás usando. El instalador incluye una copia para usar sin conexión y también está en <a href="ayuda/">optimax.lat/signforge/ayuda</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="seccion sf-final">
+    <div class="envoltura">
+      <h2>Tu próximo cartel, listo para cortar</h2>
+      <p class="tenue">Descargá la demo, probala con tu propio logo y exportá tus primeros tres diseños gratis.</p>
+      <div class="sf-acciones">
+        <a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo</a>
+        <a class="boton boton-linea" href="#precios">Comprar SignForge Pro</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="sf-barra-cel">
+  <a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo</a>
+  <a class="boton boton-linea" href="#precios">Comprar Pro</a>
+</div>
+
+<footer>
+  <div class="envoltura">
+    <img src="../img/logo-oscuro.webp" alt="optiMAX" width="66" height="22">
+    <span>SignForge · Desarrollado por GMSoftware, Santa Cruz de la Sierra, Bolivia</span>
+    <span>Ventas: +591 77626675 · Consultas: +591 78516826</span>
+    <a href="ayuda/">Ayuda</a>
+    <a href="privacidad/">Política de privacidad</a>
+    <a href="../">optiMAX para Windows</a>
+  </div>
+</footer>
+
+<script>
+// Configuración: cuando el instalador de SignForge esté publicado, poner acá su dirección.
+// Mientras esté vacía, «Descargar demo» abre WhatsApp para pedir el instalador.
+var SF_URL_DESCARGA = "";
+var SF_WHATSAPP = "59178516826";
+(function () {
+  function evento(nombre, datos) {
+    try { if (window.fbq) fbq("trackCustom", nombre, Object.assign({ idioma: "es", pagina: "signforge" }, datos || {})); } catch (e) {}
+  }
+  var msgDemo = "Hola, quiero descargar la demo de SignForge para Windows";
+  var msgCons = "Hola, tengo una consulta sobre SignForge";
+  function wa(m) { return "https://wa.me/" + SF_WHATSAPP + "?text=" + encodeURIComponent(m); }
+  document.querySelectorAll(".js-descarga-sf").forEach(function (a) {
+    if (a.getAttribute("href") === "#consulta") {
+      a.href = SF_URL_DESCARGA || wa(msgDemo);
+      if (SF_URL_DESCARGA) { a.removeAttribute("target"); a.setAttribute("download", ""); }
+    }
+  });
+  document.querySelectorAll(".js-consultas-sf").forEach(function (a) { a.href = wa(msgCons); });
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a");
+    if (!a) return;
+    if (a.classList.contains("js-descarga-sf")) evento("SignForgeDescarga");
+    else if (a.classList.contains("js-consultas-sf")) evento("SignForgeConsulta");
+    else if (a.dataset && a.dataset.evento) evento(a.dataset.evento);
+  });
+})();
+</script>
+</body>
+</html>
