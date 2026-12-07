@@ -36,6 +36,10 @@ ya están); si cambia la app, se vuelven a sacar. Las de chapa y
 `estado-pwa.md` en el Project de la PWA): si cambian allá, cambiarlos acá. El enlace desde el sitio es `/taller/`
 (absoluto, así sirve también en `pt/`).
 
+## Página de SignForge (`signforge/`)
+
+`signforge/index.html` = https://optimax.lat/signforge/, la página de **SignForge** (programa de Windows para carteles calados; repo `GMSoftware1973/signforge`). Solo en español. Usa `../comun.css` y su propio `<style>` (clases `sf-…`); **no** usa `comun.js`. Imágenes en `signforge/img/` (capturas del programa sin la barra de tareas, en webp, más `og.jpg` y el logo). `signforge/ayuda/` es el manual (lo genera el repo del programa). En el script del final, `SF_URL_DESCARGA` (vacía = «Descargar demo» abre WhatsApp de consultas) y `SF_WHATSAPP`. La PRO se compra con tarjeta desde el programa (Polar); la página no publica precio.
+
 ## Versiones marcadas
 
 Cada versión importante queda guardada en una rama `version-*` que apunta a ese commit. **No borrar estas ramas ni hacerles commits.** Se usan ramas y no tags porque el entorno de Claude no puede subir tags a GitHub.
