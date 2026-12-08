@@ -157,6 +157,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
           <a class="boton boton-linea" href="#ejemplos">Ver ejemplos</a>
           <a class="boton boton-linea" href="#precios" data-evento="SignForgeVerPro">Comprar SignForge Pro</a>
         </div>
+        <p style="margin:0 0 18px"><a class="distintivo-store js-store-sf" data-origen="portada" href="https://apps.microsoft.com/detail/9PBXFWLKP3WM?hl=es-ES&amp;mode=direct&amp;cid=web-portada"><img src="../img/microsoft-store-es.svg" width="161" height="44" alt="Descargar desde Microsoft Store"></a></p>
         <ul class="sf-chips">
           <li>Demo gratis</li>
           <li>DXF R12, DXF R2010, SVG y PNG en blanco y negro</li>
@@ -402,8 +403,18 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
         <li><h3>Ajustá a tu trabajo</h3><p>Escribí el texto, elegí las fuentes, poné las medidas en milímetros y sumá tu logo o un pictograma.</p></li>
         <li><h3>Revisá y exportá</h3><p>Controlá los puentes y las perforaciones en Vista de corte y exportá a DXF R12, DXF R2010 o SVG, o a PNG en blanco y negro.</p></li>
       </ol>
-      <div class="sf-acciones" style="justify-content:center;margin-top:28px"><a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo para Windows</a></div>
-      <p class="sf-nota">Para Windows. Los proyectos se guardan como archivos .sfg y se abren con SignForge.</p>
+      <div class="descarga-panel" style="margin-top:32px">
+        <div class="descarga-texto">
+          <h2 id="descarga-titulo" tabindex="-1">Descargá SignForge gratis</h2>
+          <p><strong>Para PC con Windows.</strong> Probá la demo antes de comprar: exporta hasta 3 diseños distintos y Pro, sin límite. Los proyectos se guardan como archivos .sfg y se abren con SignForge.</p>
+        </div>
+        <div class="descarga-opciones">
+          <h3>Microsoft Store</h3>
+          <p>Publicación oficial, instalación sencilla y actualizaciones automáticas al instalar desde la tienda.</p>
+          <a class="distintivo-store js-store-sf" data-origen="descargas" href="https://apps.microsoft.com/detail/9PBXFWLKP3WM?hl=es-ES&amp;mode=direct&amp;cid=web-descargas"><img src="../img/microsoft-store-es.svg" width="161" height="44" alt="Descargar desde Microsoft Store"></a>
+          <a class="descarga-exe js-exe-sf" data-origen="descargas" href="https://github.com/GMSoftware1973/signforge-descargas/releases/latest/download/SignForge_Setup_0.1.0.exe">Descargar instalador EXE desde GitHub</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -424,7 +435,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
       <h2>Tu próximo cartel, listo para cortar</h2>
       <p class="tenue">Descargá la demo, probala con tu propio logo y exportá tus primeros tres diseños gratis.</p>
       <div class="sf-acciones">
-        <a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo</a>
+        <a class="boton boton-rojo js-descarga-sf" href="#descargar">Descargar demo</a>
         <a class="boton boton-linea" href="#precios">Comprar SignForge Pro</a>
       </div>
     </div>
@@ -432,7 +443,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
 </main>
 
 <div class="sf-barra-cel">
-  <a class="boton boton-rojo js-descarga-sf" href="#consulta" target="_blank" rel="noopener">Descargar demo</a>
+  <a class="boton boton-rojo js-descarga-sf" href="#descargar">Descargar demo</a>
   <a class="boton boton-linea" href="#precios">Comprar Pro</a>
 </div>
 
@@ -447,10 +458,37 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
   </div>
 </footer>
 
+<dialog class="instalar" id="sf-instalar" aria-labelledby="sf-instalar-titulo">
+  <div class="instalar-caja">
+    <button type="button" class="instalar-cerrar" id="sf-cerrar-instalar" aria-label="Cerrar">✕</button>
+    <h2 id="sf-instalar-titulo">Instalá SignForge desde el EXE</h2>
+    <p class="tenue">Para instalar, abrí el archivo descargado.</p>
+    <p class="instalar-aviso"><b>¿Windows muestra un aviso de seguridad?</b> Es un control habitual de Windows al instalar.
+      Tocá «Más información» y después «Ejecutar de todas formas».</p>
+    <ol class="instalar-pasos">
+      <li><img src="../img/instalar-1.webp" width="532" height="498" loading="lazy"
+             alt="Ventana «Windows protegió su PC» con «Más información» marcado">
+        <div><span class="num">1</span>Tocá <b>«Más información»</b></div></li>
+      <li><img src="../img/instalar-2.webp" width="532" height="498" loading="lazy"
+             alt="Ventana «Windows protegió su PC» con «Ejecutar de todas formas» marcado">
+        <div><span class="num">2</span>Tocá <b>«Ejecutar de todas formas»</b></div></li>
+      <li class="ancho"><div><span class="num">3</span>Si Windows pregunta si permitís que la aplicación haga cambios, tocá
+        <b>«Sí»</b> y seguí con <b>«Siguiente»</b> hasta <b>«Instalar»</b>.</div></li>
+    </ol>
+    <p class="instalar-nota tenue">En Windows 11 la ventana se ve distinta, pero los botones son los mismos.</p>
+    <p class="instalar-nota tenue">¿Usás Edge y la descarga quedó en pausa? Tocá «…» sobre la descarga y «Conservar».</p>
+    <details><summary>¿Por qué Windows pide confirmar?</summary>
+      <p>Windows pide una confirmación extra con los programas que no tienen un certificado de firma digital de pago, y
+      SignForge se distribuye sin ese certificado. El instalador es el que publica GMSoftware en su repositorio oficial de
+      GitHub: descargalo siempre desde optimax.lat/signforge.</p></details>
+    <div class="instalar-pie">
+      <a class="wa-chip js-consultas-sf" href="#consulta" target="_blank" rel="noopener"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>¿Dudas para instalar? Escribinos</span><small>WhatsApp +591 78516826</small></a>
+      <span class="tenue">¿No empezó? <a class="js-exe-sf" data-origen="reintento" href="https://github.com/GMSoftware1973/signforge-descargas/releases/latest/download/SignForge_Setup_0.1.0.exe">Descargalo de nuevo</a></span>
+    </div>
+  </div>
+</dialog>
+
 <script>
-// Configuración: cuando el instalador de SignForge esté publicado, poner acá su dirección.
-// Mientras esté vacía, «Descargar demo» abre WhatsApp para pedir el instalador.
-var SF_URL_DESCARGA = "";
 var SF_WHATSAPP = "59178516826";
 (function () {
   function evento(nombre, datos) {
@@ -459,11 +497,16 @@ var SF_WHATSAPP = "59178516826";
   var msgDemo = "Hola, quiero descargar la demo de SignForge para Windows";
   var msgCons = "Hola, tengo una consulta sobre SignForge";
   function wa(m) { return "https://wa.me/" + SF_WHATSAPP + "?text=" + encodeURIComponent(m); }
-  document.querySelectorAll(".js-descarga-sf").forEach(function (a) {
-    if (a.getAttribute("href") === "#consulta") {
-      a.href = SF_URL_DESCARGA || wa(msgDemo);
-      if (SF_URL_DESCARGA) { a.removeAttribute("target"); a.setAttribute("download", ""); }
-    }
+  var inst = document.getElementById("sf-instalar");
+  document.getElementById("sf-cerrar-instalar").addEventListener("click", function () { inst.close(); });
+  inst.addEventListener("click", function (e) { if (e.target === inst) inst.close(); });
+  document.querySelectorAll(".js-exe-sf").forEach(function (a) {
+    a.addEventListener("click", function () {
+      evento("ClicDescargaDirecta", { content_name: "SignForge DEMO", origen: a.dataset.origen });
+      if (inst.open) return;
+      try { if (window.fbq) fbq("track", "Lead", { content_name: "SignForge DEMO", idioma: "es", pagina: "signforge" }); } catch (e) {}
+      if (inst.showModal) inst.showModal();
+    });
   });
   document.querySelectorAll(".js-consultas-sf").forEach(function (a) { a.href = wa(msgCons); });
   document.addEventListener("click", function (ev) {
@@ -471,6 +514,7 @@ var SF_WHATSAPP = "59178516826";
     if (!a) return;
     if (a.classList.contains("js-descarga-sf")) evento("SignForgeDescarga");
     else if (a.classList.contains("js-consultas-sf")) evento("SignForgeConsulta");
+    else if (a.classList.contains("js-store-sf")) evento("ClicMicrosoftStore", { content_name: "SignForge DEMO", origen: a.dataset.origen });
     else if (a.dataset && a.dataset.evento) evento(a.dataset.evento);
   });
 })();
