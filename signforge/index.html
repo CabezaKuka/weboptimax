@@ -68,11 +68,31 @@
 .sf-final h2{margin-bottom:12px}
 .sf-final .sf-acciones{justify-content:center}
 .sf-barra-cel{display:none}
-@media (max-width:1000px){.sf-funcs{grid-template-columns:1fr 1fr}}
+.sf-planes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sf-plan{margin:0;padding:0;font:inherit;color:inherit;text-align:center;cursor:zoom-in;background:#eef1f4;border:1px solid var(--acero-3);border-radius:12px;overflow:hidden;box-shadow:var(--sombra);transition:transform .15s,border-color .15s}
+.sf-plan:hover,.sf-plan:focus-visible{transform:translateY(-2px);border-color:var(--rojo);outline:none}
+.sf-plan img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain;padding:8px 8px 0}
+.sf-plan span{display:block;padding:6px 8px 10px;font-size:.88rem;font-weight:600;color:#1a1f24}
+.sf-cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.sf-cats button{font:600 .9rem var(--f-texto);cursor:pointer;color:var(--texto);background:var(--acero-2);border:1px solid var(--linea);border-radius:999px;padding:7px 14px}
+.sf-cats button[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.sf-pictos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.sf-pictos li{background:#eef1f4;border:1px solid var(--acero-3);border-radius:12px;padding:12px 8px 8px;text-align:center}
+.sf-pictos img{width:72px;height:72px;display:block;margin:0 auto 6px}
+.sf-pictos span{display:block;font-size:.8rem;line-height:1.25;font-weight:600;color:#1a1f24}
+.sf-visor{border:0;border-radius:14px;padding:14px;max-width:min(1040px,94vw);width:100%;background:#eef1f4;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sf-visor::backdrop{background:rgba(10,14,18,.72)}
+.sf-visor img{width:100%;height:auto;display:block}
+.sf-visor p{margin:8px 0 0;text-align:center;font-weight:700;color:#1a1f24}
+.sf-visor form{position:absolute;top:8px;right:10px;margin:0}
+.sf-cerrar{font:700 1.6rem/1 var(--f-texto);width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;background:#1a1f24;color:#fff}
+@media (max-width:1000px){.sf-funcs{grid-template-columns:1fr 1fr}.sf-planes{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   .sf-portada .envoltura,.sf-revision,.sf-compra,.sf-pasos,.sf-dos{grid-template-columns:1fr}
   .sf-portada .sf-shot{order:-1}
   .sf-funcs,.sf-galeria{grid-template-columns:1fr}
+  .sf-planes{grid-template-columns:1fr 1fr;gap:10px}
+  .sf-pictos{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
   .sf-tabla th,.sf-tabla td{padding:10px 8px;font-size:.92rem}
   .sf-shot figcaption{font-size:.78rem;padding:4px 10px;left:8px;bottom:8px}
   .sf-barra-cel{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(26,31,36,.96);border-top:1px solid var(--acero-3);backdrop-filter:blur(8px)}
@@ -116,6 +136,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
     <nav aria-label="Secciones">
       <a href="#funciones">Funciones</a>
       <a href="#ejemplos">Ejemplos</a>
+      <a href="#plantillas">Diseños</a>
       <a href="#revision">Revisión</a>
       <a href="#precios">Demo y Pro</a>
       <a href="#preguntas">Preguntas</a>
@@ -183,6 +204,142 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
       </div>
     </div>
   </section>
+
+<!--GALERIA-SF-->
+  <section class="seccion" id="plantillas">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Diseños de muestra para empezar</h2>
+        <p>Carteles de casa, de comercio, de campo y de eventos. Elegí uno, cambiá el texto y las medidas, y exportalo al archivo de corte. Tocá una miniatura para verla más grande.</p>
+      </div>
+      <div class="sf-planes">
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/01_rectangular.webp" data-t="Rectangular con perforaciones"><img src="img/plantillas/m/01_rectangular.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: rectangular con perforaciones"><span>Rectangular con perforaciones</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/02_cafeteria.webp" data-t="Cafetería"><img src="img/plantillas/m/02_cafeteria.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: cafetería"><span>Cafetería</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/03_familiar.webp" data-t="Familiar con marco clásico"><img src="img/plantillas/m/03_familiar.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: familiar con marco clásico"><span>Familiar con marco clásico</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/04_numeracion.webp" data-t="Numeración con nombre"><img src="img/plantillas/m/04_numeracion.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: numeración con nombre"><span>Numeración con nombre</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/05_monograma.webp" data-t="Monograma"><img src="img/plantillas/m/05_monograma.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: monograma"><span>Monograma</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/06_jardin.webp" data-t="Marcador de jardín"><img src="img/plantillas/m/06_jardin.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: marcador de jardín"><span>Marcador de jardín</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/07_taller.webp" data-t="Taller mecánico"><img src="img/plantillas/m/07_taller.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: taller mecánico"><span>Taller mecánico</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/08_estancia.webp" data-t="Estancia"><img src="img/plantillas/m/08_estancia.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: estancia"><span>Estancia</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/09_rancho.webp" data-t="Rancho"><img src="img/plantillas/m/09_rancho.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: rancho"><span>Rancho</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/10_apellido_oval.webp" data-t="Apellido en óvalo"><img src="img/plantillas/m/10_apellido_oval.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: apellido en óvalo"><span>Apellido en óvalo</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/11_numero_vertical.webp" data-t="Número vertical"><img src="img/plantillas/m/11_numero_vertical.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: número vertical"><span>Número vertical</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/12_bienvenida.webp" data-t="Bienvenida"><img src="img/plantillas/m/12_bienvenida.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: bienvenida"><span>Bienvenida</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/13_bodega.webp" data-t="Bodega"><img src="img/plantillas/m/13_bodega.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: bodega"><span>Bodega</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/14_panaderia.webp" data-t="Panadería"><img src="img/plantillas/m/14_panaderia.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: panadería"><span>Panadería</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/15_parrilla.webp" data-t="Parrilla"><img src="img/plantillas/m/15_parrilla.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: parrilla"><span>Parrilla</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/16_huerta.webp" data-t="Marcador de huerta"><img src="img/plantillas/m/16_huerta.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: marcador de huerta"><span>Marcador de huerta</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/17_nombre.webp" data-t="Nombre con subrayado"><img src="img/plantillas/m/17_nombre.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: nombre con subrayado"><span>Nombre con subrayado</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/18_golf.webp" data-t="Club de golf"><img src="img/plantillas/m/18_golf.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: club de golf"><span>Club de golf</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/19_placa_conmemorativa.webp" data-t="Placa conmemorativa"><img src="img/plantillas/m/19_placa_conmemorativa.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: placa conmemorativa"><span>Placa conmemorativa</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/20_mascota.webp" data-t="Mascota"><img src="img/plantillas/m/20_mascota.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: mascota"><span>Mascota</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/21_nombre_barra.webp" data-t="Nombre con barra"><img src="img/plantillas/m/21_nombre_barra.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: nombre con barra"><span>Nombre con barra</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/22_numero_rombo.webp" data-t="Número en rombo"><img src="img/plantillas/m/22_numero_rombo.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: número en rombo"><span>Número en rombo</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/23_horario_comercial.webp" data-t="Horario comercial"><img src="img/plantillas/m/23_horario_comercial.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: horario comercial"><span>Horario comercial</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/24_abierto.webp" data-t="Abierto"><img src="img/plantillas/m/24_abierto.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: abierto"><span>Abierto</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/25_almacen.webp" data-t="Almacén"><img src="img/plantillas/m/25_almacen.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: almacén"><span>Almacén</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/26_cerveceria.webp" data-t="Cervecería"><img src="img/plantillas/m/26_cerveceria.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: cervecería"><span>Cervecería</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/27_direccion_derecha.webp" data-t="Dirección a la derecha"><img src="img/plantillas/m/27_direccion_derecha.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: dirección a la derecha"><span>Dirección a la derecha</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/28_direccion_izquierda.webp" data-t="Dirección a la izquierda"><img src="img/plantillas/m/28_direccion_izquierda.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: dirección a la izquierda"><span>Dirección a la izquierda</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/29_estacionamiento.webp" data-t="Estacionamiento"><img src="img/plantillas/m/29_estacionamiento.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: estacionamiento"><span>Estacionamiento</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/30_informacion.webp" data-t="Información"><img src="img/plantillas/m/30_informacion.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: información"><span>Información</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/31_finca.webp" data-t="Finca"><img src="img/plantillas/m/31_finca.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: finca"><span>Finca</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/32_sendero.webp" data-t="Sendero"><img src="img/plantillas/m/32_sendero.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: sendero"><span>Sendero</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/33_plantas_aromaticas.webp" data-t="Plantas aromáticas"><img src="img/plantillas/m/33_plantas_aromaticas.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: plantas aromáticas"><span>Plantas aromáticas</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/34_club_ciclismo.webp" data-t="Club de ciclismo"><img src="img/plantillas/m/34_club_ciclismo.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: club de ciclismo"><span>Club de ciclismo</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/35_banderin_deportivo.webp" data-t="Banderín deportivo"><img src="img/plantillas/m/35_banderin_deportivo.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: banderín deportivo"><span>Banderín deportivo</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/36_evento_bienvenida.webp" data-t="Bienvenida de evento"><img src="img/plantillas/m/36_evento_bienvenida.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: bienvenida de evento"><span>Bienvenida de evento</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/37_mesa_evento.webp" data-t="Mesa de evento"><img src="img/plantillas/m/37_mesa_evento.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: mesa de evento"><span>Mesa de evento</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/38_numero_horizontal.webp" data-t="Número horizontal"><img src="img/plantillas/m/38_numero_horizontal.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: número horizontal"><span>Número horizontal</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/39_placa_buzon.webp" data-t="Placa de buzón"><img src="img/plantillas/m/39_placa_buzon.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: placa de buzón"><span>Placa de buzón</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/40_barberia_deco.webp" data-t="Barbería"><img src="img/plantillas/m/40_barberia_deco.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: barbería"><span>Barbería</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/41_libreria_colgante.webp" data-t="Librería colgante"><img src="img/plantillas/m/41_libreria_colgante.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: librería colgante"><span>Librería colgante</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/42_entrada_estancia.webp" data-t="Entrada de estancia"><img src="img/plantillas/m/42_entrada_estancia.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: entrada de estancia"><span>Entrada de estancia</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/43_puesto_miel.webp" data-t="Puesto de miel"><img src="img/plantillas/m/43_puesto_miel.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: puesto de miel"><span>Puesto de miel</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/44_garaje_vintage.webp" data-t="Garaje vintage"><img src="img/plantillas/m/44_garaje_vintage.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: garaje vintage"><span>Garaje vintage</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/45_identificacion_deposito.webp" data-t="Identificación de depósito"><img src="img/plantillas/m/45_identificacion_deposito.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: identificación de depósito"><span>Identificación de depósito</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/46_directorio_destinos.webp" data-t="Directorio de destinos"><img src="img/plantillas/m/46_directorio_destinos.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: directorio de destinos"><span>Directorio de destinos</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/47_placa_puerta.webp" data-t="Placa de puerta"><img src="img/plantillas/m/47_placa_puerta.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: placa de puerta"><span>Placa de puerta</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/48_nombre_mesa_principal.webp" data-t="Nombre de mesa principal"><img src="img/plantillas/m/48_nombre_mesa_principal.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: nombre de mesa principal"><span>Nombre de mesa principal</span></button>
+        <button type="button" class="sf-plan" data-g="img/plantillas/g/49_placa_aniversario.webp" data-t="Placa de aniversario"><img src="img/plantillas/m/49_placa_aniversario.webp" width="360" height="240" loading="lazy" alt="Cartel de ejemplo: placa de aniversario"><span>Placa de aniversario</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="pictogramas">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Pictogramas vectoriales</h2>
+        <p>Señalética lista para insertar en tus carteles, organizada por categoría.</p>
+      </div>
+      <div class="sf-cats" role="group" aria-label="Categorías de pictogramas">
+        <button type="button" data-c="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-c="c1">Baños y accesibilidad</button>
+        <button type="button" data-c="c2">Comercio y servicios</button>
+        <button type="button" data-c="c3">Dirección y seguridad</button>
+        <button type="button" data-c="c4">Transporte y prohibiciones</button>
+        <button type="button" data-c="c5">Decoración</button>
+      </div>
+      <ul class="sf-pictos">
+        <li data-c="c1"><img src="img/pictos/01_hombre.webp" width="192" height="192" loading="lazy" alt="Pictograma: hombre" title="Hombre"><span>Hombre</span></li>
+        <li data-c="c1"><img src="img/pictos/02_mujer.webp" width="192" height="192" loading="lazy" alt="Pictograma: mujer" title="Mujer"><span>Mujer</span></li>
+        <li data-c="c1"><img src="img/pictos/03_bano.webp" width="192" height="192" loading="lazy" alt="Pictograma: baño" title="Baño"><span>Baño</span></li>
+        <li data-c="c1"><img src="img/pictos/04_accesible.webp" width="192" height="192" loading="lazy" alt="Pictograma: accesible" title="Accesible"><span>Accesible</span></li>
+        <li data-c="c1"><img src="img/pictos/05_cambiador.webp" width="192" height="192" loading="lazy" alt="Pictograma: cambiador" title="Cambiador"><span>Cambiador</span></li>
+        <li data-c="c2"><img src="img/pictos/18_cafe.webp" width="192" height="192" loading="lazy" alt="Pictograma: café" title="Café"><span>Café</span></li>
+        <li data-c="c2"><img src="img/pictos/19_restaurante.webp" width="192" height="192" loading="lazy" alt="Pictograma: restaurante" title="Restaurante"><span>Restaurante</span></li>
+        <li data-c="c2"><img src="img/pictos/20_bar.webp" width="192" height="192" loading="lazy" alt="Pictograma: bar" title="Bar"><span>Bar</span></li>
+        <li data-c="c2"><img src="img/pictos/21_cerveza.webp" width="192" height="192" loading="lazy" alt="Pictograma: cerveza" title="Cerveza"><span>Cerveza</span></li>
+        <li data-c="c2"><img src="img/pictos/22_parrilla.webp" width="192" height="192" loading="lazy" alt="Pictograma: parrilla" title="Parrilla"><span>Parrilla</span></li>
+        <li data-c="c2"><img src="img/pictos/23_wifi.webp" width="192" height="192" loading="lazy" alt="Pictograma: wifi" title="WiFi"><span>WiFi</span></li>
+        <li data-c="c2"><img src="img/pictos/24_tarjeta.webp" width="192" height="192" loading="lazy" alt="Pictograma: tarjeta" title="Tarjeta"><span>Tarjeta</span></li>
+        <li data-c="c2"><img src="img/pictos/25_informacion.webp" width="192" height="192" loading="lazy" alt="Pictograma: información" title="Información"><span>Información</span></li>
+        <li data-c="c2"><img src="img/pictos/26_residuos.webp" width="192" height="192" loading="lazy" alt="Pictograma: residuos" title="Residuos"><span>Residuos</span></li>
+        <li data-c="c2"><img src="img/pictos/27_regalo.webp" width="192" height="192" loading="lazy" alt="Pictograma: regalo" title="Regalo"><span>Regalo</span></li>
+        <li data-c="c2"><img src="img/pictos/28_bolsa.webp" width="192" height="192" loading="lazy" alt="Pictograma: bolsa" title="Bolsa"><span>Bolsa</span></li>
+        <li data-c="c2"><img src="img/pictos/29_etiqueta.webp" width="192" height="192" loading="lazy" alt="Pictograma: etiqueta" title="Etiqueta"><span>Etiqueta</span></li>
+        <li data-c="c2"><img src="img/pictos/30_sobre.webp" width="192" height="192" loading="lazy" alt="Pictograma: sobre" title="Sobre"><span>Sobre</span></li>
+        <li data-c="c2"><img src="img/pictos/31_poste_barberia.webp" width="192" height="192" loading="lazy" alt="Pictograma: poste de barbería" title="Poste de barbería"><span>Poste de barbería</span></li>
+        <li data-c="c2"><img src="img/pictos/32_libro.webp" width="192" height="192" loading="lazy" alt="Pictograma: libro" title="Libro"><span>Libro</span></li>
+        <li data-c="c3"><img src="img/pictos/06_salida.webp" width="192" height="192" loading="lazy" alt="Pictograma: salida" title="Salida"><span>Salida</span></li>
+        <li data-c="c3"><img src="img/pictos/07_flecha.webp" width="192" height="192" loading="lazy" alt="Pictograma: flecha" title="Flecha"><span>Flecha</span></li>
+        <li data-c="c3"><img src="img/pictos/08_flecha45.webp" width="192" height="192" loading="lazy" alt="Pictograma: flecha a 45°" title="Flecha a 45°"><span>Flecha a 45°</span></li>
+        <li data-c="c3"><img src="img/pictos/09_flecha_curva.webp" width="192" height="192" loading="lazy" alt="Pictograma: flecha curva" title="Flecha curva"><span>Flecha curva</span></li>
+        <li data-c="c3"><img src="img/pictos/10_extintor.webp" width="192" height="192" loading="lazy" alt="Pictograma: extintor" title="Extintor"><span>Extintor</span></li>
+        <li data-c="c3"><img src="img/pictos/11_auxilios.webp" width="192" height="192" loading="lazy" alt="Pictograma: primeros auxilios" title="Primeros auxilios"><span>Primeros auxilios</span></li>
+        <li data-c="c3"><img src="img/pictos/12_reunion.webp" width="192" height="192" loading="lazy" alt="Pictograma: punto de reunión" title="Punto de reunión"><span>Punto de reunión</span></li>
+        <li data-c="c3"><img src="img/pictos/13_electrico.webp" width="192" height="192" loading="lazy" alt="Pictograma: riesgo eléctrico" title="Riesgo eléctrico"><span>Riesgo eléctrico</span></li>
+        <li data-c="c3"><img src="img/pictos/14_atencion.webp" width="192" height="192" loading="lazy" alt="Pictograma: atención" title="Atención"><span>Atención</span></li>
+        <li data-c="c3"><img src="img/pictos/15_fuego.webp" width="192" height="192" loading="lazy" alt="Pictograma: fuego" title="Fuego"><span>Fuego</span></li>
+        <li data-c="c3"><img src="img/pictos/16_camara.webp" width="192" height="192" loading="lazy" alt="Pictograma: cámara" title="Cámara"><span>Cámara</span></li>
+        <li data-c="c3"><img src="img/pictos/17_frio.webp" width="192" height="192" loading="lazy" alt="Pictograma: frío" title="Frío"><span>Frío</span></li>
+        <li data-c="c4"><img src="img/pictos/33_estacionamiento.webp" width="192" height="192" loading="lazy" alt="Pictograma: estacionamiento" title="Estacionamiento"><span>Estacionamiento</span></li>
+        <li data-c="c4"><img src="img/pictos/34_auto.webp" width="192" height="192" loading="lazy" alt="Pictograma: auto" title="Auto"><span>Auto</span></li>
+        <li data-c="c4"><img src="img/pictos/35_bicicleta.webp" width="192" height="192" loading="lazy" alt="Pictograma: bicicleta" title="Bicicleta"><span>Bicicleta</span></li>
+        <li data-c="c4"><img src="img/pictos/36_escalera.webp" width="192" height="192" loading="lazy" alt="Pictograma: escalera" title="Escalera"><span>Escalera</span></li>
+        <li data-c="c4"><img src="img/pictos/37_escalera_mecanica.webp" width="192" height="192" loading="lazy" alt="Pictograma: escalera mecánica" title="Escalera mecánica"><span>Escalera mecánica</span></li>
+        <li data-c="c4"><img src="img/pictos/38_colectivo.webp" width="192" height="192" loading="lazy" alt="Pictograma: colectivo" title="Colectivo"><span>Colectivo</span></li>
+        <li data-c="c4"><img src="img/pictos/39_combustible.webp" width="192" height="192" loading="lazy" alt="Pictograma: combustible" title="Combustible"><span>Combustible</span></li>
+        <li data-c="c4"><img src="img/pictos/40_ascensor.webp" width="192" height="192" loading="lazy" alt="Pictograma: ascensor" title="Ascensor"><span>Ascensor</span></li>
+        <li data-c="c4"><img src="img/pictos/41_no_estacionar.webp" width="192" height="192" loading="lazy" alt="Pictograma: no estacionar" title="No estacionar"><span>No estacionar</span></li>
+        <li data-c="c4"><img src="img/pictos/42_no_fumar.webp" width="192" height="192" loading="lazy" alt="Pictograma: no fumar" title="No fumar"><span>No fumar</span></li>
+        <li data-c="c4"><img src="img/pictos/43_no_pasar.webp" width="192" height="192" loading="lazy" alt="Pictograma: no pasar" title="No pasar"><span>No pasar</span></li>
+        <li data-c="c4"><img src="img/pictos/44_no_mascotas.webp" width="192" height="192" loading="lazy" alt="Pictograma: no mascotas" title="No mascotas"><span>No mascotas</span></li>
+        <li data-c="c4"><img src="img/pictos/45_mascotas.webp" width="192" height="192" loading="lazy" alt="Pictograma: mascotas" title="Mascotas"><span>Mascotas</span></li>
+        <li data-c="c4"><img src="img/pictos/46_parque.webp" width="192" height="192" loading="lazy" alt="Pictograma: parque" title="Parque"><span>Parque</span></li>
+        <li data-c="c5"><img src="img/pictos/47_golfista.webp" width="192" height="192" loading="lazy" alt="Pictograma: golfista" title="Golfista"><span>Golfista</span></li>
+        <li data-c="c5"><img src="img/pictos/48_estrella.webp" width="192" height="192" loading="lazy" alt="Pictograma: estrella" title="Estrella"><span>Estrella</span></li>
+        <li data-c="c5"><img src="img/pictos/49_caballo.webp" width="192" height="192" loading="lazy" alt="Pictograma: caballo" title="Caballo"><span>Caballo</span></li>
+        <li data-c="c5"><img src="img/pictos/50_panal.webp" width="192" height="192" loading="lazy" alt="Pictograma: panal" title="Panal"><span>Panal</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <dialog id="sf-visor" class="sf-visor" aria-label="Vista ampliada del diseño">
+    <form method="dialog"><button class="sf-cerrar" aria-label="Cerrar">×</button></form>
+    <img alt="" width="1000" height="667"><p></p>
+  </dialog>
+  <!--/GALERIA-SF-->
 
   <section class="seccion" id="revision">
     <div class="envoltura">
@@ -314,6 +471,28 @@ var SF_WHATSAPP = "59178516826";
     if (a.classList.contains("js-descarga-sf")) evento("SignForgeDescarga");
     else if (a.classList.contains("js-consultas-sf")) evento("SignForgeConsulta");
     else if (a.dataset && a.dataset.evento) evento(a.dataset.evento);
+  });
+})();
+</script>
+<script>
+(function () {
+  var v = document.getElementById("sf-visor");
+  if (v && v.showModal) {
+    document.querySelectorAll(".sf-plan").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = v.querySelector("img"); i.src = b.dataset.g; i.alt = "Cartel de ejemplo: " + b.dataset.t.toLowerCase();
+        v.querySelector("p").textContent = b.dataset.t; v.showModal();
+        try { if (window.fbq) fbq("trackCustom", "SignForgeVerDiseno", { idioma: "es", pagina: "signforge", diseno: b.dataset.t }); } catch (e) {}
+      });
+    });
+    v.addEventListener("click", function (e) { if (e.target === v) v.close(); });
+  }
+  var cats = document.querySelectorAll(".sf-cats button"), lis = document.querySelectorAll(".sf-pictos li");
+  cats.forEach(function (b) {
+    b.addEventListener("click", function () {
+      cats.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      lis.forEach(function (li) { li.hidden = b.dataset.c !== "todos" && li.dataset.c !== b.dataset.c; });
+    });
   });
 })();
 </script>
