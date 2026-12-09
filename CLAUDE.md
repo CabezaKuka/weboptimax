@@ -18,8 +18,7 @@ Sitio estático de optiMAX (software de nesting y corte para talleres metalúrgi
 `taller/index.html` = https://optimax.lat/taller/, la página de **optiMAX Taller**, la app del celular (la app vive en
 https://app.optimax.lat, repo `optimax-pwa`; esta es solo su página). Solo en español por ahora. Usa `../comun.css` (letras,
 colores, barra, botones y pie) + su propio `<style>` (clases `tl-…`; colores de cada oficio iguales a los de la app); **no**
-usa `comun.js` (que es del programa de Windows: descarga y pagos). Su propio script al final: precio de la PRO **250 Bs en
-Bolivia / 20 USDT afuera** (zona horaria `America/La_Paz`, como el sitio y la app; `.js-precio`, `.js-precio-pc` = 590 Bs /
+usa `comun.js` (que es del programa de Windows: descarga y pagos). Su propio script al final: precio de la PRO **en Bolivia en Bs / afuera en USDT** (zona horaria `America/La_Paz`, como el sitio y la app; **lo lee del bot, `GET /pwa/precios`, variables `PRECIO_BS` y `POLAR_PWA_PRICE_MINOR` de Railway; respaldo escrito en la página: 200 Bs / 20 USDT**; `.js-precio`, `.js-precio-pc` = 590 Bs /
 49 USDT) y eventos del píxel (`TallerAbrirApp` con `modulo`, `TallerConsulta`; con `idioma: "es"` y `pagina: "taller"`).
 Mismo píxel y `ox_eid` que el sitio. **La PRO se compra solo desde la app** (26-nov, Max): la página muestra el precio y
 dice que se compra en la app («Comprar PRO»), sin enlace de compra ni WhatsApp a ventas (la compra queda atada al
