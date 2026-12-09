@@ -405,12 +405,27 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
 </footer>
 
 <script>
-// Precio: 250 Bs en Bolivia (zona horaria, como optimax.lat y la app), 20 USDT afuera.
+// Precio: en Bolivia en bolivianos (zona horaria, como optimax.lat y la app), afuera en USDT.
+// Fuente: el bot (GET /pwa/precios, variables de Railway), la misma que usa la app. Si no responde, quedan los de abajo
+// (cambiarlos solo si cambia el respaldo de la app: precios.js del repo optimax-pwa).
 (function () {
   var bolivia = false;
   try { bolivia = Intl.DateTimeFormat().resolvedOptions().timeZone === "America/La_Paz"; } catch (e) {}
-  var precio = bolivia ? "250 Bs" : "20 USDT";
-  document.querySelectorAll(".js-precio").forEach(function (e) { e.textContent = precio; });
+  var RESPALDO = { bs: "200 Bs", usdt: "20 USDT" };
+  function ponerPrecio(p) {
+    var precio = bolivia ? p.bs : p.usdt;
+    document.querySelectorAll(".js-precio").forEach(function (e) { e.textContent = precio; });
+  }
+  ponerPrecio(RESPALDO);
+  try {
+    fetch("https://agente-whatsapp-production-7a8e.up.railway.app/pwa/precios", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var ok = function (t) { return typeof t === "string" && /^[\d.,]{1,9} ?(Bs|USDT)$/.test(t); };
+        if (d && ok(d.bs) && ok(d.usdt)) ponerPrecio(d);
+      })
+      .catch(function () {});
+  } catch (e) {}
   document.querySelectorAll(".js-precio-pc").forEach(function (e) { e.textContent = bolivia ? "590 Bs" : "49 USDT"; });
   // Píxel: abrir la app (con el módulo) y consultas (la PRO se compra en la app: ahí se mide)
   function evento(tipo, nombre, datos) {
