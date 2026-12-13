@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bars, tubes and angles · optiMAX help</title>
+<meta name="description" content="Cut fixed-length bars with the least waste.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../barras.html" hreflang="es" lang="es">Español</a> · <a href="../pt/barras.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html" aria-current="page">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Bars, tubes and angles</h1>
+<p class="intro">Decides how to cut fixed-length bars (tubes, angles, profiles) to get all the parts with the fewest bars. The cuts are at 90°.</p>
+<p class="intro">Order of use: choose the material, check bar length and cut width, enter the parts (length and quantity) and press CALCULATE. In the DEMO, up to 5 parts in total.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#material">Material</a><a href="#piezas">Parts to cut</a><a href="#resultado">Result and output</a></nav>
+<section id="material" class="seccion"><h2>Material</h2>
+<dl class="campos">
+<div class="campo"><dt>Material</dt><dd>Profile from the list in Settings → Bars and profiles. It brings the bar length and the price.</dd></div>
+<div class="campo"><dt>Bar length (mm)</dt><dd>Length of the new bars (usually 6000).</dd></div>
+<div class="campo"><dt>Cut width (mm)</dt><dd>What the saw or the disc takes at each cut. It is deducted between parts.</dd></div>
+<div class="campo"><dt>Spread the remnant over the price <span class="sello sello-pro">PRO</span></dt><dd>The price of each part includes its share of the remnant. Unchecked, the remnant goes separately.</dd></div>
+</dl></section>
+<section id="piezas" class="seccion"><h2>Parts to cut</h2>
+<dl class="campos">
+<div class="campo"><dt>Length / Qty. / ＋ Add</dt><dd>Length of the part and how many. Enter or ＋ adds it to the list.</dd></div>
+<div class="campo"><dt>List (− / + / ✕)</dt><dd>Changes the quantity or removes a part; the length can be corrected in the row.</dd></div>
+<div class="campo"><dt>Paste from Excel</dt><dd>Pastes two columns copied from Excel: length and quantity.</dd></div>
+<div class="campo"><dt>Import…</dt><dd>Reads a list from a CSV or Excel (.xlsx) file: length and quantity.</dd></div>
+<div class="campo"><dt>Clear</dt><dd>Clears the whole list.</dd></div>
+</dl></section>
+<section id="resultado" class="seccion"><h2>Result and output</h2>
+<dl class="campos">
+<div class="campo"><dt>CALCULATE</dt><dd>Builds the bars: each one with its parts in order and the remnant.</dd></div>
+<div class="campo"><dt>Price per part <span class="sello sello-pro">PRO</span></dt><dd>Cost of each part according to the bar price.</dd></div>
+<div class="campo"><dt>Save PDF… <span class="sello sello-pro">PRO</span></dt><dd>Cutting list as PDF with the size of each piece.</dd></div>
+<div class="campo"><dt>Copy list for Excel <span class="sello sello-pro">PRO</span></dt><dd>Copies the cutting list to paste it into a spreadsheet.</dd></div>
+<div class="campo"><dt>Save project / Open project… / New <span class="sello sello-pro">PRO</span></dt><dd>Saves or opens the list in a .nesting file.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create part · optiMAX help</title>
+<meta name="description" content="Basic shapes, sheet-metal flat patterns, sign letters, logos, cut-out panels and icons.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../crear-pieza.html" hreflang="es" lang="es">Español</a> · <a href="../pt/crear-pieza.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html" aria-current="page">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Create part</h1>
+<p class="intro">Generates custom parts without drawing them: basic shapes, sheet-metal flat patterns (tees, elbows, cones, transitions, helicoid), sign letters, logos, icons and cut-out panels.</p>
+<p class="intro">When you press «Create» you first choose the category: Signs, Logos, Flat patterns, Letters, Cut-outs or Icons. Each one opens in its own window: on the left the figures of that category (if it has more than one), in the middle you enter the sizes and on the right you see the result instantly. «‹ Categories» goes back to the choice.</p>
+<p class="intro">The diameters and sections of the flat patterns are outside dimensions; the pattern is calculated on the neutral thickness of the sheet.</p>
+<nav class="chips" aria-label="Shapes"><a href="#letras">Sign letters</a><a href="#logo">Logo / image</a><a href="#cartel_figura">Sign with figure</a><a href="#rectangulo">Rectangle</a><a href="#disco">Disc / washer</a><a href="#brida">Flange</a><a href="#t_cil_cil">Tee pipe / pipe</a><a href="#t_rect_cil">Tee rectangular branch on pipe</a><a href="#t_cil_rect">Tee round branch on box</a><a href="#codo_sectores">Segmented round elbow</a><a href="#codo_rect">Rectangular elbow</a><a href="#curva_directa_90">Miter elbow 90°</a><a href="#curva_directa">Miter elbow</a><a href="#desvio_paralelo">Round parallel offset</a><a href="#tronco_cono">Truncated cone / reducer</a><a href="#tronco_piramide">Hopper bottom (truncated pyramid)</a><a href="#transicion_rect_red">Rectangular to round transition</a><a href="#helicoide">Helicoid (screw conveyor flight)</a><a href="#paneles">Cut-out panel</a><a href="#iconos_banos">Restrooms</a><a href="#iconos_prohibicion">Prohibitions</a><a href="#iconos_seguridad">Exit and safety</a><a href="#iconos_comercio">Shops and food</a><a href="#iconos_varios">Miscellaneous</a></nav>
+<section id="comunes" class="seccion"><h2>Fields of all the figures</h2>
+<dl class="campos">
+<div class="campo"><dt>Name</dt><dd>Name shown in the parts list and in the files. It is filled in automatically with the figure and its sizes; if you change it by hand, it is kept.</dd></div>
+<div class="campo"><dt>Thickness</dt><dd>Thickness used to calculate the flat pattern. By default, that of the material chosen in the main window.</dd></div>
+<div class="campo"><dt>Quantity</dt><dd>How many times you make the complete part. If the figure has several parts, each set includes all of them.</dd></div>
+<div class="campo"><dt>V notches</dt><dd>Only on figures with bends: a small V on the edge, at each bend line, to locate the bend. The number is the size of the V.</dd></div>
+<div class="campo"><dt>Add to nesting</dt><dd>Sends the part (all its pieces) to the list in the main window. In the DEMO, only with the basic shapes and the segmented elbow.</dd></div>
+<div class="campo"><dt>Export DXF…</dt><dd>Saves the parts as DXF without going through the nesting; optionally, the PDF plan with marks and bends. For letters without a frame it is the only output. In the DEMO, only with the figures the DEMO allows.</dd></div>
+<div class="campo"><dt>Update part</dt><dd>Appears when editing with ✎: replaces the part in the list with the new one.</dd></div>
+</dl></section>
+<h2 class="categoria" id="cat-letras-y-carteles">Letters and signs</h2>
+<section id="letras" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/letras.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Sign letters <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Text to cut out of sheet metal, with bridges on the islands (O, A, B, D, P, R, 0…) so they do not fall out. Without a frame: you give the total width and it comes out as DXF to build the sign in the CAD. With a frame: the whole sign (sheet, 1 or 2 lines and holes), ready for the nesting.</p></div></div>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the letters, loose, in DXF (you build the sign in the CAD). With a shape = the whole sign sheet, with the letters cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the letters.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape: rectangle = corner radius (0 = sharp); inverted or chamfered corners = corner size; top arch = arch height; ticket = how far the curved sides go in; hexagon = length of the points; shield = height of the curved part. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+</dl>
+<h3>Text / Line 1</h3><dl class="campos">
+<div class="campo"><dt>Text</dt><dd>What is written. Without a frame there is a single line: for more, generate each line separately. With a frame, this is the top line.</dd></div>
+<div class="campo"><dt>Font</dt><dd>Typeface (6 included, free for commercial use).<span class="opciones">Anton · Bebas Neue · Archivo Black · Montserrat ExtraBold · Alfa Slab One · Pacifico</span></dd></div>
+<div class="campo"><dt>Spacing <span class="unidad">%</span></dt><dd>Extra space between letters, in % of the letter body. 0 = the font&#x27;s own; negative = closer together.</dd></div>
+<div class="campo"><dt>Text width <span class="unidad">mm</span></dt><dd>Without a frame: total width the text must measure; the program finds the letter height that gives that width (it shows it in the data line).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>With a frame: size of line 1. 100 % = the largest that fits in the sign; the height in mm is shown next to it.</dd></div>
+</dl>
+<h3>Line 2</h3><dl class="campos">
+<div class="campo"><dt>Text (optional)</dt><dd>Second line, below the first one (only with a frame). Empty = a single line.</dd></div>
+<div class="campo"><dt>Font</dt><dd>Typeface of line 2 (it can be different from line 1).<span class="opciones">Anton · Bebas Neue · Archivo Black · Montserrat ExtraBold · Alfa Slab One · Pacifico</span></dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>Size of line 2, like that of line 1. If the two do not fit together, the sign is marked in red.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Width of the bridges that hold the islands (the center of the O, the A, the B…) so they do not fall out. 0 = automatic: 1.5 × thickness, minimum 3 mm.</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges (top and bottom) on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl>
+<h3>Background</h3><dl class="campos">
+<div class="campo"><dt>Background</dt><dd>With a frame: plain (solid sheet) or cut out with a decorative pattern, like the cut-out panels.</dd></div>
+<div class="campo"><dt>Plain border <span class="unidad">mm</span></dt><dd>Plain band, not cut out, around each line of text, so the letters can be read. Between line 1 and line 2 everything stays plain.</dd></div>
+<div class="campo"><dt>Pattern</dt><dd>Organic = irregular cells like a natural honeycomb; geometric = identical figures on a grid.</dd></div>
+<div class="campo"><dt>Cell <span class="unidad">mm</span></dt><dd>Average distance between the centers of neighboring holes (hole + rib). Smaller = more holes.</dd></div>
+<div class="campo"><dt>Irregularity <span class="unidad">%</span></dt><dd>0 % = almost identical cells (honeycomb); 50 % = natural; 100 % = more mix of sizes and shapes.</dd></div>
+<div class="campo"><dt>Hole radius <span class="unidad">mm</span></dt><dd>Rounding of the corners of each hole. 0 = sharp corners.</dd></div>
+<div class="campo"><dt>Variant</dt><dd>Changes the draw of the organic pattern. The same number always gives the same drawing.</dd></div>
+<div class="campo"><dt>Shape</dt><dd>Shape of each hole of the geometric pattern.<span class="opciones">Circle · Hexagon · Square · Diamond</span></dd></div>
+<div class="campo"><dt>Grid</dt><dd>Staggered = rows shifted half a step (denser); straight = rows and columns aligned.</dd></div>
+<div class="campo"><dt>Pitch <span class="unidad">mm</span></dt><dd>Distance between the centers of neighboring figures.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">% of pitch</span></dt><dd>Size of each figure in % of the step. If it would leave less rib than the minimum, it shrinks automatically (and warns).</dd></div>
+<div class="campo"><dt>Rotation <span class="unidad">°</span></dt><dd>Rotates each figure around its center (does not apply to the circle).</dd></div>
+<div class="campo"><dt>Web <span class="unidad">mm</span></dt><dd>Minimum width of sheet between two holes, so the plasma does not cut or warp it. 0 = automatic: 2 × thickness, minimum 5 mm. Below that, it is used anyway but warns.</dd></div>
+<div class="campo"><dt>Minimum hole <span class="unidad">mm</span></dt><dd>Holes smaller than this are removed (Ø of the circle that fits in the hole). 0 = automatic: 5 × thickness, minimum 6 mm.</dd></div>
+</dl></section>
+<section id="logo" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/logo.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Logo / image <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">A logo or drawing in PNG or JPG (as the customer sends it) becomes a part to cut: cut out of the sheet with bridges, or a loose silhouette, with or without the sign around it. You set the size; the image stays saved in the part so you can edit it later.</p></div></div>
+<h3>Image</h3><dl class="campos">
+<div class="campo"><dt>Image</dt><dd>PNG, JPG, BMP or WEBP. It is saved inside the part (up to 1600 px per side), so ✎ opens it again even if you move or delete the file.</dd></div>
+<div class="campo"><dt>Separate</dt><dd>Everything but the background = cuts everything that is not background (the transparent part of the PNG or the color of the edges). One color = only the chosen color. Light / dark = by brightness, for scans or photos of a drawing.</dd></div>
+<div class="campo"><dt>Color to cut</dt><dd>The main colors of the logo, from most to least area: touch the one to cut.<span class="opciones">1 · 2 · 3 · 4 · 5 · 6</span></dd></div>
+<div class="campo"><dt>Color tolerance</dt><dd>0 = automatic: the edge lies halfway between the drawing and what surrounds it. By hand: how far a pixel can stray from the color (or the background) to be counted; higher picks up shadows and smoothed edges.</dd></div>
+<div class="campo"><dt>Threshold adjustment</dt><dd>0 = automatic (Otsu). Positive takes more gray as drawing; negative, less.</dd></div>
+<div class="campo"><dt>Cut</dt><dd>The dark = dark drawing on a light background (the usual). The light = light drawing on dark.</dd></div>
+<div class="campo"><dt>Smoothing</dt><dd>Removes the pixel staircase. 0 = the edge as it is; higher rounds the small corners more.</dd></div>
+<div class="campo"><dt>Remove spots <span class="unidad">mm</span></dt><dd>Specks and holes with a side smaller than this (in mm, already at the final size) are discarded: JPG noise, dots.</dd></div>
+</dl>
+<h3>Part</h3><dl class="campos">
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl>
+<h3>Drawing scale</h3><dl class="campos">
+<div class="campo"><dt>Fit by</dt><dd>Choose width or height to set the size while keeping the proportions.</dd></div>
+<div class="campo"><dt>Dimension <span class="unidad">mm</span></dt><dd>Width or height of the drawing in mm, according to the chosen axis.</dd></div>
+</dl>
+<h3>Spacing</h3><dl class="campos">
+<div class="campo"><dt>Mode</dt><dd>«As is» keeps the drawing. «Fix spacing» tries to move independent cut-outs.</dd></div>
+<div class="campo"><dt>Minimum (0 = auto) <span class="unidad">mm</span></dt><dd>Minimum sheet between cuts. With 0 the larger of 5 mm and twice the thickness is used.</dd></div>
+</dl></section>
+<section id="cartel_figura" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/cartel_figura.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Sign with figure <span class="sello sello-pro">PRO</span> <span class="sello sello-demo">Bakery and icons in the DEMO</span></h2><p class="sec-intro">Ready-made sign with a figure (bakery, coffee shop, workshop…), an icon or your logo: you choose the figure, write the text in one or two lines and enter the sizes, and you get the whole sheet with the figure and the text cut out with bridges and the holes, ready for the nesting.</p></div></div>
+<h3>Shape</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>The figure of the sign: a trade one (bakery, coffee shop, workshop…), a sign icon or your logo (PNG or JPG). Only one figure.<span class="opciones">Bakery · Coffee shop · Auto repair shop · Icon · My logo</span></dd></div>
+<div class="campo"><dt>Icon</dt><dd>The icon used as the figure of the sign.<span class="opciones">Man · Woman · Man and woman · Accessible · Baby changing · No parking · No smoking · No entry · No pets · Exit · Arrow · 45° arrow · Curved arrow · Fire extinguisher · First aid · Assembly point · Electrical hazard · Warning · Bar · Beer · Coffee · Restaurant · Grill · WiFi · Parking · Pets · Stairs · Elevator</span></dd></div>
+<div class="campo"><dt>Image</dt><dd>PNG, JPG, BMP or WEBP. It is saved inside the part (up to 1600 px per side), so ✎ opens it again even if you move or delete the file.</dd></div>
+<div class="campo"><dt>Separate</dt><dd>Everything but the background = cuts everything that is not background (the transparent part of the PNG or the color of the edges). One color = only the chosen color. Light / dark = by brightness, for scans or photos of a drawing.</dd></div>
+<div class="campo"><dt>Color to cut</dt><dd>The main colors of the logo, from most to least area: touch the one to cut.<span class="opciones">1 · 2 · 3 · 4 · 5 · 6</span></dd></div>
+<div class="campo"><dt>Color tolerance</dt><dd>0 = automatic: the edge lies halfway between the drawing and what surrounds it. By hand: how far a pixel can stray from the color (or the background) to be counted; higher picks up shadows and smoothed edges.</dd></div>
+<div class="campo"><dt>Threshold adjustment</dt><dd>0 = automatic (Otsu). Positive takes more gray as drawing; negative, less.</dd></div>
+<div class="campo"><dt>Cut</dt><dd>The dark = dark drawing on a light background (the usual). The light = light drawing on dark.</dd></div>
+<div class="campo"><dt>Smoothing</dt><dd>Removes the pixel staircase. 0 = the edge as it is; higher rounds the small corners more.</dd></div>
+<div class="campo"><dt>Remove spots <span class="unidad">mm</span></dt><dd>Specks and holes with a side smaller than this (in mm, already at the final size) are discarded: JPG noise, dots.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the proportion of the template; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Line 1</h3><dl class="campos">
+<div class="campo"><dt>Text</dt><dd>The main text (for example, the trade). With a trade figure, empty = its name in capitals; with an icon or a logo you have to write it.</dd></div>
+<div class="campo"><dt>Font</dt><dd>One of the program&#x27;s 6 fonts.<span class="opciones">Anton · Bebas Neue · Archivo Black · Montserrat ExtraBold · Alfa Slab One · Pacifico</span></dd></div>
+<div class="campo"><dt>Spacing <span class="unidad">%</span></dt><dd>Extra space between letters, in % of the letter size (applies to both lines).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the proportion of the template; the capital height in mm is shown next to it.</dd></div>
+</dl>
+<h3>Line 2</h3><dl class="campos">
+<div class="campo"><dt>Text (optional)</dt><dd>Second line, for example the business name or the phone number. Empty = a single line.</dd></div>
+<div class="campo"><dt>Font</dt><dd>One of the program&#x27;s 6 fonts.<span class="opciones">Anton · Bebas Neue · Archivo Black · Montserrat ExtraBold · Alfa Slab One · Pacifico</span></dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the proportion of the template; the height in mm is shown next to it.</dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>The 9 sign shapes (the same as in Sign letters).<span class="opciones">Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the figure or the letters.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+</dl>
+<h3>Layout and ornament</h3><dl class="campos">
+<div class="campo"><dt>Layout</dt><dd>Figure on top and text below, or figure on the left and text on the right. Automatic = on the left if the sign is much wider than tall.</dd></div>
+<div class="campo"><dt>Ornament</dt><dd>Line with a diamond in the middle, between the figure and the text (or between the two lines), or nothing.<span class="opciones">Line with diamond · None</span></dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Width of the bridges that hold the islands of the letters and the figure (0 = 1.5 × thickness, minimum 3 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<h2 class="categoria" id="cat-formas-basicas">Basic shapes</h2>
+<section id="rectangulo" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/rectangulo.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Rectangle <span class="sello sello-demo">DEMO</span></h2><p class="sec-intro">Rectangular sheet with rounded corners and optional corner holes.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Horizontal size of the sheet.</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Vertical size of the sheet.</dd></div>
+<div class="campo"><dt>Corner radius (0 = square) <span class="unidad">mm</span></dt><dd>Rounds the four corners with that radius. 0 = sharp corners.</dd></div>
+</dl>
+<h3>Holes</h3><dl class="campos">
+<div class="campo"><dt>Ø corner holes (0 = none) <span class="unidad">mm</span></dt><dd>Diameter of a hole at each corner (to fasten the sheet). 0 = no holes.</dd></div>
+<div class="campo"><dt>Distance from hole center to edge <span class="unidad">mm</span></dt><dd>From the center of each hole to the two sheet edges next to it.</dd></div>
+</dl></section>
+<section id="disco" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/disco.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Disc / washer <span class="sello sello-demo">DEMO</span></h2><p class="sec-intro">Solid disc or washer (circular ring).</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Diameter of the outer edge.</dd></div>
+<div class="campo"><dt>Inside Ø (0 = solid disc) <span class="unidad">mm</span></dt><dd>Diameter of the center hole. 0 = solid disc; greater than 0 = washer.</dd></div>
+</dl></section>
+<section id="brida" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/brida.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Flange <span class="sello sello-demo">DEMO</span></h2><p class="sec-intro">Circular flange with equally spaced holes on a bolt circle.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the flange.</dd></div>
+<div class="campo"><dt>Inside Ø (0 = blind) <span class="unidad">mm</span></dt><dd>Diameter of the center hole (the pipe&#x27;s). 0 = blind flange, no center hole.</dd></div>
+</dl>
+<h3>Holes</h3><dl class="campos">
+<div class="campo"><dt>Ø bolt circle <span class="unidad">mm</span></dt><dd>Diameter of the circle where the centers of the bolt holes are.</dd></div>
+<div class="campo"><dt>Number of holes</dt><dd>How many bolt holes, spaced evenly on the bolt circle.</dd></div>
+<div class="campo"><dt>Ø holes <span class="unidad">mm</span></dt><dd>Diameter of each bolt hole.</dd></div>
+<div class="campo"><dt>First hole angle <span class="unidad">°</span></dt><dd>Angle of the first hole, measured from the right (horizontal axis) counterclockwise. With 8 holes, 22.5° places them beside the axes instead of on them.</dd></div>
+</dl></section>
+<h2 class="categoria" id="cat-desarrollos">Flat patterns</h2>
+<section id="t_cil_cil" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/t_cil_cil.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Tee pipe / pipe <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Branch of one pipe on another (main), at any angle and with offset. Generates the flat pattern of the branch and, optionally, the main pipe sheet with the hole.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Main outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the main pipe (the one that receives the other).</dd></div>
+<div class="campo"><dt>Branch outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the branch (the pipe being joined). It can be equal to or smaller than the main one.</dd></div>
+<div class="campo"><dt>Branch / main angle <span class="unidad">°</span></dt><dd>Angle between the axes of the two pipes. 90° = square tee; less than 90° = inclined branch.</dd></div>
+<div class="campo"><dt>Eccentricity (lateral offset) <span class="unidad">mm</span></dt><dd>Shifts the branch axis to one side of the main axis. 0 = axes that intersect. With an offset, the branch enters «from the side».</dd></div>
+<div class="campo"><dt>Branch length (from the main axis) <span class="unidad">mm</span></dt><dd>Measured along the branch axis, from the main axis to the free end of the branch.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Joint</dt><dd>Set-on: the branch rests on the outside of the main pipe (the cut takes the inside of the branch). Set-in: the branch goes into the main pipe up to its inner wall.</dd></div>
+<div class="campo"><dt>Seam position <span class="unidad">°</span></dt><dd>Where the branch seam is, in degrees around its axis: 0 = on the line of the main axis, 90 = at the side.</dd></div>
+<div class="campo"><dt>Split the branch into parts</dt><dd>Splits the flat pattern into that many identical sheets, so it fits on the plate or is easier to roll. Each part has its seam.</dd></div>
+</dl>
+<h3>Sheet</h3><dl class="campos">
+<div class="campo"><dt>Generate the main plate</dt><dd>Yes = the flat pattern of the main pipe sheet also comes out, with the hole already cut.<span class="opciones">No · Yes</span></dd></div>
+<div class="campo"><dt>Main plate length <span class="unidad">mm</span></dt><dd>Length of the main pipe sheet (along its axis). The axis crossing is in the middle of the sheet.</dd></div>
+</dl></section>
+<section id="t_rect_cil" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/t_rect_cil.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Tee rectangular branch on pipe <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Rectangular branch set on a round pipe, at 90° and centered. The branch is built from 4 sheets: 2 straight faces (side A) and 2 faces with the curved cut (side B, between the others). Optional: the pipe sheet with the hole.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Main outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the round pipe the branch rests on.</dd></div>
+<div class="campo"><dt>Branch: side parallel to the pipe axis (A) <span class="unidad">mm</span></dt><dd>Side of the branch parallel to the pipe axis. The 2 A faces are straight and have the full width.</dd></div>
+<div class="campo"><dt>Branch: side across the pipe (B) <span class="unidad">mm</span></dt><dd>Side of the branch that crosses the pipe. The 2 B faces have the curved cut and go between the A faces. It must be smaller than the main Ø.</dd></div>
+<div class="campo"><dt>Branch length (from the main axis) <span class="unidad">mm</span></dt><dd>From the pipe axis to the free end of the branch.</dd></div>
+</dl>
+<h3>Sheet</h3><dl class="campos">
+<div class="campo"><dt>Generate the main plate</dt><dd>Yes = the flat pattern of the pipe sheet also comes out, with the rectangular hole already cut.<span class="opciones">No · Yes</span></dd></div>
+<div class="campo"><dt>Main plate length <span class="unidad">mm</span></dt><dd>Length of the main pipe sheet (along its axis). The hole is centered.</dd></div>
+</dl></section>
+<section id="t_cil_rect" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/t_cil_rect.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Tee round branch on box <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Round pipe branch on a flat face (box, hopper or rectangular duct), at 90° or inclined. Generates the flat pattern of the branch and, optionally, the face sheet with the hole (circle or ellipse).</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Branch outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the pipe joined onto the flat face.</dd></div>
+<div class="campo"><dt>Branch / face angle <span class="unidad">°</span></dt><dd>Angle between the branch axis and the face. 90° = perpendicular (round hole); less = inclined (ellipse).</dd></div>
+<div class="campo"><dt>Branch length (on its axis, from the face) <span class="unidad">mm</span></dt><dd>From the point where the branch axis touches the face to the free end.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam position <span class="unidad">°</span></dt><dd>Where the branch seam is, in degrees around its axis: 0 = on the acute-angle side.</dd></div>
+<div class="campo"><dt>Split the branch into parts</dt><dd>Splits the flat pattern into that many identical sheets, so it fits on the plate or is easier to roll. Each part has its seam.</dd></div>
+</dl>
+<h3>Sheet</h3><dl class="campos">
+<div class="campo"><dt>Generate the face plate</dt><dd>Yes = the face sheet also comes out with the hole (circle or ellipse) already cut.<span class="opciones">No · Yes</span></dd></div>
+<div class="campo"><dt>Face plate: length (in the direction of inclination) <span class="unidad">mm</span></dt><dd>Length of that sheet, in the direction the branch leans. The hole is centered.</dd></div>
+<div class="campo"><dt>Face plate: width <span class="unidad">mm</span></dt><dd>Width of that sheet (the other direction).</dd></div>
+</dl></section>
+<section id="codo_sectores" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/codo_sectores.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Segmented round elbow <span class="sello sello-demo">DEMO</span></h2><p class="sec-intro">Segmented sheet-metal elbow: two ends (half segment) and full middle segments. The segments nest into each other rotated 180°, and the nesting takes advantage of it.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the pipe.</dd></div>
+<div class="campo"><dt>Total bend angle <span class="unidad">°</span></dt><dd>How much the elbow turns. 90° = square elbow.</dd></div>
+<div class="campo"><dt>Number of pieces (segments)</dt><dd>Total number of segments, counting the two ends (which are half segments). E.g.: 5 = 2 ends + 3 middle ones. More segments = smoother elbow.</dd></div>
+<div class="campo"><dt>Bend radius (to the axis) <span class="unidad">mm</span></dt><dd>Elbow radius measured to the pipe axis. Usually 1 to 1.5 times the diameter.</dd></div>
+<div class="campo"><dt>Straight run at each end <span class="unidad">mm</span></dt><dd>Straight piece added at the tip of each end (for welding or flanging). 0 = no straight piece.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam</dt><dd>Where the longitudinal pipe seam is: throat (inside of the elbow), heel (outside) or side.</dd></div>
+<div class="campo"><dt>Split each segment into parts</dt><dd>Splits each segment into that many sheets, if it does not fit on the plate.</dd></div>
+</dl></section>
+<section id="codo_rect" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/codo_rect.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Rectangular elbow <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Rectangular duct elbow: 2 flat side cheeks (ring sector) and 2 rolled wrappers (throat and heel) that go between the cheeks. Outside section dimensions.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Section: side in the plane of the bend <span class="unidad">mm</span></dt><dd>Side of the section in the plane of the elbow: distance between throat and heel, measured outside.</dd></div>
+<div class="campo"><dt>Section: perpendicular side <span class="unidad">mm</span></dt><dd>The other side of the section: width between the side cheeks, measured outside.</dd></div>
+<div class="campo"><dt>Inner radius (throat, outside) <span class="unidad">mm</span></dt><dd>Throat radius (the inner wrapper), measured outside. 0 = sharp-cornered throat.</dd></div>
+<div class="campo"><dt>Bend angle <span class="unidad">°</span></dt><dd>How much the elbow turns. 90° = square elbow.</dd></div>
+<div class="campo"><dt>Straight run at the inlet <span class="unidad">mm</span></dt><dd>Straight piece at the inlet, added to cheeks and wrappers. 0 = none.</dd></div>
+<div class="campo"><dt>Straight run at the outlet <span class="unidad">mm</span></dt><dd>Straight piece at the outlet. 0 = none.</dd></div>
+</dl></section>
+<section id="curva_directa_90" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/curva_directa_90.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Miter elbow 90° <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Square round-pipe elbow with a single 45° cut (miter). Two straight legs.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the pipe.</dd></div>
+<div class="campo"><dt>Length of run 1 (on the axis) <span class="unidad">mm</span></dt><dd>Length of one leg along the axis, from the free end to where the two axes cross. It must be greater than radius × tan(angle / 2).</dd></div>
+<div class="campo"><dt>Length of run 2 (on the axis) <span class="unidad">mm</span></dt><dd>Length of the other leg, measured the same way (free end → axis crossing).</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam</dt><dd>Where the longitudinal pipe seam is: throat (inside of the elbow), heel (outside) or side.</dd></div>
+<div class="campo"><dt>Split each run into parts</dt><dd>Splits the flat pattern into that many identical sheets, so it fits on the plate or is easier to roll. Each part has its seam.</dd></div>
+</dl></section>
+<section id="curva_directa" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/curva_directa.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Miter elbow <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Round pipe elbow with a single oblique cut (miter): two straight legs at the angle you want. Each leg is measured along the axis, up to where the two axes cross.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the pipe.</dd></div>
+<div class="campo"><dt>Bend angle <span class="unidad">°</span></dt><dd>How much the pipe changes direction (90° = square elbow). It has a single oblique cut.</dd></div>
+<div class="campo"><dt>Length of run 1 (on the axis) <span class="unidad">mm</span></dt><dd>Length of one leg along the axis, from the free end to where the two axes cross. It must be greater than radius × tan(angle / 2).</dd></div>
+<div class="campo"><dt>Length of run 2 (on the axis) <span class="unidad">mm</span></dt><dd>Length of the other leg, measured the same way (free end → axis crossing).</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam</dt><dd>Where the longitudinal pipe seam is: throat (inside of the elbow), heel (outside) or side.</dd></div>
+<div class="campo"><dt>Split each run into parts</dt><dd>Splits the flat pattern into that many identical sheets, so it fits on the plate or is easier to roll. Each part has its seam.</dd></div>
+</dl></section>
+<section id="desvio_paralelo" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/desvio_paralelo.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Round parallel offset <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Round pipe Z offset: parallel inlet and outlet, shifted a given distance, joined by an inclined piece with two oblique cuts. The three pieces are measured along the axis.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the pipe.</dd></div>
+<div class="campo"><dt>Offset between axes <span class="unidad">mm</span></dt><dd>Distance between the inlet and outlet axes, measured perpendicular to them (how far the pipe «shifts»).</dd></div>
+<div class="campo"><dt>Angle of the inclined run <span class="unidad">°</span></dt><dd>Inclination of the middle piece relative to the straight legs. With a larger angle, the offset is shorter.</dd></div>
+<div class="campo"><dt>Inlet run length (on the axis) <span class="unidad">mm</span></dt><dd>Length of the inlet leg along the axis, from the free end to the crossing with the axis of the inclined piece. It must be greater than radius × tan(angle / 2).</dd></div>
+<div class="campo"><dt>Outlet run length (on the axis) <span class="unidad">mm</span></dt><dd>Length of the outlet leg, measured the same way.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam</dt><dd>Where the longitudinal pipe seam is: throat (inside of the elbow), heel (outside) or side.</dd></div>
+<div class="campo"><dt>Split each run into parts</dt><dd>Splits the flat pattern into that many identical sheets, so it fits on the plate or is easier to roll. Each part has its seam.</dd></div>
+</dl></section>
+<section id="tronco_cono" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/tronco_cono.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Truncated cone / reducer <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Reducer between two parallel circular ends. Concentric (exact flat pattern in arcs) or eccentric (flat pattern by triangulation). It can be split into parts if it does not fit on the plate.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Large opening outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the large end.</dd></div>
+<div class="campo"><dt>Small opening outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the small end. 0 = complete cone, pointed.</dd></div>
+<div class="campo"><dt>Height between openings <span class="unidad">mm</span></dt><dd>Distance between the planes of the two (parallel) ends.</dd></div>
+<div class="campo"><dt>Eccentricity (offset of the small opening) <span class="unidad">mm</span></dt><dd>Offset of the center of the small end relative to the large one. 0 = concentric. (larger Ø − smaller Ø) / 2 = one side is vertical.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam position <span class="unidad">°</span></dt><dd>Where the seam is, in degrees: 0 = on the side toward which the small end is shifted.</dd></div>
+<div class="campo"><dt>Split into parts</dt><dd>Splits the flat pattern into that many sheets, so it fits on the plate.</dd></div>
+</dl></section>
+<section id="tronco_piramide" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/tronco_piramide.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Hopper bottom (truncated pyramid) <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Rectangular truncated pyramid between a large and a small end, centered or off-center (hopper bottom). Flat pattern by faces, in 1 part with bends, 2 halves or 4 faces.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Large opening: side A (outside) <span class="unidad">mm</span></dt><dd>Side A of the large end, measured outside.</dd></div>
+<div class="campo"><dt>Large opening: side B (outside) <span class="unidad">mm</span></dt><dd>Side B of the large end, measured outside.</dd></div>
+<div class="campo"><dt>Small opening: side a (outside) <span class="unidad">mm</span></dt><dd>Side of the small end in the A direction, outside.</dd></div>
+<div class="campo"><dt>Small opening: side b (outside) <span class="unidad">mm</span></dt><dd>Side of the small end in the B direction, outside.</dd></div>
+<div class="campo"><dt>Small opening offset in A <span class="unidad">mm</span></dt><dd>Shifts the small end in the A direction. 0 = centered.</dd></div>
+<div class="campo"><dt>Small opening offset in B <span class="unidad">mm</span></dt><dd>Shifts the small end in the B direction. 0 = centered.</dd></div>
+<div class="campo"><dt>Height between openings <span class="unidad">mm</span></dt><dd>Distance between the planes of the two ends.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Build (1 piece, 2 halves or 4 faces)</dt><dd>1 = a single sheet with bends; 2 = two halves; 4 = one sheet per face (to weld at the edges).</dd></div>
+<div class="campo"><dt>Face where the flat pattern starts (0 to 3)</dt><dd>Face where the flat pattern starts: changes where the seam falls. 0 = +y side, 1 = −x, 2 = −y, 3 = +x.</dd></div>
+</dl></section>
+<section id="transicion_rect_red" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/transicion_rect_red.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Rectangular to round transition <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Transition between a rectangular and a round parallel end, centered or offset: flat faces on the sides and cones at the corners. The bend lines go to the PDF plan; the DXF only has the cut.</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Rectangular opening: side A (in X) <span class="unidad">mm</span></dt><dd>Side A of the rectangular end (in X), outside.</dd></div>
+<div class="campo"><dt>Rectangular opening: side B (in Y) <span class="unidad">mm</span></dt><dd>Side B of the rectangular end (in Y), outside.</dd></div>
+<div class="campo"><dt>Round opening outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the round end.</dd></div>
+<div class="campo"><dt>Height between openings <span class="unidad">mm</span></dt><dd>Distance between the planes of the two (parallel) ends.</dd></div>
+<div class="campo"><dt>Round opening offset in X <span class="unidad">mm</span></dt><dd>Offset of the round end in X, between the centers of the two ends. 0 = centered.</dd></div>
+<div class="campo"><dt>Round opening offset in Y <span class="unidad">mm</span></dt><dd>Offset of the round end in Y. 0 = centered.</dd></div>
+</dl>
+<h3>Assembly</h3><dl class="campos">
+<div class="campo"><dt>Seam</dt><dd>On which side of the rectangular end the seam is: in the middle of side A or of side B.<span class="opciones">Middle of side A · Middle of side B</span></dd></div>
+<div class="campo"><dt>Split into parts</dt><dd>1 = one sheet; 2 = two halves; 4 = one part per corner. The splits go in the middle of the sides.</dd></div>
+<div class="campo"><dt>Bend lines per corner</dt><dd>How many bend lines the cone at each corner has (bump bending). More lines = smoother curve. The edge with the flat faces is always marked.</dd></div>
+</dl></section>
+<section id="helicoide" class="seccion figura"><div class="fig-cab"><img class="fig" src="../../img/fig/helicoide.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Helicoid (screw conveyor flight) <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Screw conveyor flight, one turn per part: a ring with a sector cut out is cut and stretched to the pitch. The thickness does not change the flat pattern (it only counts for the material).</p></div></div>
+<dl class="campos">
+<div class="campo"><dt>Flight outside Ø <span class="unidad">mm</span></dt><dd>Outside diameter of the flight (that of the finished screw conveyor).</dd></div>
+<div class="campo"><dt>Shaft Ø (inside) <span class="unidad">mm</span></dt><dd>Diameter of the shaft or pipe the flight is welded to.</dd></div>
+<div class="campo"><dt>Pitch (advance per turn) <span class="unidad">mm</span></dt><dd>How much the flight advances in one turn. Each part is one turn.</dd></div>
+</dl></section>
+<h2 class="categoria" id="cat-paneles-calados">Cut-out panels</h2>
+<section id="paneles" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/paneles.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Cut-out panel <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Sheet with decorative holes (screens, facades, dividers): organic (Voronoi) or geometric pattern, with gradient, inside any of the 9 frames. One part for the nesting.</p></div></div>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>Outer shape of the sheet.<span class="opciones">Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the panel (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the panel.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Plain band, with no holes, between the edge of the panel and the cut-out.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape: rectangle = corner radius (0 = sharp); inverted or chamfered corners = corner size; top arch = arch height; ticket = how far the curved sides go in; hexagon = length of the points; shield = height of the curved part. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the panel.</dd></div>
+</dl>
+<h3>Pattern</h3><dl class="campos">
+<div class="campo"><dt>Pattern</dt><dd>Organic = irregular cells like a natural honeycomb (Voronoi); geometric = identical figures on a grid.</dd></div>
+<div class="campo"><dt>Cell <span class="unidad">mm</span></dt><dd>Average distance between the centers of neighboring holes (hole + rib). Smaller = more holes.</dd></div>
+<div class="campo"><dt>Irregularity <span class="unidad">%</span></dt><dd>0 % = almost identical cells (honeycomb); 50 % = natural; 100 % = more mix of sizes and shapes.</dd></div>
+<div class="campo"><dt>Hole radius <span class="unidad">mm</span></dt><dd>Rounding of the corners of each hole. 0 = sharp corners.</dd></div>
+<div class="campo"><dt>Shape</dt><dd>Shape of each hole of the geometric pattern.<span class="opciones">Circle · Hexagon · Square · Diamond</span></dd></div>
+<div class="campo"><dt>Grid</dt><dd>Staggered = rows shifted half a step (denser); straight = rows and columns aligned.</dd></div>
+<div class="campo"><dt>Pitch <span class="unidad">mm</span></dt><dd>Distance between the centers of neighboring figures.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">% of pitch</span></dt><dd>Size of each figure in % of the step. If it would leave less rib than the minimum, it shrinks automatically (and warns).</dd></div>
+<div class="campo"><dt>Rotation <span class="unidad">°</span></dt><dd>Rotates each figure around its center (does not apply to the circle).</dd></div>
+<div class="campo"><dt>Variant</dt><dd>Changes the draw of the organic pattern. The same number always gives the same panel.</dd></div>
+</dl>
+<h3>Gradient</h3><dl class="campos">
+<div class="campo"><dt>Gradient</dt><dd>Varies the size across the panel: horizontal (left to right), vertical (bottom to top) or from the center to the corners. Uniform = all the same.</dd></div>
+<div class="campo"><dt>At start <span class="unidad">%</span></dt><dd>Size at the start of the gradient, in % (of the cell in the organic one, of the figure in the geometric one). 100 % = the size chosen above.</dd></div>
+<div class="campo"><dt>At end <span class="unidad">%</span></dt><dd>Size at the end of the gradient, in %. Smaller than the start = the holes shrink toward the end.</dd></div>
+</dl>
+<h3>Cutting</h3><dl class="campos">
+<div class="campo"><dt>Web <span class="unidad">mm</span></dt><dd>Minimum width of sheet between two holes, so the plasma does not cut or warp it. 0 = automatic: 2 × thickness, minimum 5 mm. Below that, it is used anyway but warns.</dd></div>
+<div class="campo"><dt>Minimum hole <span class="unidad">mm</span></dt><dd>Holes smaller than this are removed (Ø of the circle that fits in the hole). 0 = automatic: 5 × thickness, minimum 6 mm.</dd></div>
+</dl></section>
+<h2 class="categoria" id="cat-íconos">Icons</h2>
+<section id="iconos_banos" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/iconos_banos.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Restrooms <span class="sello sello-demo">DEMO</span></h2><p class="sec-intro">Restroom icons (man, woman, both, accessible and baby changing), cut out of the sheet or as a loose part, with or without the sign around them.</p></div></div>
+<h3>Icon</h3><dl class="campos">
+<div class="campo"><dt>Icon</dt><dd>The drawing. Each icon is designed for plasma: thick strokes and space between the parts.<span class="opciones">Man · Woman · Man and woman · Accessible · Baby changing</span></dd></div>
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<section id="iconos_prohibicion" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/iconos_prohibicion.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Prohibitions <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Ready-made prohibition signs (circle and bar with their figure): parking, smoking, entry and pets.</p></div></div>
+<h3>Icon</h3><dl class="campos">
+<div class="campo"><dt>Icon</dt><dd>The drawing. Each icon is designed for plasma: thick strokes and space between the parts.<span class="opciones">No parking · No smoking · No entry · No pets</span></dd></div>
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<section id="iconos_seguridad" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/iconos_seguridad.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Exit and safety <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Exit, arrows, fire extinguisher, first aid, assembly point, electrical hazard and caution.</p></div></div>
+<h3>Icon</h3><dl class="campos">
+<div class="campo"><dt>Icon</dt><dd>The drawing. Each icon is designed for plasma: thick strokes and space between the parts.<span class="opciones">Exit · Arrow · 45° arrow · Curved arrow · Fire extinguisher · First aid · Assembly point · Electrical hazard · Warning</span></dd></div>
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<section id="iconos_comercio" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/iconos_comercio.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Shops and food <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Bar, beer, coffee, restaurant, grill, WiFi and parking.</p></div></div>
+<h3>Icon</h3><dl class="campos">
+<div class="campo"><dt>Icon</dt><dd>The drawing. Each icon is designed for plasma: thick strokes and space between the parts.<span class="opciones">Bar · Beer · Coffee · Restaurant · Grill · WiFi · Parking</span></dd></div>
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<section id="iconos_varios" class="seccion figura"><div class="fig-cab"><img class="fig" src="../fig/iconos_varios.webp" width="176" height="132" alt="" loading="lazy"><div><h2>Miscellaneous <span class="sello sello-pro">PRO</span></h2><p class="sec-intro">Pets, stairs and elevator.</p></div></div>
+<h3>Icon</h3><dl class="campos">
+<div class="campo"><dt>Icon</dt><dd>The drawing. Each icon is designed for plasma: thick strokes and space between the parts.<span class="opciones">Pets · Stairs · Elevator</span></dd></div>
+<div class="campo"><dt>Mode</dt><dd>Cut-out = the drawing is left as a hole in the sheet (the islands, with bridges). Silhouette = the drawing comes out as a loose part (separate pieces are joined automatically).</dd></div>
+<div class="campo"><dt>Size <span class="unidad">mm</span></dt><dd>Size of the longest side of the icon (width or height, whichever is larger). The other one is proportional.</dd></div>
+<div class="campo"><dt>Mirror</dt><dd>Mirrored = the drawing flipped from left to right (an arrow pointing the other way).<span class="opciones">Normal · Mirrored</span></dd></div>
+<div class="campo"><dt>Rotation</dt><dd>Rotates the drawing clockwise (for example, an arrow pointing up or down).<span class="opciones">0° · 90° · 180° · 270°</span></dd></div>
+</dl>
+<h3>Frame</h3><dl class="campos">
+<div class="campo"><dt>Shape</dt><dd>None = only the cut-out drawing, in DXF (you build the sheet in the CAD). With a shape = the whole sign sheet with the icon cut out, ready for the nesting.<span class="opciones">None · Rectangle · Inverted corners · Chamfered corners · Arched top · Ticket · Elongated hexagon · Shield · Circle · Oval</span></dd></div>
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Total width of the sign (for the circle, the diameter).</dd></div>
+<div class="campo"><dt>Height <span class="unidad">mm</span></dt><dd>Total height of the sign.</dd></div>
+<div class="campo"><dt>Margin <span class="unidad">mm</span></dt><dd>Minimum distance between the edge of the sign and the icon.</dd></div>
+<div class="campo"><dt>Detail <span class="unidad">mm</span></dt><dd>Depends on the shape, as in Sign letters: corner radius, chamfer size, arch height, etc. Except for the rectangle, 0 = an automatic size.</dd></div>
+<div class="campo"><dt>Holes</dt><dd>None, 2 at the top (for hanging) or 4 (one near each corner).<span class="opciones">None · 2 at the top (to hang) · 4</span></dd></div>
+<div class="campo"><dt>Hole Ø <span class="unidad">mm</span></dt><dd>Diameter of the mounting holes.</dd></div>
+<div class="campo"><dt>To edge <span class="unidad">mm</span></dt><dd>From the center of the hole to the edge of the sign.</dd></div>
+<div class="campo"><dt>Size <span class="unidad">%</span></dt><dd>100 % = the largest that fits in the sign with the margin; the size in mm is shown next to it.</dd></div>
+</dl>
+<h3>Bridges</h3><dl class="campos">
+<div class="campo"><dt>Width <span class="unidad">mm</span></dt><dd>Cut-out: width of the bridges that hold the islands (0 = 1.5 × thickness, minimum 3 mm). Silhouette: width of the joints between separate pieces (0 = 2 × thickness, minimum 5 mm).</dd></div>
+<div class="campo"><dt>Per island</dt><dd>Automatic = 2 bridges on large islands and 1 on small ones. Or fixed 1 or 2.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

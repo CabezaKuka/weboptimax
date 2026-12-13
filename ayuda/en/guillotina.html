@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shear (guillotine) · optiMAX help</title>
+<meta name="description" content="Sheets for the shear, with the cuts in order.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../guillotina.html" hreflang="es" lang="es">Español</a> · <a href="../pt/guillotina.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html" aria-current="page">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Shear (guillotine)</h1>
+<p class="intro">Arranges rectangular parts on sheets to cut them with a shear: all the cuts go from edge to edge, the way the machine makes them, and they are numbered in the order they are made.</p>
+<p class="intro">Order of use: choose material and sheet, enter the parts (height, length and quantity), set your shear&#x27;s maximum cut length and press CALCULATE. In the DEMO, up to 5 parts in total.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#material">Material and sheet</a><a href="#piezas">Parts to cut (height × length)</a><a href="#resultado">Result and output</a></nav>
+<section id="material" class="seccion"><h2>Material and sheet</h2>
+<dl class="campos">
+<div class="campo"><dt>Material (sheet)</dt><dd>Sheet from the list in Settings → Materials (weight and price).</dd></div>
+<div class="campo"><dt>Sheet size</dt><dd>Most used sizes; «Other» = by hand.</dd></div>
+<div class="campo"><dt>Length / Width (mm)</dt><dd>Sheet size.</dd></div>
+<div class="campo"><dt>Cut width (mm)</dt><dd>What is lost at each cut. On a shear it is usually 0.</dd></div>
+<div class="campo"><dt>Edge trim (mm)</dt><dd>Band discarded on the four edges of the sheet (damaged or out-of-square edges).</dd></div>
+<div class="campo"><dt>Max. cut length (mm)</dt><dd>What your shear cuts from end to end. A longer cut is not used. 0 = no limit.</dd></div>
+<div class="campo"><dt>Allow rotating the parts (no grain)</dt><dd>Lets the parts rotate 90°. Uncheck it if the sheet has a grain or pattern that must go one way.</dd></div>
+<div class="campo"><dt>Spread the remnant over the price <span class="sello sello-pro">PRO</span></dt><dd>The price of each part includes its share of the remnant.</dd></div>
+</dl></section>
+<section id="piezas" class="seccion"><h2>Parts to cut (height × length)</h2>
+<dl class="campos">
+<div class="campo"><dt>Height / Length / Qty.</dt><dd>Size and quantity of each part; it is added to the list.</dd></div>
+<div class="campo"><dt>Paste from Excel</dt><dd>Pastes three columns copied from Excel: height, length and quantity.</dd></div>
+<div class="campo"><dt>Import… / Clear</dt><dd>Reads the list from a CSV or Excel file, or clears it.</dd></div>
+</dl></section>
+<section id="resultado" class="seccion"><h2>Result and output</h2>
+<dl class="campos">
+<div class="campo"><dt>CALCULATE</dt><dd>Draws the sheets with the cuts numbered in order.</dd></div>
+<div class="campo"><dt>Price per part <span class="sello sello-pro">PRO</span></dt><dd>Cost of each part according to the sheet price.</dd></div>
+<div class="campo"><dt>Save PDF… <span class="sello sello-pro">PRO</span></dt><dd>Cutting plan as PDF.</dd></div>
+<div class="campo"><dt>Copy for Excel <span class="sello sello-pro">PRO</span></dt><dd>Copies the result for a spreadsheet.</dd></div>
+<div class="campo"><dt>Save project / Open project… / New <span class="sello sello-pro">PRO</span></dt><dd>Saves or opens the job in a .nesting file.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

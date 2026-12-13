@@ -15,7 +15,7 @@
 <header class="barra">
   <a class="marca" href="../../" aria-label="optiMAX, página principal"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
   <span class="barra-tit">Ajuda</span>
-  <span class="idiomas" aria-label="Idioma"><a href="../nesting.html" hreflang="es" lang="es">Español</a> · <span>Português</span></span>
+  <span class="idiomas" aria-label="Idioma"><a href="../nesting.html" hreflang="es" lang="es">Español</a> · <span>Português</span> · <a href="../en/nesting.html" hreflang="en" lang="en">English</a></span>
   <a class="barra-link" href="../../#descargar">Baixar a DEMO</a>
 </header>
 <div class="marco">
@@ -39,6 +39,8 @@
 <section id="encabezado" class="seccion"><h2>Barra superior</h2>
 <dl class="campos">
 <div class="campo"><dt>Trabalho aberto</dt><dd>O quadro no meio da barra: tipo de trabalho (chapa, barras, guilhotina, portões, escadas ou tremonhas), nome do projeto e se há alterações não salvas. O optiMAX trabalha com um trabalho por vez. Se for de um módulo, um clique volta à janela dele.</dd></div>
+<div class="campo"><dt>Menus</dt><dd>Arquivo, Editar, Exibir, Módulos, Ferramentas e Ajuda, no topo, como em qualquer programa do Windows. O que não pode ser usado no momento aparece desativado e o atalho de teclado fica à direita. Com um menu aberto, ← e → passam para o vizinho.</dd></div>
+<div class="campo"><dt>Barra de status</dt><dd>A faixa de baixo, em todas as janelas: mensagens do programa, o trabalho aberto e se está salvo, e a licença.</dd></div>
 <div class="campo"><dt>?</dt><dd>Abre esta ajuda no navegador (também com F1).</dd></div>
 <div class="campo"><dt>⚙</dt><dd>Configurações do sistema: materiais, perfis, custos e dados da empresa.</dd></div>
 <div class="campo"><dt>ⓘ</dt><dd>Sobre: versão instalada, licença e procurar atualizações.</dd></div>
@@ -59,12 +61,18 @@
 </dl></section>
 <section id="piezas" class="seccion"><h2>Peças</h2>
 <dl class="campos">
-<div class="campo"><dt>＋ DXF</dt><dd>Adiciona peças a partir de arquivos DXF (você pode escolher vários). As unidades do arquivo são detectadas sozinhas; se forem duvidosas, a peça mostra um aviso ⚠ com a conversão feita.</dd></div>
-<div class="campo"><dt>✚ Criar</dt><dd>Abre «Criar peça»: primeiro você escolhe a categoria (Placas, Logos, Planificações, Letras, Vazados ou Ícones) e a janela dela se abre. Ver «Criar peça».</dd></div>
-<div class="campo"><dt>◉ Foto</dt><dd>Peça a partir de uma foto sobre a folha de calibração. Ver «Peça a partir de uma foto».</dd></div>
+<div class="campo"><dt>Coluna de ferramentas</dt><dd>À esquerda da lista, de cima para baixo: Selecionar (V), Mover a vista (H), Adicionar DXF, Criar peça, Placas, Peça a partir de uma foto, Ajustar à vista e Revisão de corte. O nome de cada uma aparece ao deixar o mouse em cima.</dd></div>
+<div class="campo"><dt>Selecionar (V)</dt><dd>Um clique numa peça (na lista ou na chapa) mostra os dados à direita: medidas, área, perímetro, de onde veio e a quantidade, com Editar, Duplicar e Remover. Um clique na chapa mostra os dados dela (medida, peças, aproveitamento, sobra e metros de corte). Esc ou um clique fora volta às opções do cálculo.</dd></div>
+<div class="campo"><dt>Mover a vista (H)</dt><dd>Arraste a chapa para movê-la; a roda aproxima e afasta. Com Selecionar também se arrasta, mas o clique seleciona.</dd></div>
+<div class="campo"><dt>Adicionar DXF</dt><dd>Adiciona peças a partir de arquivos DXF (você pode escolher vários). As unidades do arquivo são detectadas sozinhas; se forem duvidosas, a peça mostra um aviso ⚠ com a conversão feita.</dd></div>
+<div class="campo"><dt>Criar peça</dt><dd>Abre «Criar peça»: primeiro você escolhe a categoria (Placas, Logos, Planificações, Letras, Vazados ou Ícones) e a janela dela se abre. Ver «Criar peça».</dd></div>
+<div class="campo"><dt>Peça a partir de uma foto</dt><dd>Peça a partir de uma foto sobre a folha de calibração. Ver «Peça a partir de uma foto».</dd></div>
 <div class="campo"><dt>− quantidade +</dt><dd>Quantas peças iguais cortar. 0 = a peça fica na lista mas não é distribuída.</dd></div>
 <div class="campo"><dt>✎</dt><dd>Só em peças criadas no programa: abre de novo «Criar peça» com seus dados para alterá-la.</dd></div>
 <div class="campo"><dt>✕</dt><dd>Tira a peça da lista.</dd></div>
+<div class="campo"><dt>Clique direito numa peça</dt><dd>Editar, somar ou tirar uma, copiar, colar, duplicar (sai com «(cópia)» no nome) ou remover. Um clique marca a peça: Del a remove, Ctrl+C / Ctrl+V a copiam e Ctrl+D a duplica.</dd></div>
+<div class="campo"><dt>Desfazer / Refazer</dt><dd>Ctrl+Z e Ctrl+Y (ou o menu Editar) desfazem e refazem as alterações da lista: peças adicionadas, removidas e quantidades.</dd></div>
+<div class="campo"><dt>Painéis</dt><dd>A lista de peças, a chapa e as opções são separadas por divisores: arraste-os para mudar a largura (fica salva). Exibir → Restaurar os painéis volta à largura de fábrica.</dd></div>
 </dl></section>
 <section id="multipieza" class="seccion"><h2>DXF com várias peças</h2><p class="sec-intro">Se um DXF traz várias peças desenhadas, abre uma janela para importá-las separadamente.</p>
 <dl class="campos">
@@ -113,7 +121,7 @@
 <div class="campo"><dt>Custo da chapa <span class="sello sello-pro">PRO</span></dt><dd>Custo da chapa usada, descontando a sobra útil.</dd></div>
 <div class="campo"><dt>‹ ›</dt><dd>Passa de uma chapa para outra (também com as miniaturas abaixo).</dd></div>
 <div class="campo"><dt>Orçamento <span class="sello sello-pro">PRO</span></dt><dd>Custo de chapa e de corte do trabalho, e orçamento em PDF (ver abaixo).</dd></div>
-<div class="campo"><dt>Ajustar</dt><dd>Volta a enquadrar o desenho da chapa.</dd></div>
+<div class="campo"><dt>Ajustar à vista</dt><dd>Volta a enquadrar o desenho da chapa (também com clique duplo). Fica na coluna de ferramentas, com Revisão de corte.</dd></div>
 </dl></section>
 <section id="exportar" class="seccion"><h2>Exportar DXF</h2><p class="sec-intro">Ao terminar, o programa lê de novo cada arquivo e verifica medidas, posições, borda e separação. O DXF leva só o que se corta; marcas e dobras vão para o plano PDF.</p>
 <dl class="campos">

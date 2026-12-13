@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System settings · optiMAX help</title>
+<meta name="description" content="Materials, profiles, costs and company data.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../ajustes.html" hreflang="es" lang="es">Español</a> · <a href="../pt/ajustes.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html" aria-current="page">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>System settings</h1>
+<p class="intro">Fixed shop data used by the whole program. It opens with ⚙ in the main window. In the DEMO it is visible but prices, costs and company data cannot be changed.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#materiales">Materials</a><a href="#costos">Costs and currency</a><a href="#empresa">Company</a><a href="#barras-perfiles">Bars and profiles</a></nav>
+<section id="materiales" class="seccion"><h2>Materials</h2><p class="sec-intro">The sheets you use, one per row.</p>
+<dl class="campos">
+<div class="campo"><dt>Name</dt><dd>How it appears in the materials list (e.g.: «Mild steel 2 mm»).</dd></div>
+<div class="campo"><dt>Thickness (mm)</dt><dd>Sheet thickness.</dd></div>
+<div class="campo"><dt>kg/m²</dt><dd>Weight per square meter (steel: 7.85 × thickness).</dd></div>
+<div class="campo"><dt>Price/m² <span class="sello sello-pro">PRO</span></dt><dd>Price per square meter of sheet.</dd></div>
+<div class="campo"><dt>Cut speed (mm/min) <span class="sello sello-pro">PRO</span></dt><dd>Cutting speed of your machine for that thickness (the feed F). 0 = no data.</dd></div>
+<div class="campo"><dt>Pierce (s) <span class="sello sello-pro">PRO</span></dt><dd>Machine pause at each pierce.</dd></div>
+<div class="campo"><dt>＋ Add material / ✕</dt><dd>Adds a row or deletes it.</dd></div>
+</dl></section>
+<section id="costos" class="seccion"><h2>Costs and currency</h2>
+<dl class="campos">
+<div class="campo"><dt>Currency <span class="sello sello-pro">PRO</span></dt><dd>Text shown with the prices throughout the program (e.g.: Bs, USD, $).</dd></div>
+<div class="campo"><dt>Machine cost per hour <span class="sello sello-pro">PRO</span></dt><dd>What one hour of cutting costs you (machine, consumables, operator).</dd></div>
+<div class="campo"><dt>Markup (factor) <span class="sello sello-pro">PRO</span></dt><dd>Price = cost × margin. 1 = no profit; 1.3 = 30 % above cost.</dd></div>
+<div class="campo"><dt>Rapid travel (mm/min) <span class="sello sello-pro">PRO</span></dt><dd>Speed of the machine when it moves without cutting, to estimate the time.</dd></div>
+</dl></section>
+<section id="empresa" class="seccion"><h2>Company</h2><p class="sec-intro">Header of the PDF quotes.</p>
+<dl class="campos">
+<div class="campo"><dt>Company or shop name · Tax ID · Phone · Address · Email <span class="sello sello-pro">PRO</span></dt><dd>Your data.</dd></div>
+<div class="campo"><dt>Quote validity (days) <span class="sello sello-pro">PRO</span></dt><dd>How many days the quote is valid (shown in the PDF). 0 = not stated.</dd></div>
+</dl></section>
+<section id="barras-perfiles" class="seccion"><h2>Bars and profiles</h2><p class="sec-intro">The bar profiles used by «Bars, tubes and angles», «Grilles and gates» and «Hoppers».</p>
+<dl class="campos">
+<div class="campo"><dt>Name</dt><dd>How it appears in the lists (e.g.: «Tube 40x40x2»).</dd></div>
+<div class="campo"><dt>Length (mm)</dt><dd>Length of the new bar.</dd></div>
+<div class="campo"><dt>Bar price <span class="sello sello-pro">PRO</span></dt><dd>Price of a whole bar.</dd></div>
+<div class="campo"><dt>kg/m</dt><dd>Weight per meter.</dd></div>
+<div class="campo"><dt>Shape</dt><dd>Square / rectangular tube, round tube, square or round solid bar, flat bar or angle. Gates and hoppers use it to draw and calculate.</dd></div>
+<div class="campo"><dt>Dimensions (mm)</dt><dd>Profile section, e.g.: «40x40x2» or «Ø25.4x2». If missing, it is deduced from the name.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

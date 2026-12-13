@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part from a photo · optiMAX help</title>
+<meta name="description" content="From a photo of a part to a contour ready to cut.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../foto.html" hreflang="es" lang="es">Español</a> · <a href="../pt/foto.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html" aria-current="page">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Part from a photo</h1>
+<p class="intro">Turns the photo of a part into an outline of lines, arcs and circles to cut it.</p>
+<p class="intro">How: print the calibration sheet at 100 %, lay the part on it, take the photo from above with the 4 black squares in view and send it to the PC uncompressed (via WhatsApp, as a document). Then: Open photo → adjust the detection → fix whatever is needed on the photo → Add to nesting.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#foto">Photo of the part</a><a href="#hoja">Calibration sheet</a><a href="#deteccion">Detection</a><a href="#pieza">Part</a><a href="#edicion">Editing on the photo</a><a href="#control">Sheet check (mm)</a><a href="#vista">Preview and output</a></nav>
+<section id="foto" class="seccion"><h2>Photo of the part</h2>
+<dl class="campos">
+<div class="campo"><dt>Open photo…</dt><dd>Choose the photo. The sheet and its paper size are recognized automatically.</dd></div>
+</dl></section>
+<section id="hoja" class="seccion"><h2>Calibration sheet</h2>
+<dl class="campos">
+<div class="campo"><dt>A4 · Letter · A3</dt><dd>Paper size of the sheet to print.</dd></div>
+<div class="campo"><dt>Save PDF…</dt><dd>Saves the sheet as PDF to print at actual size (100 %, without «fit to page»).</dd></div>
+</dl></section>
+<section id="deteccion" class="seccion"><h2>Detection</h2>
+<dl class="campos">
+<div class="campo"><dt>Threshold</dt><dd>How much of the image is taken as part. To the right, more part; to the left, less. In the middle = automatic.</dd></div>
+<div class="campo"><dt>Back to automatic</dt><dd>Sets the threshold back to automatic.</dd></div>
+<div class="campo"><dt>Metal glare</dt><dd>Recovers the parts of the piece that come out white because of glare. 0 = does not look for them.</dd></div>
+<div class="campo"><dt>Edge cleanup</dt><dd>Fills small notches and burrs on the outline (the value in mm). None = faithful to the photo.</dd></div>
+</dl></section>
+<section id="pieza" class="seccion"><h2>Part</h2>
+<dl class="campos">
+<div class="campo"><dt>Thickness (mm)</dt><dd>Corrects the edge of the part seen in perspective. By default, that of the chosen material.</dd></div>
+<div class="campo"><dt>Outline tolerance</dt><dd>How far the clean outline can stray from the measured edge. More = fewer segments, simpler; less = more faithful.</dd></div>
+<div class="campo"><dt>Lines close to 0°, 45° or 90°: exact</dt><dd>Straightens the lines that are almost at those angles.</dd></div>
+<div class="campo"><dt>Round diameters and radii to 0.5 mm</dt><dd>If a hole or radius is 0.2 mm or less from a round value, it makes it exact.</dd></div>
+</dl></section>
+<section id="edicion" class="seccion"><h2>Editing on the photo</h2><p class="sec-intro">Drag the points: □ moves a corner, ○ curves a segment and a whole segment moves in parallel. Wheel = zoom; drag the background = move the view.</p>
+<dl class="campos">
+<div class="campo"><dt>Snap to edge (Ctrl releases it)</dt><dd>When you release a point, it moves it to the real edge of the part in the photo. With Ctrl held down, it stays where you release it.</dd></div>
+<div class="campo"><dt>Shift while dragging</dt><dd>Sets the neighboring line to 0°, 45° or 90°.</dd></div>
+<div class="campo"><dt>Double click</dt><dd>Exact size: length and angle of a line, radius of an arc or diameter of a circle.</dd></div>
+<div class="campo"><dt>Right click</dt><dd>Add or delete a point, turn a segment from line to arc (and back), add or delete a hole.</dd></div>
+<div class="campo"><dt>Undo / Redo</dt><dd>Goes back or forward through the changes.</dd></div>
+<div class="campo"><dt>Draw the outline by hand</dt><dd>For when the detection does not work: click point by point; click the first one or Enter closes, Esc cancels.</dd></div>
+<div class="campo"><dt>Back to detected</dt><dd>Discards the edits and goes back to the detected outline.</dd></div>
+</dl></section>
+<section id="control" class="seccion"><h2>Sheet check (mm)</h2>
+<dl class="campos">
+<div class="campo"><dt>Horizontal / Vertical</dt><dd>Measure with a ruler between the outer edges of the black squares. If it does not match what the sheet says (the printer shrank or enlarged it), enter what you measured.</dd></div>
+</dl></section>
+<section id="vista" class="seccion"><h2>Preview and output</h2>
+<dl class="campos">
+<div class="campo"><dt>Show detection</dt><dd>Shows the detected area over the photo.</dd></div>
+<div class="campo"><dt>Show the whole part</dt><dd>Frames the whole part.</dd></div>
+<div class="campo"><dt>Dimensions</dt><dd>Sizes of the final outline and detection warnings.</dd></div>
+<div class="campo"><dt>Name / Quantity</dt><dd>What the part is called in the list and how many to cut.</dd></div>
+<div class="campo"><dt>Add to nesting <span class="sello sello-pro">PRO</span></dt><dd>Sends the part to the list in the main window.</dd></div>
+<div class="campo"><dt>Export DXF… <span class="sello sello-pro">PRO</span></dt><dd>Saves the outline as DXF, to continue in AutoCAD.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

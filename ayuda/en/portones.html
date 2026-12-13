@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grilles and gates · optiMAX help</title>
+<meta name="description" content="Grilles and gates with cutting list and bars per profile.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../portones.html" hreflang="es" lang="es">Español</a> · <a href="../pt/portones.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html" aria-current="page">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Grilles and gates</h1>
+<p class="intro">Builds steel grilles and gates from sizes: it draws the elevation and produces the cutting list with marks and how to cut the bars of each profile. Inclined parts are given with the tip-to-tip length and the angle of each end measured from square (they are cut square and then the ends are trimmed).</p>
+<p class="intro">In the DEMO you can draw any grille or gate and see it in 3D. The cutting list, the bars, the weight and the dimensions are only given for the window grille up to 1500 × 1000 mm (in any orientation); with gates or larger grilles you see the number of parts and the rest is a PRO version feature.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#modelos">Models</a><a href="#items">Job items</a><a href="#tipo">Type</a><a href="#medidas">Opening size (mm)</a><a href="#perfiles">Profiles</a><a href="#relleno">Infill</a><a href="#holguras">Gate clearances</a><a href="#taller">Shop cutting and costs</a><a href="#vista">Preview</a><a href="#salida">List, bars and output</a></nav>
+<section id="modelos" class="seccion"><h2>Models</h2><p class="sec-intro">When entering without a job, «Choose a model» appears: starting designs to modify later.</p>
+<dl class="campos">
+<div class="campo"><dt>Gates / Window grille</dt><dd>The models of each tab. Each gate model works for single or double swing and sliding gates: the type is chosen afterwards.</dd></div>
+<div class="campo"><dt>Free design</dt><dd>Starts with the usual one, without changing anything.</dd></div>
+<div class="campo"><dt>Use this model</dt><dd>Loads the model&#x27;s design (infill, rails, band, panels, assembly). The sizes, the profiles, the type and the quantity stay as they were; everything can be changed.</dd></div>
+<div class="campo"><dt>Rotate in 3D</dt><dd>The model with your sizes and profiles, in 3D, without changing the job.</dd></div>
+<div class="campo"><dt>Model: … · modified · Change</dt><dd>The model the item started from; «modified» if the design was changed. «Change» goes back to the gallery.</dd></div>
+</dl></section>
+<section id="items" class="seccion"><h2>Job items</h2>
+<dl class="campos">
+<div class="campo"><dt>＋ Item / ⧉ Duplicate</dt><dd>Adds a new one or copies the selected one. A job can have several items; the cutting list and the bars include all of them.</dd></div>
+<div class="campo"><dt>Name / Quantity</dt><dd>What the item is called and how many identical ones are made.</dd></div>
+<div class="campo"><dt>‹ Hide the item list</dt><dd>Folds the left column into a narrow strip so the drawing gets more width. Click the strip (›) to open it again. Each module remembers it; View → Reset panels opens it.</dd></div>
+</dl></section>
+<section id="tipo" class="seccion"><h2>Type</h2>
+<dl class="campos">
+<div class="campo"><dt>Window grille</dt><dd>A frame with infill. It also works for fence panels.</dd></div>
+<div class="campo"><dt>Single swing gate / double swing gate</dt><dd>Leaves that open on hinges.</dd></div>
+<div class="campo"><dt>Sliding gate</dt><dd>A leaf that slides on a track.</dd></div>
+</dl></section>
+<section id="medidas" class="seccion"><h2>Opening size (mm)</h2>
+<dl class="campos">
+<div class="campo"><dt>Width / Height</dt><dd>Size of the opening to cover (for the window grille, of the hole). The leaves come out minus the clearances.</dd></div>
+<div class="campo"><dt>Overhang on each side / top / bottom</dt><dd>Surface-mounted window grille (in front of the wall): how far the grille goes past the opening on each side.</dd></div>
+<div class="campo"><dt>Clearance in the opening (each side)</dt><dd>Window grille inside the opening (no overhang): gap between the grille and the opening. 0 = the size of the opening.</dd></div>
+</dl></section>
+<section id="perfiles" class="seccion"><h2>Profiles</h2>
+<dl class="campos">
+<div class="campo"><dt>All · mm · in</dt><dd>Filters the profile list by how their dimensions are written (millimeters or inches).</dd></div>
+<div class="campo"><dt>⚙ Manage profiles…</dt><dd>Last option of each list: opens Settings → Bars and profiles to add or correct profiles.</dd></div>
+<div class="campo"><dt>Frame</dt><dd>Frame profile of each leaf (mitered, 45°).</dd></div>
+<div class="campo"><dt>Rails</dt><dd>Profile of the rails. «Same as the frame» = the same profile as the frame.</dd></div>
+<div class="campo"><dt>Infill</dt><dd>Profile of the bars or diagonals.</dd></div>
+<div class="campo"><dt>Front</dt><dd>With profiles that have two different faces (rectangular tube, unequal angle, flat bar): which dimension faces the front. The cutting list separates the rotated parts; the bars are bought together.</dd></div>
+</dl></section>
+<section id="relleno" class="seccion"><h2>Infill</h2>
+<dl class="campos">
+<div class="campo"><dt>Vertical / horizontal bars</dt><dd>Parallel bars spread with equal gaps.</dd></div>
+<div class="campo"><dt>Diagonals</dt><dd>Inclined bars (on 2 leaves, mirrored on the right one).</dd></div>
+<div class="campo"><dt>Diamonds / Grid</dt><dd>Two families of crossed bars, welded at each crossing.</dd></div>
+<div class="campo"><dt>Cross (X) per section</dt><dd>An X in each section between rails.</dd></div>
+<div class="campo"><dt>Solid sheet</dt><dd>Leaf closed with sheet.</dd></div>
+<div class="campo"><dt>Maximum gap (mm)</dt><dd>Maximum free gap between bars. The smallest number of bars is used so that all the gaps are equal and do not exceed this value.</dd></div>
+<div class="campo"><dt>Angle (°)</dt><dd>Inclination of diagonals and diamonds.</dd></div>
+<div class="campo"><dt>Rails</dt><dd>How many rails cross the leaf (perpendicular to the bars; with sheet, horizontal). They split the leaf into equal sections.</dd></div>
+<div class="campo"><dt>Spread / Double in the center</dt><dd>Gates: rails spread over the height, or two rails in the center with an empty band between them (butt).</dd></div>
+<div class="campo"><dt>Empty band between the rails (mm)</dt><dd>With the double rail: gap between the faces of the two rails.</dd></div>
+<div class="campo"><dt>Bars in the band</dt><dd>With the double rail: short bars spread across the width of the band (0 = empty band).</dd></div>
+<div class="campo"><dt>Panels across the width</dt><dd>Gates with solid sheet: panels separated by posts of the rail profile; one sheet per panel.</dd></div>
+<div class="campo"><dt>Assembly</dt><dd>Butt = the infill is cut in each section and rests against the rail. Through = the infill goes whole from frame to frame and the rail is overlapped.</dd></div>
+<div class="campo"><dt>Rails: Behind the sheet / Butt</dt><dd>Solid sheet: a single sheet with the rails behind, or one sheet panel per section between the rails.</dd></div>
+<div class="campo"><dt>Crossing: Crossed / Same plane</dt><dd>Diamonds and grid: the two families overlapped (welded at each crossing) or in the same plane (one whole and the other cut into sections).</dd></div>
+<div class="campo"><dt>Rails: Front / Back</dt><dd>Through: whether the rail goes in front of or behind the bars.</dd></div>
+<div class="campo"><dt>Sheet thickness (mm)</dt><dd>Only with solid sheet: sheet thickness.</dd></div>
+</dl></section>
+<section id="holguras" class="seccion"><h2>Gate clearances</h2>
+<dl class="campos">
+<div class="campo"><dt>Side clearance (mm)</dt><dd>Gap between each leaf and the side of the opening.</dd></div>
+<div class="campo"><dt>Clearance between leaves (mm)</dt><dd>Gap between the two leaves of a double swing gate.</dd></div>
+<div class="campo"><dt>Floor clearance (mm)</dt><dd>Free space between the floor and the leaf.</dd></div>
+<div class="campo"><dt>Sliding gate overlap (mm)</dt><dd>How far the sliding leaf goes past the opening on the closing side.</dd></div>
+</dl></section>
+<section id="taller" class="seccion"><h2>Shop cutting and costs</h2><p class="sec-intro">The steel comes from the bar price in Settings → Bars and profiles; the margin, from Settings → Costs and currency.</p>
+<dl class="campos">
+<div class="campo"><dt>Saw cut width (mm)</dt><dd>What is lost at each bar cut.</dd></div>
+<div class="campo"><dt>Welding (per m) <span class="sello sello-pro">PRO</span></dt><dd>Cost per meter of welding.</dd></div>
+<div class="campo"><dt>Paint (per m²) <span class="sello sello-pro">PRO</span></dt><dd>Cost per square meter of paint.</dd></div>
+</dl></section>
+<section id="vista" class="seccion"><h2>Preview</h2>
+<dl class="campos">
+<div class="campo"><dt>Color the parts</dt><dd>Each mark with its color. Off = monochrome drawing.</dd></div>
+<div class="campo"><dt>View in 3D</dt><dd>The grille or the gate in 3D, in a separate window: it rotates with the mouse, with columns or walls around and a paving-stone floor.</dd></div>
+<div class="campo"><dt>Dimensions</dt><dd>Assembly dimensions accumulated from the outer edge of each leaf to the face of each part (what you mark with the tape). They also go to the DXF (COTAS layer) and the PDF.</dd></div>
+</dl></section>
+<section id="salida" class="seccion"><h2>List, bars and output</h2>
+<dl class="campos">
+<div class="campo"><dt>Cutting list</dt><dd>Each distinct part with its mark (letter and color, the same as in the drawing), profile, tip-to-tip length, cut of each end with sketch and quantity. Click a row = it is highlighted in the drawing (and vice versa).</dd></div>
+<div class="campo"><dt>Bars per profile</dt><dd>How to cut the bars of each profile, with the marks of each piece.</dd></div>
+<div class="campo"><dt>Summary</dt><dd>Parts, bars, weight, meters of welding, paint surface and price.</dd></div>
+<div class="campo"><dt>▾ / ▴ Lists below</dt><dd>Lowers the tabs at the bottom (cutting list, bars, summary) and leaves only their names, so the drawing gets more height. Click a tab or ▴ to raise them again. Each module remembers it.</dd></div>
+<div class="campo"><dt>Save PDF… <span class="sello sello-pro">PRO</span></dt><dd>Cutting list, bars and plan of each item, in a single PDF.</dd></div>
+<div class="campo"><dt>Copy for Excel <span class="sello sello-pro">PRO</span></dt><dd>Copies the cutting list for a spreadsheet.</dd></div>
+<div class="campo"><dt>Save / Open / New <span class="sello sello-pro">PRO</span></dt><dd>Saves or opens the job in a .nesting file.</dd></div>
+<div class="campo"><dt>Export DXF… <span class="sello sello-pro">PRO</span></dt><dd>Elevation as DXF, with one layer per mark.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

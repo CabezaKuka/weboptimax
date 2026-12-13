@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoppers · optiMAX help</title>
+<meta name="description" content="Hoppers on legs calculated by capacity.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../tolvas.html" hreflang="es" lang="es">Español</a> · <a href="../pt/tolvas.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html" aria-current="page">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Hoppers</h1>
+<p class="intro">Calculates a hopper on legs from the capacity you need: sizes, sheet flat patterns (already split so they fit on your sheet), legs, braces, cutting list and weights. Rectangular / square (straight body + pyramid bottom) or circular (cylinder + conical bottom), without a lid.</p>
+<p class="intro">It does not check the structure: the leg and brace sizes are yours; check them with a structural calculation before fabricating. The whole module is a PRO version feature.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#items">Job hoppers</a><a href="#modelo">Model</a><a href="#capacidad">Capacity</a><a href="#medidas">Outer dimensions (mm)</a><a href="#boca">Outlet (mm)</a><a href="#chapa">Sheet</a><a href="#patas">Legs</a><a href="#riostras">Braces</a><a href="#perfiles">Profiles</a><a href="#taller">Shop cutting and costs</a><a href="#salida">List, sheets and output</a></nav>
+<section id="items" class="seccion"><h2>Job hoppers</h2>
+<dl class="campos">
+<div class="campo"><dt>＋ Item / ⧉ Duplicate</dt><dd>Adds a new one or copies the selected one. A job can have several items; the cutting list and the bars include all of them.</dd></div>
+<div class="campo"><dt>Name / Quantity</dt><dd>What the item is called and how many identical ones are made.</dd></div>
+<div class="campo"><dt>‹ Hide the item list</dt><dd>Folds the left column into a narrow strip so the drawing gets more width. Click the strip (›) to open it again. Each module remembers it; View → Reset panels opens it.</dd></div>
+</dl></section>
+<section id="modelo" class="seccion"><h2>Model</h2>
+<dl class="campos">
+<div class="campo"><dt>Rectangular / square <span class="sello sello-pro">PRO</span></dt><dd>Body with sides A × B and truncated pyramid bottom.</dd></div>
+<div class="campo"><dt>Circular <span class="sello sello-pro">PRO</span></dt><dd>Cylindrical body and conical bottom.</dd></div>
+</dl></section>
+<section id="capacidad" class="seccion"><h2>Capacity</h2>
+<dl class="campos">
+<div class="campo"><dt>Capacity <span class="sello sello-pro">PRO</span></dt><dd>How much it must hold.</dd></div>
+<div class="campo"><dt>Unit <span class="sello sello-pro">PRO</span></dt><dd>Liters or kilograms. In kilograms the material density is used.</dd></div>
+<div class="campo"><dt>Material <span class="sello sello-pro">PRO</span></dt><dd>Grain to store (corn, soybean, wheat…): it brings its bulk density. «Other» = you type it.</dd></div>
+<div class="campo"><dt>Density (kg/m³) <span class="sello sello-pro">PRO</span></dt><dd>Only with «Other»: weight of one cubic meter of the bulk product.</dd></div>
+</dl></section>
+<section id="medidas" class="seccion"><h2>Outer dimensions (mm)</h2>
+<dl class="campos">
+<div class="campo"><dt>Fixed <span class="sello sello-pro">PRO</span></dt><dd>Fixed side / Ø = you give the width and the height is calculated. Fixed height = you give the maximum height and the width is calculated.</dd></div>
+<div class="campo"><dt>Side A (width) / Side B (depth) <span class="sello sello-pro">PRO</span></dt><dd>Sizes of the rectangular body. With «Fixed height» they only set the ratio between the two sides.</dd></div>
+<div class="campo"><dt>Diameter <span class="sello sello-pro">PRO</span></dt><dd>Diameter of the circular body (with «Fixed height», it is calculated).</dd></div>
+<div class="campo"><dt>Max. height (0 = free) <span class="sello sello-pro">PRO</span></dt><dd>Maximum total height, from the floor. 0 = no limit.</dd></div>
+<div class="campo"><dt>Min. wall angle (°) <span class="sello sello-pro">PRO</span></dt><dd>Minimum inclination of the bottom walls relative to horizontal, so the grain flows (usually: 45°).</dd></div>
+</dl></section>
+<section id="boca" class="seccion"><h2>Outlet (mm)</h2>
+<dl class="campos">
+<div class="campo"><dt>Outlet height above floor <span class="sello sello-pro">PRO</span></dt><dd>At what height the outlet is (it defines the leg length).</dd></div>
+<div class="campo"><dt>Outlet A / Outlet B <span class="sello sello-pro">PRO</span></dt><dd>Sizes of the rectangular outlet.</dd></div>
+<div class="campo"><dt>Outlet Ø (0 = cone) <span class="sello sello-pro">PRO</span></dt><dd>Diameter of the round outlet. 0 = pointed bottom.</dd></div>
+<div class="campo"><dt>Offset in A / in B <span class="sello sello-pro">PRO</span></dt><dd>Shifts the outlet from the center. 0 = centered. On the circular one, «Outlet eccentricity».</dd></div>
+</dl></section>
+<section id="chapa" class="seccion"><h2>Sheet</h2>
+<dl class="campos">
+<div class="campo"><dt>Body / bottom thickness <span class="sello sello-pro">PRO</span></dt><dd>Sheet thickness of each part.</dd></div>
+<div class="campo"><dt>Sheet: length / width <span class="sello sello-pro">PRO</span></dt><dd>Size of your sheet: the flat patterns are split into the fewest parts that fit on it.</dd></div>
+<div class="campo"><dt>Sheet margin <span class="sello sello-pro">PRO</span></dt><dd>Band along the sheet edge that is not used.</dd></div>
+<div class="campo"><dt>V-notch at bends <span class="sello sello-pro">PRO</span></dt><dd>Size of the V that marks each bend on the edge. 0 = no notches.</dd></div>
+</dl></section>
+<section id="patas" class="seccion"><h2>Legs</h2>
+<dl class="campos">
+<div class="campo"><dt>Profile <span class="sello sello-pro">PRO</span></dt><dd>Leg profile (from Settings → Bars and profiles).</dd></div>
+<div class="campo"><dt>Number of legs <span class="sello sello-pro">PRO</span></dt><dd>Between 3 and 4.</dd></div>
+<div class="campo"><dt>Overlap with the body <span class="sello sello-pro">PRO</span></dt><dd>How far each leg goes up against the straight body, to weld it.</dd></div>
+<div class="campo"><dt>Plate: side (0 = none) <span class="sello sello-pro">PRO</span></dt><dd>Square base plate at the foot of each leg. 0 = no plate.</dd></div>
+<div class="campo"><dt>Plate: thickness <span class="sello sello-pro">PRO</span></dt><dd>Base plate thickness.</dd></div>
+<div class="campo"><dt>Plate: holes / Holes: diameter <span class="sello sello-pro">PRO</span></dt><dd>Holes to anchor the plate to the floor: none, 2 or 4, and their diameter.</dd></div>
+</dl></section>
+<section id="riostras" class="seccion"><h2>Braces</h2>
+<dl class="campos">
+<div class="campo"><dt>Type <span class="sello sello-pro">PRO</span></dt><dd>No braces, a horizontal ring joining the legs, or cross braces.</dd></div>
+<div class="campo"><dt>Profile <span class="sello sello-pro">PRO</span></dt><dd>Brace profile.</dd></div>
+<div class="campo"><dt>Brace height <span class="sello sello-pro">PRO</span></dt><dd>At what height above the floor the brace goes.</dd></div>
+</dl></section>
+<section id="perfiles" class="seccion"><h2>Profiles</h2>
+<dl class="campos">
+<div class="campo"><dt>All · mm · in</dt><dd>Filters the profile list by how their dimensions are written (millimeters or inches).</dd></div>
+<div class="campo"><dt>⚙ Manage profiles…</dt><dd>Last option of each list: opens Settings → Bars and profiles to add or correct profiles.</dd></div>
+</dl></section>
+<section id="taller" class="seccion"><h2>Shop cutting and costs</h2>
+<dl class="campos">
+<div class="campo"><dt>Saw cut width (mm)</dt><dd>What is lost at each bar cut.</dd></div>
+<div class="campo"><dt>Welding (per m) <span class="sello sello-pro">PRO</span></dt><dd>Cost per meter of welding.</dd></div>
+<div class="campo"><dt>Paint (per m²) <span class="sello sello-pro">PRO</span></dt><dd>Cost per square meter of paint.</dd></div>
+<div class="campo"><dt>Sheet (per kg) <span class="sello sello-pro">PRO</span></dt><dd>Sheet price per kilogram.</dd></div>
+</dl></section>
+<section id="salida" class="seccion"><h2>List, sheets and output</h2>
+<dl class="campos">
+<div class="campo"><dt>Cutting list</dt><dd>Each distinct part with its mark (letter and color, the same as in the drawing), profile, tip-to-tip length, cut of each end with sketch and quantity. Click a row = it is highlighted in the drawing (and vice versa).</dd></div>
+<div class="campo"><dt>Bars per profile</dt><dd>How to cut the bars of each profile, with the marks of each piece.</dd></div>
+<div class="campo"><dt>Summary</dt><dd>Parts, bars, weight, meters of welding, paint surface and price.</dd></div>
+<div class="campo"><dt>▾ / ▴ Lists below</dt><dd>Lowers the tabs at the bottom (cutting list, bars, summary) and leaves only their names, so the drawing gets more height. Click a tab or ▴ to raise them again. Each module remembers it.</dd></div>
+<div class="campo"><dt>Save PDF… <span class="sello sello-pro">PRO</span></dt><dd>Cutting list, bars and plan of each item, in a single PDF.</dd></div>
+<div class="campo"><dt>Copy for Excel <span class="sello sello-pro">PRO</span></dt><dd>Copies the cutting list for a spreadsheet.</dd></div>
+<div class="campo"><dt>Save / Open / New <span class="sello sello-pro">PRO</span></dt><dd>Saves or opens the job in a .nesting file.</dd></div>
+<div class="campo"><dt>Sheets <span class="sello sello-pro">PRO</span></dt><dd>Each sheet to cut (C = body, F = bottom, B = base plate) with sizes, thickness and quantity.</dd></div>
+<div class="campo"><dt>DXF of the views… <span class="sello sello-pro">PRO</span></dt><dd>Dimensioned front view and plan view, as DXF.</dd></div>
+<div class="campo"><dt>Sheets to nesting… <span class="sello sello-pro">PRO</span></dt><dd>Saves the sheets as DXF (cut only) to load them with «＋ DXF» in the main window, and the sheets plan as PDF.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>

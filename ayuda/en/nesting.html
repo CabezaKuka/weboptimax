@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main window: sheet nesting · optiMAX help</title>
+<meta name="description" content="Load parts, arrange them on sheets and export the DXF.">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="barra">
+  <a class="marca" href="../../" aria-label="optiMAX, home page"><img src="../../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+  <span class="barra-tit">Help</span>
+  <span class="idiomas" aria-label="Language"><a href="../nesting.html" hreflang="es" lang="es">Español</a> · <a href="../pt/nesting.html" hreflang="pt-BR" lang="pt-BR">Português</a> · <span>English</span></span>
+  <a class="barra-link" href="../../#descargar">Download DEMO</a>
+</header>
+<div class="marco">
+<nav class="menu" aria-label="Help pages">
+<a href="index.html">Home</a>
+<a href="nesting.html" aria-current="page">Main window</a>
+<a href="crear-pieza.html">Create part</a>
+<a href="foto.html">Part from a photo</a>
+<a href="barras.html">Bars, tubes and angles</a>
+<a href="guillotina.html">Shear</a>
+<a href="portones.html">Grilles and gates</a>
+<a href="tolvas.html">Hoppers</a>
+<a href="ajustes.html">System settings</a>
+<a href="activar.html">Activate PRO</a>
+</nav>
+<main>
+<h1>Main window: sheet nesting</h1>
+<p class="intro">Arranges parts on sheets to cut them with plasma or laser, with the least possible waste, and exports one DXF per sheet for the cutting table.</p>
+<p class="intro">Order of use: load the parts (DXF, Create or Photo) and their quantities → choose the sheet, options and material → NEST → check the result → Export DXF.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#encabezado">Top bar</a><a href="#proyecto">Project</a><a href="#modulos">Modules</a><a href="#piezas">Parts</a><a href="#multipieza">DXF with several parts</a><a href="#plancha">Options: Sheet</a><a href="#optimizacion">Options: Optimization</a><a href="#material">Options: Material</a><a href="#acciones">Nest and export</a><a href="#resultado">Result</a><a href="#exportar">Export DXF</a><a href="#presupuesto">Job quote</a></nav>
+<section id="encabezado" class="seccion"><h2>Top bar</h2>
+<dl class="campos">
+<div class="campo"><dt>Open job</dt><dd>The box in the middle of the bar: job type (sheet, bars, shear, gates, stairs or hoppers), project name and whether it has unsaved changes. optiMAX works with one job at a time. If it belongs to a module, a click goes back to its window.</dd></div>
+<div class="campo"><dt>Menus</dt><dd>File, Edit, View, Modules, Tools and Help, at the very top, like any Windows program. What can&#x27;t be used at the moment is greyed out and the keyboard shortcut is on the right. With a menu open, ← and → move to the next one.</dd></div>
+<div class="campo"><dt>Status bar</dt><dd>The strip at the bottom, in every window: program messages, the open job and whether it is saved, and the license.</dd></div>
+<div class="campo"><dt>?</dt><dd>Opens this help in the browser (also with F1).</dd></div>
+<div class="campo"><dt>⚙</dt><dd>System settings: materials, profiles, costs and company data.</dd></div>
+<div class="campo"><dt>ⓘ</dt><dd>About: installed version, license and check for updates.</dd></div>
+<div class="campo"><dt>License button</dt><dd>Shows whether it is DEMO or PRO. In the DEMO it opens «Activate PRO».</dd></div>
+</dl></section>
+<section id="proyecto" class="seccion"><h2>Project</h2>
+<dl class="campos">
+<div class="campo"><dt>New</dt><dd>Closes the open job (of any type) and starts an empty one. If there are unsaved changes, it asks first: Save, Don&#x27;t save or Cancel. Shortcut: Ctrl+N.</dd></div>
+<div class="campo"><dt>Open… <span class="sello sello-pro">PRO</span></dt><dd>Opens a saved .nesting project (parts, options, material and the layout). If the project is for bars, shear, gates or hoppers, it opens that window. If the open one is of another type, it offers to close it first. Shortcut: Ctrl+O.</dd></div>
+<div class="campo"><dt>Save / Save as… <span class="sello sello-pro">PRO</span></dt><dd>Saves the open job (sheet or a module) in a .nesting file. The parts go inside the file: there is no need to keep the original DXFs. Shortcuts: Ctrl+S and Ctrl+Shift+S.</dd></div>
+</dl></section>
+<section id="modulos" class="seccion"><h2>Modules</h2><p class="sec-intro">Each module is a separate job: with a job open, the buttons of the others are turned off. A click on a turned-off one offers to close the open job (saving it or not) and switch to that one.</p>
+<dl class="campos">
+<div class="campo"><dt>Bars and tubes</dt><dd>Cutting of fixed-length bars, tubes and angles. See «Bars, tubes and angles».</dd></div>
+<div class="campo"><dt>Shear</dt><dd>Sheet cutting with a shear (edge-to-edge cuts). See «Shear».</dd></div>
+<div class="campo"><dt>Grilles and gates</dt><dd>Steel grilles and gates with cutting list. See «Grilles and gates».</dd></div>
+<div class="campo"><dt>Hoppers <span class="sello sello-pro">PRO</span></dt><dd>Hoppers on legs calculated by capacity. See «Hoppers».</dd></div>
+</dl></section>
+<section id="piezas" class="seccion"><h2>Parts</h2>
+<dl class="campos">
+<div class="campo"><dt>Tool column</dt><dd>To the left of the list, top to bottom: Select (V), Pan the view (H), Add DXF, Create part, Signs, Part from a photo, Fit to view and Cut review. Each one shows its name when you hover over it.</dd></div>
+<div class="campo"><dt>Select (V)</dt><dd>Clicking a part (in the list or on the sheet) shows its data on the right: size, area, perimeter, where it came from and the quantity, with Edit, Duplicate and Remove. Clicking the sheet shows its data (size, parts, yield, remnant and cutting length). Esc or a click outside goes back to the calculation options.</dd></div>
+<div class="campo"><dt>Pan the view (H)</dt><dd>Drag the sheet to move it; the wheel zooms in and out. With Select you can also drag, but a click selects.</dd></div>
+<div class="campo"><dt>Add DXF</dt><dd>Adds parts from DXF files (you can choose several). The file units are detected automatically; if they are doubtful, the part shows a ⚠ warning with the conversion made.</dd></div>
+<div class="campo"><dt>Create part</dt><dd>Opens «Create part»: you first choose the category (Signs, Logos, Flat patterns, Letters, Cut-outs or Icons) and its window opens. See «Create part».</dd></div>
+<div class="campo"><dt>Part from a photo</dt><dd>Part from a photo on the calibration sheet. See «Part from a photo».</dd></div>
+<div class="campo"><dt>− quantity +</dt><dd>How many identical parts to cut. 0 = the part stays in the list but is not arranged.</dd></div>
+<div class="campo"><dt>✎</dt><dd>Only for parts created in the program: opens «Create part» again with their data to change them.</dd></div>
+<div class="campo"><dt>✕</dt><dd>Removes the part from the list.</dd></div>
+<div class="campo"><dt>Right-click on a part</dt><dd>Edit, add or remove one, copy, paste, duplicate (named «(copy)») or remove. A click selects the part: Del removes it, Ctrl+C / Ctrl+V copy it and Ctrl+D duplicates it.</dd></div>
+<div class="campo"><dt>Undo / Redo</dt><dd>Ctrl+Z and Ctrl+Y (or the Edit menu) undo and redo changes to the list: parts added, removed and quantities.</dd></div>
+<div class="campo"><dt>Panels</dt><dd>The parts list, the sheet and the options are separated by splitters: drag them to change the width (it is remembered). View → Reset panels restores the default widths.</dd></div>
+</dl></section>
+<section id="multipieza" class="seccion"><h2>DXF with several parts</h2><p class="sec-intro">If a DXF contains several drawn parts, a window opens to import them separately.</p>
+<dl class="campos">
+<div class="campo"><dt>Parts list</dt><dd>Each distinct part found, with its drawing and its quantity (identical ones are grouped). Dimensions, texts and center lines are ignored.</dd></div>
+<div class="campo"><dt>The outer contour is the sheet frame: ignore it</dt><dd>Check it if the drawing has the sheet rectangle around the parts.</dd></div>
+<div class="campo"><dt>Import</dt><dd>Adds the parts to the list with the given quantities.</dd></div>
+</dl></section>
+<section id="plancha" class="seccion"><h2>Options: Sheet</h2>
+<dl class="campos">
+<div class="campo"><dt>1000×2000 · 1220×2440 · 1500×3000 · Other</dt><dd>Most used sheet sizes. «Other» = you type the width and height by hand.</dd></div>
+<div class="campo"><dt>Width / Height (mm)</dt><dd>Sheet size.</dd></div>
+<div class="campo"><dt>Rotate sheet</dt><dd>Swaps width and height.</dd></div>
+<div class="campo"><dt>Safety margin (mm)</dt><dd>Band along the sheet edge where no parts are placed.</dd></div>
+<div class="campo"><dt>Part spacing (mm)</dt><dd>Minimum distance between two parts. It must cover the machine&#x27;s cut width, plus a little.</dd></div>
+<div class="campo"><dt>Minimum usable remnant (mm)</dt><dd>An offcut left at the end of the sheet counts as usable remnant only if it measures at least this. The calculation prefers to leave usable offcuts.</dd></div>
+</dl></section>
+<section id="optimizacion" class="seccion"><h2>Options: Optimization</h2>
+<dl class="campos">
+<div class="campo"><dt>Rotations</dt><dd>Which rotations each part can try: no rotation, 0° / 180°, every 90°, 45°, 15° or free (every 5°). More rotations = better fit, slower calculation.</dd></div>
+<div class="campo"><dt>Push toward</dt><dd>Where the parts are packed: down or to the left. Automatic = along the sheet (down if it is taller than wide).</dd></div>
+<div class="campo"><dt>Calculation depth</dt><dd>Fast, Normal, Deep or Maximum: how many different placement orders are tried and the maximum time. More depth = better result, longer wait.</dd></div>
+<div class="campo"><dt>Deep and Maximum <span class="sello sello-pro">PRO</span></dt><dd>They also repeat the best orders with a finer grid.</dd></div>
+<div class="campo"><dt>Advanced ▸</dt><dd>Shows the values set by the depth, to change them by hand (it becomes «Custom»).</dd></div>
+<div class="campo"><dt>Grid resolution (mm)</dt><dd>Size of the grid used to search for free places. Smaller = more precise and slower. With very small parts it adjusts automatically.</dd></div>
+<div class="campo"><dt>Passes (different sequences)</dt><dd>How many different placement orders are tried (in the DEMO, up to 24). It is what improves the result the most.</dd></div>
+<div class="campo"><dt>Max. time (s)</dt><dd>Stops the calculation at that time and keeps the best found.</dd></div>
+<div class="campo"><dt>Refine the best (count)</dt><dd>How many of the best results are repeated with a fine grid. 0 = no refining.</dd></div>
+<div class="campo"><dt>Refining resolution (mm)</dt><dd>Grid of that repetition.</dd></div>
+<div class="campo"><dt>Parts inside holes</dt><dd>Allows placing small parts inside the holes of large ones.</dd></div>
+</dl></section>
+<section id="material" class="seccion"><h2>Options: Material</h2>
+<dl class="campos">
+<div class="campo"><dt>Material</dt><dd>Sheet of the job (loaded in Settings → Materials). It gives the weight and, in PRO, the costs. Its thickness is the one «Create part» proposes.</dd></div>
+</dl></section>
+<section id="acciones" class="seccion"><h2>Nest and export</h2>
+<dl class="campos">
+<div class="campo"><dt>NEST</dt><dd>Calculates the layout. While calculating, the button says STOP: you interrupt it and the best result so far is kept.</dd></div>
+<div class="campo"><dt>Export DXF</dt><dd>Saves one DXF per sheet (see below).</dd></div>
+</dl></section>
+<section id="resultado" class="seccion"><h2>Result</h2>
+<dl class="campos">
+<div class="campo"><dt>Sheets</dt><dd>How many sheets are needed.</dd></div>
+<div class="campo"><dt>Parts placed</dt><dd>Parts placed out of the total ordered. If any does not fit on the sheet, it warns.</dd></div>
+<div class="campo"><dt>Utilization</dt><dd>Percentage of the used sheet that ends up as parts.</dd></div>
+<div class="campo"><dt>Parts cut</dt><dd>Weight of the parts, according to the material.</dd></div>
+<div class="campo"><dt>Sheet cost <span class="sello sello-pro">PRO</span></dt><dd>Cost of the used sheet, minus the usable remnant.</dd></div>
+<div class="campo"><dt>‹ ›</dt><dd>Goes from one sheet to another (also with the thumbnails below).</dd></div>
+<div class="campo"><dt>Quote <span class="sello sello-pro">PRO</span></dt><dd>Sheet and cutting cost of the job, and PDF quote (see below).</dd></div>
+<div class="campo"><dt>Fit to view</dt><dd>Frames the sheet drawing again (also by double-clicking). It is in the tool column, with Cut review.</dd></div>
+</dl></section>
+<section id="exportar" class="seccion"><h2>Export DXF</h2><p class="sec-intro">When finished, the program reads each file again and checks sizes, positions, edge and spacing. The DXF only has what is cut; marks and bends go to the PDF plan.</p>
+<dl class="campos">
+<div class="campo"><dt>Name</dt><dd>File names: with one sheet, name.dxf; with several, name1.dxf, name2.dxf…</dd></div>
+<div class="campo"><dt>Folder</dt><dd>Where they are saved.</dd></div>
+<div class="campo"><dt>Sheet outline (PLANCHA layer)</dt><dd>Adds the sheet rectangle, for reference.</dd></div>
+<div class="campo"><dt>Remnant cut line (SOBRANTE layer)</dt><dd>Adds a straight cut that separates the usable offcut from the rest of the sheet.</dd></div>
+<div class="campo"><dt>PDF drawing of the parts with marks or bends</dt><dd>PDF to scale with the marks and bend lines of the parts created in the program.</dd></div>
+<div class="campo"><dt>Optimize cutting order</dt><dd>Orders the cuts: holes before the outline, nearby parts in a row and less rapid travel, starting from the bottom left.</dd></div>
+<div class="campo"><dt>PDF quote <span class="sello sello-pro">PRO</span></dt><dd>Also saves the job quote.</dd></div>
+<div class="campo"><dt>Customer version <span class="sello sello-pro">PRO</span></dt><dd>The quote shows only quantities and prices (hides costs and margin).</dd></div>
+<div class="campo"><dt>Customer <span class="sello sello-pro">PRO</span></dt><dd>Customer name for the quote header (optional).</dd></div>
+</dl></section>
+<section id="presupuesto" class="seccion"><h2>Job quote</h2>
+<dl class="campos">
+<div class="campo"><dt>Summary / Sheet / Cutting <span class="sello sello-pro">PRO</span></dt><dd>Sheet cost (with waste), cutting meters, pierces, estimated time and price with the margin from Settings → Costs and currency.</dd></div>
+<div class="campo"><dt>Save PDF… <span class="sello sello-pro">PRO</span></dt><dd>PDF quote with your company data (Settings → Company).</dd></div>
+<div class="campo"><dt>Customer version <span class="sello sello-pro">PRO</span></dt><dd>The PDF shows only quantities and prices.</dd></div>
+</dl></section>
+<footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
+</main>
+</div>
+</body>
+</html>
