@@ -52,6 +52,7 @@ Cada versión importante queda guardada en una rama `version-*` que apunta a ese
 | `version-modo-claro-v1` | `8ae20a0` | Primera versión publicada en modo claro (17 nov 2026): diagrama de módulos con optiMAX al centro, video de YouTube, favicon "M" blanca sobre rojo. |
 | `version-antes-carteles` | `9229890` | Antes de agregar Letras y carteles y Logos, y de cambiar el diagrama de módulos por tarjetas con detalle emergente (19 nov 2026). |
 | `version-antes-portugues` | `90820b3` | Antes de la versión en portugués (`/pt/`) y de separar `comun.css` / `comun.js` (22 nov 2026). Todo en un solo `index.html`. |
+| `version-antes-capturas-2027` | `76d0485` | Antes de actualizar las capturas comerciales a optiMAX 2027 (12 dic 2026). |
 | `version-antes-taller` | `5a7e8e1` | Antes de la página `taller/` (optiMAX Taller, la app del celular) y del enlace «App Taller» en el menú y el pie (25 nov 2026). |
 
 ## Cómo volver a una versión anterior
@@ -82,3 +83,7 @@ Antes de cada cambio grande en producción, crear una rama marcador sobre `main`
 - Fuentes propias (5 dic): Saira Condensed 600/700/800 y Barlow 400/500/600 en `fuentes/` (woff2, subconjunto latin, licencia SIL OFL), declaradas con `@font-face` al principio de `comun.css`; `index.html` (y por el script, `pt/`) y `taller/index.html` precargan las de la primera pantalla. Ya no se piden a Google Fonts (bloqueaba el renderizado ~720 ms y la carga tardía de las fuentes movía los títulos: CLS 0,2). Las páginas de `ayuda/` y `privacidad/` siguen con Google Fonts (las de ayuda se generan desde el repo del programa). Si se cambia un peso, agregar el archivo y su `@font-face`.
 - Precio en Bs para visitantes de Bolivia (detección por zona horaria; `.js-precio-pro`).
 - Para probar en local hace falta un servidor (`python -m http.server 8000`): abierto como archivo, el video de YouTube da error 153.
+
+## Capturas comerciales 2027
+
+Las capturas originales de `CabezaKuka/imagenes/2027/web2027` se copiaron sin modificar a `img/2027/` (PNG, 1920 × 1080). Se actualizaron portada, tarjetas y detalle de nesting, desarrollos, carteles, logos, rejas, escaleras y tolvas. Se conservan las capturas anteriores de funciones sin reemplazo y las fotos de piezas reales. Las tarjetas actualizadas usan el PNG original y no el srcset antiguo.
