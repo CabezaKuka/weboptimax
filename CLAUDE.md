@@ -77,6 +77,7 @@ Antes de cada cambio grande en producción, crear una rama marcador sobre `main`
 ## Cosas a no romper
 
 - Pixel de Meta (`fbq`), con los eventos personalizados `VerVideo`, `VerModulo` (al abrir o pasar de módulo en el detalle de Funciones) y `DescargaDesdeModulo` (botón de descarga dentro del detalle).
+- Evento `Lead` (21 dic, lo usan las campañas de Meta): lo manda `leadDescarga()` en `comun.js` al tocar Microsoft Store, el EXE o, en el celular, «Compartir enlace para mi PC». Una sola vez por visita, con `via` = `store` / `exe` / `enlace-pc`. No es una instalación. Del 10 nov al 21 dic solo contaba la descarga desde PC (y desde que está la Store, solo el EXE): no comparar esos Leads con los de antes o después.
 - Funciones: tarjetas `.mod` (data-mod = id del artículo) que abren el diálogo `#mod-detalle`; el contenido de cada módulo son los `<article class="hub-panel">` guardados en `.mod-fuente`. Los enlaces `#f-…` del menú abren el detalle de ese módulo.
 - Lógica de descarga (`.js-descarga`) y de pago (pestañas, QR, mensaje de WhatsApp), en `comun.js`.
 - Videos (`plasma-corte.mp4` de fondo y `plasma-chispas.mp4`): llevan `data-src` y sin `src` ni `autoplay`; `comun.js` les pone el `src` y los reproduce recién después del evento `load` y cuando están cerca de verse (no en 2G/3G, ahorro de datos ni movimiento reducido). Así no compiten con la primera pantalla (en móvil lenta el LCP era de 6 s). Están comprimidos a 854×480 (469 KB y 202 KB); si se reemplazan, mantener el peso bajo.

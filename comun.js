@@ -188,11 +188,21 @@ const conIdioma = datos => Object.assign({idioma: T.idioma}, datos || {});
 function evento(nombre, datos) { try { if (window.fbq) fbq("track", nombre, conIdioma(datos)); } catch (e) {} }
 function eventoPropio(nombre, datos) { try { if (window.fbq) fbq("trackCustom", nombre, conIdioma(datos)); } catch (e) {} }
 const productoPC = "optiMAX DEMO";
+// Lead = intención de descargar optiMAX para PC: Store, EXE o, en el celular, compartir el enlace para la PC.
+// Sale una sola vez por visita a la página; `via` dice por dónde (los eventos propios siguen contando cada clic).
+let leadEnviado = false;
+function leadDescarga(via) {
+  if (leadEnviado) return;
+  leadEnviado = true;
+  evento("Lead", {content_name: productoPC, via});
+}
 document.querySelectorAll(".js-store").forEach(a => a.addEventListener("click", () => {
   eventoPropio("ClicMicrosoftStore", {content_name: productoPC, origen: a.dataset.origen});
+  leadDescarga("store");
 }));
 document.querySelector(".js-compartir").addEventListener("click", () => {
   eventoPropio("EnlacePC", {content_name: productoPC});
+  leadDescarga("enlace-pc");
   compartirEnlace();
 });
 document.querySelectorAll('a[href="/taller/"], a[data-taller]').forEach(a => a.addEventListener("click", () => {
@@ -205,7 +215,7 @@ if (!esMovil && CONFIG.urlDescarga) {
     a.addEventListener("click", () => {
       eventoPropio("ClicDescargaDirecta", {content_name: productoPC, origen: a.dataset.origen});
       if (instalar.open) return;
-      evento("Lead", {content_name: productoPC});
+      leadDescarga("exe");
       if (instalar.showModal) instalar.showModal();
     });
   });
