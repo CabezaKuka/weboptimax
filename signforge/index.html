@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SignForge: diseñá carteles y preparás el archivo de corte DXF o SVG, para Windows</title>
-<meta name="description" content="SignForge para Windows: diseñá carteles calados y en relieve, ajustá el texto a las medidas, agregá tu logo, revisá puentes y perforaciones y exportá a DXF R12, DXF R2010 o SVG. Demo gratis.">
+<title>SignForge 3.5 | Software de cartelería para CNC, plasma y láser</title>
+<meta name="description" content="SignForge para Windows: 49 plantillas, 113 pictogramas, 23 formas de marco y puentes de corte. Diseñá carteles para CNC y exportá tus primeros 3 diseños gratis.">
 <meta property="og:title" content="SignForge: carteles personalizados y archivo de corte">
-<meta property="og:description" content="Elegí una plantilla, ajustá el texto a las medidas del trabajo, agregá tu logo y revisá los puentes y las perforaciones antes de exportar a DXF o SVG.">
+<meta property="og:description" content="49 modelos, 113 pictogramas y puentes de corte. Diseñá carteles personalizados y exportá tus primeros 3 diseños gratis.">
 <meta property="og:image" content="https://optimax.lat/signforge/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,15 @@
 .sf-f h3{font-size:1.45rem;margin-bottom:8px}
 .sf-f p{color:var(--tenue);font-size:.98rem}
 .sf-galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sf-galeria .sf-shot img{aspect-ratio:16/9;object-fit:cover}
+.sf-galeria .sf-shot img{aspect-ratio:16/9;object-fit:contain;background:#191d21}
+.sf-shot figcaption{position:static;border-radius:0;background:var(--acero-2);color:var(--texto);padding:10px 14px}
+.sf-real{margin:28px 0 0;padding:clamp(16px,3vw,28px);border:1px solid var(--acero-3);border-radius:14px;background:var(--acero-2)}
+.sf-real .sf-dos{align-items:start}
+.sf-real .sf-shot img{height:clamp(220px,36vw,400px);width:100%;object-fit:contain;background:#191d21}
+.sf-datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 8px}
+.sf-datos div{padding:10px 8px;border:1px solid var(--linea);background:var(--acero-2);border-radius:9px;text-align:center;color:var(--tenue);font-size:.86rem}
+.sf-datos strong{display:block;font:700 clamp(1.5rem,4vw,2.2rem)/1.15 var(--f-titulo);color:var(--texto)}
+.sf-pictos img{object-fit:contain}
 .sf-dos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .sf-revision{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
 .sf-revision ul{margin:14px 0 0;padding-left:20px;line-height:1.75;color:var(--tenue)}
@@ -92,7 +100,7 @@
 @media (max-width:1000px){.sf-funcs{grid-template-columns:1fr 1fr}.sf-planes{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){
   .sf-portada .envoltura,.sf-revision,.sf-compra,.sf-pasos,.sf-dos{grid-template-columns:1fr}
-  .sf-portada .sf-shot{order:-1}
+  .sf-portada .sf-shot{order:0}
   .sf-funcs,.sf-galeria{grid-template-columns:1fr}
   .sf-planes{grid-template-columns:1fr 1fr;gap:10px}
   .sf-pictos{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
@@ -152,9 +160,10 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
   <section class="sf-portada">
     <div class="envoltura">
       <div>
-        <p class="sf-eyebrow">Para Windows · Corte CNC</p>
-        <h1>Diseñá carteles y prepará el archivo de corte</h1>
-        <p class="lead">Diseñá carteles personalizados y prepará el archivo de corte. Elegí una plantilla, ajustá el texto a las medidas del trabajo, agregá tu logo y revisá los puentes y las perforaciones antes de exportar a DXF o SVG.</p>
+        <p class="sf-eyebrow">SignForge 3.5 · Software para Windows · Corte CNC</p>
+        <h1>Diseñá carteles personalizados para tu CNC</h1>
+        <p class="lead">Ampliá el catálogo de productos de tu taller sin dibujar cada cartel desde cero. Elegí un modelo, personalizá textos y logos, revisá los puentes y exportá a DXF o SVG. <strong>Probá el software y exportá tus primeros 3 diseños gratis.</strong></p>
+        <div class="sf-datos" aria-label="Catálogo de SignForge"><div><strong>49</strong>Modelos</div><div><strong>113</strong>Pictogramas</div><div><strong>23</strong>Marcos</div></div>
         <div class="sf-acciones">
           <a class="boton boton-rojo js-descarga-sf" href="#descargar">Descargar demo</a>
           <a class="boton boton-linea" href="#ejemplos">Ver ejemplos</a>
@@ -169,7 +178,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
           <li>Sin conexión una vez activada</li>
         </ul>
       </div>
-      <figure class="sf-shot"><img src="img/portada.webp" width="1600" height="867" fetchpriority="high" alt="Pantalla de SignForge con un cartel con el número 4 en milímetros y, al lado, el cartel de chapa amarillo ya cortado y pintado"><figcaption>Del diseño en pantalla al cartel cortado</figcaption></figure>
+      <figure class="sf-shot"><img src="img/2027/c3.png" width="1920" height="1080" fetchpriority="high" alt="Captura real de SignForge con el cartel PET CENTER, medidas en milímetros y puentes de corte"><figcaption>Diseño real de cartelería comercial · SignForge 3.5</figcaption></figure>
     </div>
   </section>
 
@@ -177,13 +186,13 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
     <div class="envoltura">
       <div class="intro">
         <h2>Todo lo que necesitás para llegar al archivo de corte</h2>
-        <p>Del diseño al DXF o SVG en un solo programa, con las medidas reales del trabajo y sin sorpresas en la mesa de corte.</p>
+        <p>Del diseño al DXF o SVG en un solo programa, con las medidas reales del trabajo y con revisión de fabricabilidad antes del corte.</p>
       </div>
       <div class="sf-funcs">
-        <article class="sf-f"><h3>49 plantillas editables</h3><p>Creá carteles familiares, números de casa, monogramas, placas para comercios, carteles de campo, marcadores de jardín y medallones de golf. Podés editar o quitar el adorno de la plantilla.</p></article>
-        <article class="sf-f"><h3>Carteles calados y en relieve</h3><p>Elegí la composición y cambiá el marco exterior con un selector visual de 13 formas, entre ellas rectángulos, óvalos, arcos y escudos.</p></article>
+        <article class="sf-f"><h3>49 plantillas editables</h3><p>Creá carteles para comercios, talleres, garajes, viviendas, campo y eventos. Podés editar o quitar el adorno de la plantilla.</p></article>
+        <article class="sf-f"><h3>Carteles calados y en relieve</h3><p>Elegí la composición y cambiá el marco exterior con un selector visual de 23 formas, entre ellas rectángulos, óvalos, arcos y escudos.</p></article>
         <article class="sf-f"><h3>Texto a medida</h3><p>Usá una fuente distinta para cada línea. Ajustá la altura real de las mayúsculas en milímetros, el espaciado y la escala. Incluye kerning y ligaduras en las fuentes compatibles.</p></article>
-        <article class="sf-f"><h3>Logos PNG y pictogramas</h3><p>Importá varios PNG como logos y formas y convertilos en siluetas de corte. Ajustá la máscara, el suavizado y la limpieza de detalles chicos. También podés insertar 50 pictogramas vectoriales organizados por categoría.</p></article>
+        <article class="sf-f"><h3>Logos PNG y pictogramas</h3><p>Importá varios PNG como logos y formas y convertilos en siluetas de corte. Ajustá la máscara, el suavizado y la limpieza de detalles chicos. También podés insertar 113 pictogramas vectoriales organizados en 16 categorías, desde automóviles y camiones hasta gastronomía, herramientas y señalética.</p></article>
         <article class="sf-f"><h3>Edición visual y capas</h3><p>Mové, escalá y girá cada elemento o un grupo completo desde el lienzo. Alineá y distribuí objetos, ordená las capas, renombrá, ocultá o bloqueá elementos. Incluye reglas en milímetros, grilla, guías de alineación, copiar, duplicar, deshacer y rehacer.</p></article>
         <article class="sf-f"><h3>Puentes y perforaciones</h3><p>Generá puentes automáticos, elegí uno o dos por isla y ajustá el ancho. También podés dibujar y editar puentes manualmente. Configurá la cantidad de perforaciones de fijación y el diámetro de cada una.</p></article>
         <article class="sf-f"><h3>Revisión antes de cortar</h3><p>Inspeccioná contornos, puentes y perforaciones en Vista de corte. Los avisos te llevan a zonas angostas, agujeros problemáticos o islas. SignForge propone correcciones y bloquea la exportación cuando quedan islas sin unir, elementos fuera del área de diseño o perforaciones unidas a un calado.</p></article>
@@ -196,20 +205,23 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
   <section class="seccion" id="ejemplos">
     <div class="envoltura">
       <div class="intro">
-        <h2>Ejemplos hechos con SignForge</h2>
-        <p>Carteles de campo, de comercio, de familia, señalética y logos propios. Cada uno con su marco, sus puentes y sus perforaciones de fijación.</p>
+        <h2>Más productos para fabricar con tu CNC</h2>
+        <p>Capturas reales de SignForge: carteles para talleres, empresas de transporte, comercios, viviendas y otros rubros. Personalizá cada diseño con las medidas y el texto de tu cliente.</p>
       </div>
       <div class="sf-galeria">
-        <figure class="sf-shot"><img src="img/estancia.webp" width="1600" height="867" loading="lazy" alt="Cartel con el logotipo signFORGE y la leyenda EST. 2025 con marco de arco escalonado"><figcaption>Tu logo, convertido en silueta de corte</figcaption></figure>
-        <figure class="sf-shot"><img src="img/refugio.webp" width="1600" height="867" loading="lazy" alt="Cartel EL REFUGIO ESTANCIA FAMILIAR con arco arriba y cuatro pinos"><figcaption>Carteles de campo</figcaption></figure>
+        <figure class="sf-shot"><img src="img/2027/c4.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Cartel JET WASH con pictograma de automóvil deportivo y marco personalizado"><figcaption>Automotriz · JET WASH</figcaption></figure>
+        <figure class="sf-shot"><img src="img/2027/c5.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Cartel TRANSBOL con tres pictogramas de vehículos y texto calado"><figcaption>Transporte · TRANSBOL</figcaption></figure>
+        <figure class="sf-shot"><img src="img/2027/c3.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Cartel PET CENTER con silueta de perro y texto"><figcaption>Comercios · PET CENTER</figcaption></figure>
+        <figure class="sf-shot"><img src="img/2027/c2.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Vista de corte del cartel SPORT BIKES BOLIVIA con contornos y avisos"><figcaption>Vista de corte · SPORT BIKES</figcaption></figure>
         <figure class="sf-shot"><img src="img/cafe.webp" width="1600" height="867" loading="lazy" alt="Cartel de café con una taza, vapor y la palabra CAFÉ"><figcaption>Placas para comercios</figcaption></figure>
-        <figure class="sf-shot"><img src="img/banos.webp" width="1600" height="867" loading="lazy" alt="Pictograma de baño de mujer dentro de un círculo"><figcaption>Pictogramas vectoriales</figcaption></figure>
-        <figure class="sf-shot"><img src="img/wifi.webp" width="1600" height="867" loading="lazy" alt="Cartel WIFI con el símbolo de señal dentro de un círculo"><figcaption>Marcos de 13 formas</figcaption></figure>
         <figure class="sf-shot"><img src="img/logo.webp" width="1600" height="867" loading="lazy" alt="Logotipo signFORGE importado y centrado sobre un cartel con SANTA CRUZ"><figcaption>Texto y logo, en capas</figcaption></figure>
-        <figure class="sf-shot"><img src="img/p3.png" width="1649" height="928" loading="lazy" alt="Cartel La Celeste Panadería con pictograma de pan y perforaciones de fijación"><figcaption>Cartelería comercial</figcaption></figure>
-        <figure class="sf-shot"><img src="img/p4.png" width="1649" height="928" loading="lazy" alt="Cartel Sport Bikes Bolivia con silueta de motocicleta y marco vintage"><figcaption>Logos personalizados</figcaption></figure>
-        <figure class="sf-shot"><img src="img/p5.png" width="1649" height="928" loading="lazy" alt="Cartel circular BIKE con motocicleta y puentes de corte"><figcaption>Diseños circulares</figcaption></figure>
-        <figure class="sf-shot"><img src="img/p6.png" width="1649" height="928" loading="lazy" alt="Cartel Café SCZ con taza de café y marco de escudo"><figcaption>Marcos y gráficos a medida</figcaption></figure>
+      </div>
+      <div class="sf-real">
+        <div class="intro"><p class="sf-eyebrow">Fabricación real</p><h3>Del diseño en pantalla a la chapa cortada</h3><p>El mismo número de vivienda diseñado en SignForge y el cartel físico cortado y pintado. Fotografías y capturas originales, sin simulaciones.</p></div>
+        <div class="sf-dos">
+          <figure class="sf-shot"><img src="img/2027/c1.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Diseño del número 4 en SignForge con marco vintage y cotas"><figcaption>1 · Diseño en SignForge</figcaption></figure>
+          <figure class="sf-shot"><img src="https://raw.githubusercontent.com/CabezaKuka/imagenes/d15d083d2166f409478fc8ae6480036876a7312b/signforge/2027/letrero.png" width="1800" height="1973" loading="lazy" decoding="async" alt="Fotografía del cartel amarillo número 4 ya cortado y pintado"><figcaption>2 · Cartel fabricado</figcaption></figure>
+        </div>
       </div>
     </div>
   </section>
@@ -218,7 +230,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
   <section class="seccion" id="plantillas">
     <div class="envoltura">
       <div class="intro">
-        <h2>Diseños de muestra para empezar</h2>
+        <h2>49 modelos de carteles personalizables</h2>
         <p>Carteles de casa, de comercio, de campo y de eventos. Elegí uno, cambiá el texto y las medidas, y exportalo al archivo de corte. Tocá una miniatura para verla más grande.</p>
       </div>
       <div class="sf-planes">
@@ -278,8 +290,8 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
   <section class="seccion" id="pictogramas">
     <div class="envoltura">
       <div class="intro">
-        <h2>Pictogramas vectoriales</h2>
-        <p>Señalética lista para insertar en tus carteles, organizada por categoría.</p>
+        <h2>113 pictogramas vectoriales</h2>
+        <p>113 motivos listos para insertar en tus carteles, organizados en 16 categorías. Elegí un rubro para explorar el catálogo, incluyendo la nueva biblioteca de autos, camiones, talleres y herramientas.</p>
       </div>
       <div class="sf-cats" role="group" aria-label="Categorías de pictogramas">
         <button type="button" data-c="todos" aria-pressed="true">Todos</button>
@@ -288,6 +300,17 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
         <button type="button" data-c="c3">Dirección y seguridad</button>
         <button type="button" data-c="c4">Transporte y prohibiciones</button>
         <button type="button" data-c="c5">Decoración</button>
+        <button type="button" data-c="c6">Autos</button>
+        <button type="button" data-c="c7">Camiones y transporte</button>
+        <button type="button" data-c="c8">Taller mecánico</button>
+        <button type="button" data-c="c9">Herramientas</button>
+        <button type="button" data-c="c10">Restaurantes</button>
+        <button type="button" data-c="c11">Cafetería y panadería</button>
+        <button type="button" data-c="c12">Otros rubros</button>
+        <button type="button" data-c="c13">Campo, jardín y aire libre</button>
+        <button type="button" data-c="c14">Comercios y servicios</button>
+        <button type="button" data-c="c15">Deporte y recreación</button>
+        <button type="button" data-c="c16">Música</button>
       </div>
       <ul class="sf-pictos">
         <li data-c="c1"><img src="img/pictos/01_hombre.webp" width="192" height="192" loading="lazy" alt="Pictograma: hombre" title="Hombre"><span>Hombre</span></li>
@@ -340,6 +363,69 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
         <li data-c="c5"><img src="img/pictos/48_estrella.webp" width="192" height="192" loading="lazy" alt="Pictograma: estrella" title="Estrella"><span>Estrella</span></li>
         <li data-c="c5"><img src="img/pictos/49_caballo.webp" width="192" height="192" loading="lazy" alt="Pictograma: caballo" title="Caballo"><span>Caballo</span></li>
         <li data-c="c5"><img src="img/pictos/50_panal.webp" width="192" height="192" loading="lazy" alt="Pictograma: panal" title="Panal"><span>Panal</span></li>
+        <li data-c="c6"><img src="img/pictos/2027/motivo-342177.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Deportivo frontal" title="Deportivo frontal"><span>Deportivo frontal</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-490202.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Tractocamión de frente" title="Tractocamión de frente"><span>Tractocamión de frente</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-452627.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Semirremolque" title="Semirremolque"><span>Semirremolque</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-490088.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Volquete" title="Volquete"><span>Volquete</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-237857.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Camión de caja" title="Camión de caja"><span>Camión de caja</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-327605.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Ómnibus urbano" title="Ómnibus urbano"><span>Ómnibus urbano</span></li>
+        <li data-c="c8"><img src="img/pictos/2027/motivo-269948.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Moto custom" title="Moto custom"><span>Moto custom</span></li>
+        <li data-c="c8"><img src="img/pictos/2027/motivo-318023.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Llave dentro de una tuerca" title="Llave dentro de una tuerca"><span>Llave dentro de una tuerca</span></li>
+        <li data-c="c8"><img src="img/pictos/2027/motivo-324188.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Engranaje y llaves" title="Engranaje y llaves"><span>Engranaje y llaves</span></li>
+        <li data-c="c8"><img src="img/pictos/2027/motivo-253892.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Motociclista de frente" title="Motociclista de frente"><span>Motociclista de frente</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-295367.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Llave, destornillador y martillo" title="Llave, destornillador y martillo"><span>Llave, destornillador y martillo</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-324190.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Llave de doble boca" title="Llave de doble boca"><span>Llave de doble boca</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-298157.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Martillo y llave cruzados" title="Martillo y llave cruzados"><span>Martillo y llave cruzados</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-322082.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Rostro de chef" title="Rostro de chef"><span>Rostro de chef</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-351642.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Gorro de chef con recorte" title="Gorro de chef con recorte"><span>Gorro de chef con recorte</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-311230.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Servicio de mesa" title="Servicio de mesa"><span>Servicio de mesa</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-250378.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Taza de trazo curvo" title="Taza de trazo curvo"><span>Taza de trazo curvo</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-285384.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Taza y plato con vapor" title="Taza y plato con vapor"><span>Taza y plato con vapor</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-293133.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Cafetera moka" title="Cafetera moka"><span>Cafetera moka</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-296459.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Croissant" title="Croissant"><span>Croissant</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-246041.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Pan de campo" title="Pan de campo"><span>Pan de campo</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-299305.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Cafetera con tapa" title="Cafetera con tapa"><span>Cafetera con tapa</span></li>
+        <li data-c="c12"><img src="img/pictos/2027/motivo-232374.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Tractor" title="Tractor"><span>Tractor</span></li>
+        <li data-c="c12"><img src="img/pictos/2027/motivo-290158.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Tijera y peine" title="Tijera y peine"><span>Tijera y peine</span></li>
+        <li data-c="c12"><img src="img/pictos/2027/motivo-306092.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Poste de barbería" title="Poste de barbería"><span>Poste de barbería</span></li>
+        <li data-c="c12"><img src="img/pictos/2027/motivo-322844.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Huella canina" title="Huella canina"><span>Huella canina</span></li>
+        <li data-c="c12"><img src="img/pictos/2027/motivo-241649.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Caballo en salto" title="Caballo en salto"><span>Caballo en salto</span></li>
+        <li data-c="c6"><img src="img/pictos/2027/motivo-203035.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Deportivo con molduras" title="Deportivo con molduras"><span>Deportivo con molduras</span></li>
+        <li data-c="c6"><img src="img/pictos/2027/motivo-267549.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Urbano de líneas curvas" title="Urbano de líneas curvas"><span>Urbano de líneas curvas</span></li>
+        <li data-c="c6"><img src="img/pictos/2027/motivo-267551.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Deportivo de perfil" title="Deportivo de perfil"><span>Deportivo de perfil</span></li>
+        <li data-c="c6"><img src="img/pictos/2027/motivo-283223.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Familiar clásico" title="Familiar clásico"><span>Familiar clásico</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-4071.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Camión de carga de frente" title="Camión de carga de frente"><span>Camión de carga de frente</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-55819.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Camión de tres ejes" title="Camión de tres ejes"><span>Camión de tres ejes</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-162663.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Furgón en silueta" title="Furgón en silueta"><span>Furgón en silueta</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-226330.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Tranvía" title="Tranvía"><span>Tranvía</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-272335.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Camioneta con caja" title="Camioneta con caja"><span>Camioneta con caja</span></li>
+        <li data-c="c7"><img src="img/pictos/2027/motivo-130449.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Camión con remolque de frente" title="Camión con remolque de frente"><span>Camión con remolque de frente</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-203593.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Taladro eléctrico" title="Taladro eléctrico"><span>Taladro eléctrico</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-204041.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Taladro con empuñadura" title="Taladro con empuñadura"><span>Taladro con empuñadura</span></li>
+        <li data-c="c9"><img src="img/pictos/2027/motivo-354397.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Martillo de uña" title="Martillo de uña"><span>Martillo de uña</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-169911.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Pescado con aletas" title="Pescado con aletas"><span>Pescado con aletas</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-231975.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Cuchillo de cocina" title="Cuchillo de cocina"><span>Cuchillo de cocina</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-343496.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Escurridor de platos" title="Escurridor de platos"><span>Escurridor de platos</span></li>
+        <li data-c="c11"><img src="img/pictos/2027/motivo-169937.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Prensa francesa" title="Prensa francesa"><span>Prensa francesa</span></li>
+        <li data-c="c10"><img src="img/pictos/2027/motivo-21130.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Copa de pie" title="Copa de pie"><span>Copa de pie</span></li>
+        <li data-c="c13"><img src="img/pictos/2027/motivo-318107.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Grupo de gallinas" title="Grupo de gallinas"><span>Grupo de gallinas</span></li>
+        <li data-c="c13"><img src="img/pictos/2027/motivo-354471.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Conejo" title="Conejo"><span>Conejo</span></li>
+        <li data-c="c13"><img src="img/pictos/2027/motivo-272790.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Escalador en la roca" title="Escalador en la roca"><span>Escalador en la roca</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-25488.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Tijera inclinada" title="Tijera inclinada"><span>Tijera inclinada</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-327757.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Flor con tallo" title="Flor con tallo"><span>Flor con tallo</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-192024.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Gato sentado" title="Gato sentado"><span>Gato sentado</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-63865.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Perro en tres cuartos" title="Perro en tres cuartos"><span>Perro en tres cuartos</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-122197.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Perro caminando" title="Perro caminando"><span>Perro caminando</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-276049.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Perro de muestra" title="Perro de muestra"><span>Perro de muestra</span></li>
+        <li data-c="c14"><img src="img/pictos/2027/motivo-26514.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Gato negro de frente" title="Gato negro de frente"><span>Gato negro de frente</span></li>
+        <li data-c="c15"><img src="img/pictos/2027/motivo-321493.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Surfista en la tabla" title="Surfista en la tabla"><span>Surfista en la tabla</span></li>
+        <li data-c="c15"><img src="img/pictos/2027/motivo-122209.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Figura caminando" title="Figura caminando"><span>Figura caminando</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-49033.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Cantante con micrófono" title="Cantante con micrófono"><span>Cantante con micrófono</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-62953.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Guitarrista sentado" title="Guitarrista sentado"><span>Guitarrista sentado</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-170638.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Guitarra con cuerdas" title="Guitarra con cuerdas"><span>Guitarra con cuerdas</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-331674.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Guitarra eléctrica en diagonal" title="Guitarra eléctrica en diagonal"><span>Guitarra eléctrica en diagonal</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-323413.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Saxofón" title="Saxofón"><span>Saxofón</span></li>
+        <li data-c="c16"><img src="img/pictos/2027/motivo-242167.svg" width="192" height="192" loading="lazy" decoding="async" alt="Pictograma: Guitarra de caja redonda" title="Guitarra de caja redonda"><span>Guitarra de caja redonda</span></li>
       </ul>
     </div>
   </section>
@@ -364,7 +450,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
           </ul>
           <div class="sf-acciones"><a class="boton boton-rojo js-descarga-sf" href="#descargar">Probar la demo</a></div>
         </div>
-        <figure class="sf-shot"><img src="img/vista-corte.webp" width="1600" height="867" loading="lazy" alt="Vista de corte de SignForge con los contornos, los puentes en verde y los avisos de zonas angostas"><figcaption>Vista de corte con puentes y avisos</figcaption></figure>
+        <figure class="sf-shot"><img src="img/2027/c2.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Vista de corte de SignForge con contornos, puentes y aviso de zonas angostas"><figcaption>Vista de corte · comprobación de geometrías</figcaption></figure>
       </div>
     </div>
   </section>
@@ -434,7 +520,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
       <details><summary>¿En qué formatos exporta?</summary><p>DXF R12, DXF R2010 y SVG, con contornos cerrados, y también PNG en blanco y negro. En DXF, los contornos interiores se escriben antes del perímetro exterior.</p></details>
       <details><summary>¿Por qué no me deja exportar?</summary><p>SignForge bloquea la exportación cuando quedan islas sin unir, elementos fuera del área de diseño o perforaciones unidas a un calado. Los avisos te llevan a la zona y proponen correcciones.</p></details>
       <details><summary>¿Cómo funciona la licencia Pro?</summary><p>Es un pago único por PC. Se compra con tarjeta desde el programa y, una vez activada, se usa sin conexión.</p></details>
-      <details><summary>¿Puedo usar mi logo?</summary><p>Sí. Importás uno o varios PNG, como logos o como formas, y se convierten en siluetas de corte, con ajuste de máscara, suavizado y limpieza de detalles chicos. También hay 50 pictogramas vectoriales.</p></details>
+      <details><summary>¿Puedo usar mi logo?</summary><p>Sí. Importás uno o varios PNG, como logos o como formas, y se convierten en siluetas de corte, con ajuste de máscara, suavizado y limpieza de detalles chicos. También hay 113 pictogramas vectoriales.</p></details>
       <details><summary>¿Hay manual?</summary><p>Sí. Se abre desde Ayuda o con F1, en el tema que estás usando. El instalador incluye una copia para usar sin conexión y también está en <a href="ayuda/">optimax.lat/signforge/ayuda</a>.</p></details>
     </div>
   </section>
