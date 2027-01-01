@@ -175,7 +175,7 @@ P = [
 ('<li>Limpia manchas y el escalonado de los píxeles</li>', '<li>Limpa manchas e o serrilhado dos pixels</li>'),
 ('<li>Se combina con textos y pictogramas en el mismo cartel, con las mismas formas y agujeros</li>', '<li>Combina com textos e pictogramas na mesma placa, com os mesmos formatos e furos</li>'),
 ('aria-label="Ampliar captura de Logo / imagen"', 'aria-label="Ampliar a captura de Logo / imagem"'),
-('alt="Módulo Carteles con un diseño ovalado y un pictograma de motocicleta"', 'alt="Módulo Placas com um desenho oval e um pictograma de motocicleta"'),
+('alt="Módulo Carteles con un logo de palmeras para calar en la chapa"', 'alt="Módulo Placas com um logo de palmeiras para vazar na chapa"'),
 ('alt="Panel de chapa roja con un león calado"', 'alt="Painel de chapa vermelha com um leão vazado"'),
 ('<h3>Pieza desde una foto <span class="sello sello-demo">Detectar en DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Sacás una foto de una pieza apoyada sobre la hoja de calibración y optiMAX te da el contorno medido, listo para el nesting.</p>',
  '<h3>Peça a partir de uma foto <span class="sello sello-demo">Detectar na DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Tire uma foto da peça apoiada sobre a folha de calibração e o optiMAX entrega o contorno medido, pronto para o nesting.</p>'),
