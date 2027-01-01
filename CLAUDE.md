@@ -87,3 +87,5 @@ Antes de cada cambio grande en producción, crear una rama marcador sobre `main`
 ## Capturas comerciales 2027
 
 Las capturas originales de `CabezaKuka/imagenes/2027/web2027` se copiaron sin modificar a `img/2027/` (PNG, 1920 × 1080). Se actualizaron portada, tarjetas y detalle de nesting, desarrollos, carteles, logos, rejas, escaleras y tolvas. Se conservan las capturas anteriores de funciones sin reemplazo y las fotos de piezas reales. Las tarjetas actualizadas usan el PNG original y no el srcset antiguo.
+
+**3.6.0 (1-ene-2027)**: `img/360/` = capturas de Max de la interfaz en tres pasos, recortadas a la ventana (1600 × 930, webp) + versión `-720` para las tarjetas. Reemplazan en `index.html` a las de `img/2027/` y `cap-*` de Carteles, Portones, Guillotina, Barras, Escaleras, Desarrollos, Tolvas y Foto. `img/2027/` sigue en uso para Nesting, Paneles calados, logos y otras.
