@@ -34,25 +34,25 @@
 <main>
 <h1>Peça a partir de uma foto</h1>
 <p class="intro">Converte a foto de uma peça em um contorno de retas, arcos e círculos para cortá-la.</p>
-<p class="intro">Como: imprima a folha de calibração em 100 %, apoie a peça em cima, tire a foto de cima com os 4 quadrados pretos à vista e passe-a para o PC sem compressão (pelo WhatsApp, como documento). Depois: Abrir foto → ajuste a detecção → corrija o que for preciso sobre a foto → Adicionar ao nesting.</p>
-<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#foto">Foto da peça</a><a href="#hoja">Folha de calibração</a><a href="#deteccion">Detecção</a><a href="#pieza">Peça</a><a href="#edicion">Edição sobre a foto</a><a href="#control">Controle da folha (mm)</a><a href="#vista">Prévia e saída</a></nav>
+<p class="intro">Como: em Começar imprima a folha de calibração a 100 %, apoie a peça em cima, tire a foto de cima com os 4 quadrados pretos à vista, passe-a para o PC sem comprimir (pelo WhatsApp, como documento) e abra-a. Em Ajustar corrija o que for preciso e em Entregar salve o DXF ou adicione-a à chapa.</p>
+<nav class="en-pagina" aria-label="Nesta página"><p>Nesta página</p><a href="#foto">Foto da peça</a><a href="#hoja">Folha de calibração</a><a href="#deteccion">Ajustar: Forma</a><a href="#pieza">Ajustar: Medidas e espessura</a><a href="#edicion">Edição sobre a foto</a><a href="#control">Controle da folha (mm)</a><a href="#vista">Prévia e saída</a></nav>
 <section id="foto" class="seccion"><h2>Foto da peça</h2>
 <dl class="campos">
-<div class="campo"><dt>Abrir foto…</dt><dd>Escolhe a foto. A folha e seu tamanho de papel são reconhecidos sozinhos.</dd></div>
+<div class="campo"><dt>Abrir a foto</dt><dd>Escolhe a foto. A folha e seu tamanho de papel são reconhecidos sozinhos.</dd></div>
 </dl></section>
 <section id="hoja" class="seccion"><h2>Folha de calibração</h2>
 <dl class="campos">
 <div class="campo"><dt>A4 · Carta · A3</dt><dd>Tamanho de papel da folha a imprimir.</dd></div>
-<div class="campo"><dt>Salvar PDF…</dt><dd>Salva a folha em PDF para imprimi-la em tamanho real (100 %, sem «ajustar à página»).</dd></div>
+<div class="campo"><dt>Imprimir a folha</dt><dd>Salva a folha em PDF para imprimi-la em tamanho real (100 %, sem «ajustar à página»).</dd></div>
 </dl></section>
-<section id="deteccion" class="seccion"><h2>Detecção</h2>
+<section id="deteccion" class="seccion"><h2>Ajustar: Forma</h2>
 <dl class="campos">
 <div class="campo"><dt>Limiar</dt><dd>Quanto da imagem é tomado como peça. Para a direita, mais peça; para a esquerda, menos. No meio = automático.</dd></div>
 <div class="campo"><dt>Voltar ao automático</dt><dd>Coloca o limiar de novo em automático.</dd></div>
 <div class="campo"><dt>Brilhos do metal</dt><dd>Recupera as partes da peça que saem brancas pelo reflexo. 0 = não as procura.</dd></div>
 <div class="campo"><dt>Limpeza da borda</dt><dd>Preenche entalhes e rebarbas pequenas do contorno (o valor em mm). Nada = fiel à foto.</dd></div>
 </dl></section>
-<section id="pieza" class="seccion"><h2>Peça</h2>
+<section id="pieza" class="seccion"><h2>Ajustar: Medidas e espessura</h2>
 <dl class="campos">
 <div class="campo"><dt>Espessura (mm)</dt><dd>Corrige a borda da peça que se vê em perspectiva. Por padrão, a do material escolhido.</dd></div>
 <div class="campo"><dt>Tolerância do contorno</dt><dd>Quanto o contorno limpo pode se afastar da borda medida. Mais = menos trechos, mais simples; menos = mais fiel.</dd></div>
@@ -75,12 +75,12 @@
 </dl></section>
 <section id="vista" class="seccion"><h2>Prévia e saída</h2>
 <dl class="campos">
-<div class="campo"><dt>Ver o detectado</dt><dd>Mostra em cima da foto a mancha detectada.</dd></div>
+<div class="campo"><dt>Desenho · Só a foto · Máscara · Contorno DXF</dt><dd>O que se vê no meio: a foto com o contorno em cima, só a foto, a mancha detectada ou só o contorno final.</dd></div>
 <div class="campo"><dt>Ver a peça inteira</dt><dd>Enquadra a peça inteira.</dd></div>
 <div class="campo"><dt>Medidas</dt><dd>Medidas do contorno final e avisos da detecção.</dd></div>
 <div class="campo"><dt>Nome / Quantidade</dt><dd>Como a peça se chama na lista e quantas cortar.</dd></div>
-<div class="campo"><dt>Adicionar ao nesting <span class="sello sello-pro">PRO</span></dt><dd>Manda a peça para a lista da janela principal.</dd></div>
-<div class="campo"><dt>Exportar DXF… <span class="sello sello-pro">PRO</span></dt><dd>Salva o contorno em DXF, para continuar no AutoCAD.</dd></div>
+<div class="campo"><dt>Adicionar à chapa <span class="sello sello-pro">PRO</span></dt><dd>Manda a peça para a lista da janela principal.</dd></div>
+<div class="campo"><dt>DXF para a mesa <span class="sello sello-pro">PRO</span></dt><dd>Salva o contorno em DXF, para continuar no AutoCAD.</dd></div>
 </dl></section>
 <footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Verifique todas as medidas antes de cortar ou fabricar.</footer>
 </main>

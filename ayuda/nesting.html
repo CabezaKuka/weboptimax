@@ -34,11 +34,20 @@
 <main>
 <h1>Ventana principal: nesting de chapa</h1>
 <p class="intro">Distribuye piezas en planchas para cortarlas con plasma o láser, con el menor desperdicio posible, y exporta un DXF por plancha para la mesa de corte.</p>
-<p class="intro">Orden de uso: cargá las piezas (DXF, Crear o Foto) y sus cantidades → elegí plancha, opciones y material → DISTRIBUIR → revisá el resultado → Exportar DXF.</p>
-<nav class="en-pagina" aria-label="En esta página"><p>En esta página</p><a href="#encabezado">Barra de arriba</a><a href="#proyecto">Proyecto</a><a href="#modulos">Módulos</a><a href="#piezas">Piezas</a><a href="#multipieza">DXF con varias piezas</a><a href="#plancha">Opciones: Plancha</a><a href="#optimizacion">Opciones: Optimización</a><a href="#material">Opciones: Material</a><a href="#acciones">Distribuir y exportar</a><a href="#resultado">Resultado</a><a href="#exportar">Exportar DXF</a><a href="#presupuesto">Presupuesto del trabajo</a></nav>
+<p class="intro">Orden de uso: en Empezar cargá las piezas (DXF, Crear, Foto o Cartel) y sus cantidades; en Ajustar elegí plancha y material y tocá Distribuir; en Entregar guardá el DXF para la mesa.</p>
+<nav class="en-pagina" aria-label="En esta página"><p>En esta página</p><a href="#tres-pasos">Los tres pasos</a><a href="#encabezado">Barra de arriba</a><a href="#proyecto">Proyecto</a><a href="#modulos">Módulos</a><a href="#piezas">Piezas</a><a href="#multipieza">DXF con varias piezas</a><a href="#plancha">Ajustar: Medidas y Material</a><a href="#optimizacion">Ajustar: Corte</a><a href="#acciones">Distribuir y exportar</a><a href="#resultado">Resultado</a><a href="#exportar">Exportar DXF</a><a href="#presupuesto">Presupuesto del trabajo</a></nav>
+<section id="tres-pasos" class="seccion"><h2>Los tres pasos</h2><p class="sec-intro">Todos los módulos se usan igual: tres pasos arriba, un panel a la izquierda con lo que toca hacer, el dibujo en el medio y el botón amarillo que sigue. Se puede volver a cualquier paso con un clic, sin perder nada.</p>
+<dl class="campos">
+<div class="campo"><dt>1. Empezar</dt><dd>Elegís cómo cargar el trabajo: abrir un archivo, escribir medidas, pegar de Excel o elegir un modelo, según el módulo. Con el trabajo cargado, acá queda la lista para cambiar cantidades o agregar más.</dd></div>
+<div class="campo"><dt>2. Ajustar</dt><dd>Los datos van siempre en los mismos bloques: Medidas, Forma, Material y Corte. Ya vienen con valores comunes. Un clic en el título abre o cierra el bloque; cerrado, muestra sus valores.</dd></div>
+<div class="campo"><dt>3. Entregar</dt><dd>Elegís qué querés sacar: DXF para la mesa, lista de corte en PDF, presupuesto, copia para Excel. Lo que es de la versión PRO está marcado.</dd></div>
+<div class="campo"><dt>Ver un ejemplo</dt><dd>Carga un trabajo terminado para mirarlo, cambiarlo y probar. La primera vez aparece en el centro del módulo; después, en el menú Ayuda.</dd></div>
+<div class="campo"><dt>Cambiar de módulo</dt><dd>El botón con el nombre del módulo, arriba a la izquierda, abre la lista de todos los módulos. El de Inicio, a la derecha, vuelve a la pantalla de entrada.</dd></div>
+<div class="campo"><dt>Franja de resultados</dt><dd>Debajo del dibujo, siempre a la vista: los números del trabajo (medida, planchas o barras, corte, peso, avisos).</dd></div>
+</dl></section>
 <section id="encabezado" class="seccion"><h2>Barra de arriba</h2>
 <dl class="campos">
-<div class="campo"><dt>Trabajo abierto</dt><dd>El recuadro del medio de la barra: tipo de trabajo (chapa, barras, guillotina, portones, escaleras o tolvas), nombre del proyecto y si tiene cambios sin guardar. optiMAX trabaja con un trabajo por vez. Si es de un módulo, un clic vuelve a su ventana.</dd></div>
+<div class="campo"><dt>Trabajo abierto</dt><dd>En la franja de abajo, en todas las ventanas: tipo de trabajo, nombre del proyecto y si tiene cambios sin guardar. optiMAX trabaja con un trabajo por vez. En Inicio, «Continuar» vuelve a ese trabajo y «Cerrar» lo cierra (antes pregunta si guardar).</dd></div>
 <div class="campo"><dt>Menús</dt><dd>Archivo, Editar, Ver, Módulos, Herramientas y Ayuda, arriba de todo, como en cualquier programa de Windows. Lo que no se puede usar en ese momento sale apagado y el atajo de teclado va a la derecha. Con un menú abierto, ← y → pasan al de al lado.</dd></div>
 <div class="campo"><dt>Barra de estado</dt><dd>La franja de abajo, en todas las ventanas: mensajes del programa, el trabajo abierto y si está guardado, y la licencia.</dd></div>
 <div class="campo"><dt>?</dt><dd>Abre esta ayuda en el navegador (también con F1).</dd></div>
@@ -61,18 +70,18 @@
 </dl></section>
 <section id="piezas" class="seccion"><h2>Piezas</h2>
 <dl class="campos">
-<div class="campo"><dt>Columna de herramientas</dt><dd>A la izquierda de la lista, de arriba abajo: Seleccionar (V), Mover la vista (H), Agregar DXF, Crear pieza, Carteles, Pieza desde una foto, Ajustar a la vista y Revisión de corte. El nombre de cada una aparece al dejar el mouse encima.</dd></div>
-<div class="campo"><dt>Seleccionar (V)</dt><dd>Un clic en una pieza (en la lista o en la plancha) muestra sus datos a la derecha: medidas, área, perímetro, de dónde salió y la cantidad, con Editar, Duplicar y Quitar. Un clic en la plancha muestra sus datos (medida, piezas, aprovechamiento, sobrante y metros de corte). Esc o un clic afuera vuelve a las opciones del cálculo.</dd></div>
+<div class="campo"><dt>Herramientas del dibujo</dt><dd>Arriba del dibujo: Dibujo u Orden de corte, Seleccionar (V), Mover la vista (H), Ajustar a la vista, Mover piezas, acercar, alejar y grilla. El nombre de cada una aparece al dejar el mouse encima.</dd></div>
+<div class="campo"><dt>Seleccionar (V)</dt><dd>Un clic en una pieza (en la lista o en la plancha) la marca; sus datos aparecen en el paso Ajustar: medidas, área, perímetro, de dónde salió y la cantidad, con Editar, Duplicar y Quitar. Un clic en la plancha muestra los de la plancha. Esc, un clic afuera o «Volver a los ajustes» vuelve a los bloques.</dd></div>
 <div class="campo"><dt>Mover la vista (H)</dt><dd>Arrastrá la plancha para moverla; la rueda acerca y aleja. Con Seleccionar también se arrastra, pero el clic elige.</dd></div>
 <div class="campo"><dt>Agregar DXF</dt><dd>Agrega piezas desde archivos DXF (podés elegir varios). Las unidades del archivo se detectan solas; si son dudosas, la pieza muestra un aviso ⚠ con la conversión hecha.</dd></div>
-<div class="campo"><dt>Crear pieza</dt><dd>Abre «Crear pieza»: primero elegís la categoría (Carteles, Logos, Desarrollos, Letras, Calados o Íconos) y se abre su ventana. Ver «Crear pieza».</dd></div>
+<div class="campo"><dt>Crear pieza</dt><dd>Abre «Crear pieza»: elegís la categoría (Carteles, Desarrollos o Calados) y se abre su módulo. Ver «Crear pieza».</dd></div>
 <div class="campo"><dt>Pieza desde una foto</dt><dd>Pieza a partir de una foto sobre la hoja de calibración. Ver «Pieza desde una foto».</dd></div>
 <div class="campo"><dt>− cantidad +</dt><dd>Cuántas piezas iguales cortar. 0 = la pieza queda en la lista pero no se distribuye.</dd></div>
 <div class="campo"><dt>✎</dt><dd>Solo en piezas creadas en el programa: vuelve a abrir «Crear pieza» con sus datos para cambiarla.</dd></div>
 <div class="campo"><dt>✕</dt><dd>Saca la pieza de la lista.</dd></div>
 <div class="campo"><dt>Clic derecho en una pieza</dt><dd>Editar, sumar o restar una, copiar, pegar, duplicar (sale con «(copia)» en el nombre) o quitar. Un clic marca la pieza: Supr la quita, Ctrl+C / Ctrl+V la copian y Ctrl+D la duplica.</dd></div>
 <div class="campo"><dt>Deshacer / Rehacer</dt><dd>Ctrl+Z y Ctrl+Y (o el menú Editar) deshacen y rehacen los cambios de la lista: piezas agregadas, quitadas y cantidades.</dd></div>
-<div class="campo"><dt>Paneles</dt><dd>La lista de piezas, la plancha y las opciones se separan con tiradores: arrastralos para cambiar el ancho (se recuerda). Ver → Restablecer los paneles vuelve al ancho de fábrica.</dd></div>
+<div class="campo"><dt>Paneles</dt><dd>El panel de los pasos y el dibujo se separan con un tirador: arrastralo para cambiar el ancho (se recuerda). Ver → Restablecer los paneles vuelve al ancho de fábrica.</dd></div>
 </dl></section>
 <section id="multipieza" class="seccion"><h2>DXF con varias piezas</h2><p class="sec-intro">Si un DXF trae varias piezas dibujadas, se abre una ventana para importarlas por separado.</p>
 <dl class="campos">
@@ -80,16 +89,17 @@
 <div class="campo"><dt>El contorno exterior es el marco de la plancha: ignorarlo</dt><dd>Marcalo si el dibujo trae el rectángulo de la plancha alrededor de las piezas.</dd></div>
 <div class="campo"><dt>Importar</dt><dd>Agrega las piezas a la lista con las cantidades indicadas.</dd></div>
 </dl></section>
-<section id="plancha" class="seccion"><h2>Opciones: Plancha</h2>
+<section id="plancha" class="seccion"><h2>Ajustar: Medidas y Material</h2>
 <dl class="campos">
+<div class="campo"><dt>Material</dt><dd>Chapa del trabajo (se cargan en Ajustes → Materiales). Da el peso y, en la PRO, los costos. Al elegirla se pone su medida. Su espesor es el que propone «Crear pieza».</dd></div>
 <div class="campo"><dt>1000×2000 · 1220×2440 · 1500×3000 · Otra</dt><dd>Medidas de plancha más usadas. «Otra» = escribís ancho y alto a mano.</dd></div>
-<div class="campo"><dt>Ancho / Alto (mm)</dt><dd>Medida de la plancha.</dd></div>
+<div class="campo"><dt>Ancho / Alto (mm)</dt><dd>Medida de la plancha que se usa para distribuir y para el presupuesto, aunque el material tenga otra en su nombre.</dd></div>
 <div class="campo"><dt>Girar plancha</dt><dd>Intercambia ancho y alto.</dd></div>
 <div class="campo"><dt>Borde de seguridad (mm)</dt><dd>Franja del borde de la plancha donde no se ponen piezas.</dd></div>
 <div class="campo"><dt>Separación entre cortes (mm)</dt><dd>Distancia mínima entre dos piezas. Tiene que cubrir el ancho del corte de la máquina, más un poco.</dd></div>
 <div class="campo"><dt>Sobrante mínimo útil (mm)</dt><dd>Un retazo que queda al final de la plancha cuenta como sobrante útil solo si mide al menos esto. El cálculo prefiere dejar retazos útiles.</dd></div>
 </dl></section>
-<section id="optimizacion" class="seccion"><h2>Opciones: Optimización</h2>
+<section id="optimizacion" class="seccion"><h2>Ajustar: Corte</h2>
 <dl class="campos">
 <div class="campo"><dt>Rotaciones</dt><dd>Qué giros puede probar cada pieza: sin rotar, 0° / 180°, cada 90°, 45°, 15° o libre (cada 5°). Más giros = mejor encastre, cálculo más lento.</dd></div>
 <div class="campo"><dt>Empuje</dt><dd>Hacia dónde se juntan las piezas: hacia abajo o hacia la izquierda. Automático = a lo largo de la plancha (hacia abajo si es más alta que ancha).</dd></div>
@@ -103,13 +113,10 @@
 <div class="campo"><dt>Resolución al afinar (mm)</dt><dd>Grilla de esa repetición.</dd></div>
 <div class="campo"><dt>Piezas dentro de agujeros</dt><dd>Permite poner piezas chicas dentro de los agujeros de las grandes.</dd></div>
 </dl></section>
-<section id="material" class="seccion"><h2>Opciones: Material</h2>
-<dl class="campos">
-<div class="campo"><dt>Material</dt><dd>Chapa del trabajo (se cargan en Ajustes → Materiales). Da el peso y, en la PRO, los costos. Su espesor es el que propone «Crear pieza».</dd></div>
-</dl></section>
 <section id="acciones" class="seccion"><h2>Distribuir y exportar</h2>
 <dl class="campos">
-<div class="campo"><dt>DISTRIBUIR</dt><dd>Calcula la distribución. Mientras calcula, el botón dice DETENER: lo cortás y queda el mejor resultado hasta ese momento.</dd></div>
+<div class="campo"><dt>DISTRIBUIR</dt><dd>Calcula la distribución (también con F5). Mientras calcula, el botón dice DETENER: lo cortás y queda el mejor resultado hasta ese momento.</dd></div>
+<div class="campo"><dt>Desactualizada</dt><dd>Aparece si cambiás las piezas o las opciones después de distribuir. La distribución queda a la vista, pero para exportar o presupuestar hay que distribuir otra vez. Si deshacés el cambio, vuelve a servir, con lo que hayas movido a mano.</dd></div>
 <div class="campo"><dt>Exportar DXF</dt><dd>Guarda un DXF por plancha (ver abajo).</dd></div>
 </dl></section>
 <section id="resultado" class="seccion"><h2>Resultado</h2>

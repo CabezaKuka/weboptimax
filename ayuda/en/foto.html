@@ -34,25 +34,25 @@
 <main>
 <h1>Part from a photo</h1>
 <p class="intro">Turns the photo of a part into an outline of lines, arcs and circles to cut it.</p>
-<p class="intro">How: print the calibration sheet at 100 %, lay the part on it, take the photo from above with the 4 black squares in view and send it to the PC uncompressed (via WhatsApp, as a document). Then: Open photo → adjust the detection → fix whatever is needed on the photo → Add to nesting.</p>
-<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#foto">Photo of the part</a><a href="#hoja">Calibration sheet</a><a href="#deteccion">Detection</a><a href="#pieza">Part</a><a href="#edicion">Editing on the photo</a><a href="#control">Sheet check (mm)</a><a href="#vista">Preview and output</a></nav>
+<p class="intro">How: in Start print the calibration sheet at 100 %, lay the part on it, take the photo from above with the 4 black squares in view, send it to the PC uncompressed (by WhatsApp, as a document) and open it. In Adjust fix whatever is needed and in Deliver save the DXF or add it to the sheet.</p>
+<nav class="en-pagina" aria-label="On this page"><p>On this page</p><a href="#foto">Photo of the part</a><a href="#hoja">Calibration sheet</a><a href="#deteccion">Adjust: Shape</a><a href="#pieza">Adjust: Dimensions and thickness</a><a href="#edicion">Editing on the photo</a><a href="#control">Sheet check (mm)</a><a href="#vista">Preview and output</a></nav>
 <section id="foto" class="seccion"><h2>Photo of the part</h2>
 <dl class="campos">
-<div class="campo"><dt>Open photo…</dt><dd>Choose the photo. The sheet and its paper size are recognized automatically.</dd></div>
+<div class="campo"><dt>Open the photo</dt><dd>Choose the photo. The sheet and its paper size are recognized automatically.</dd></div>
 </dl></section>
 <section id="hoja" class="seccion"><h2>Calibration sheet</h2>
 <dl class="campos">
 <div class="campo"><dt>A4 · Letter · A3</dt><dd>Paper size of the sheet to print.</dd></div>
-<div class="campo"><dt>Save PDF…</dt><dd>Saves the sheet as PDF to print at actual size (100 %, without «fit to page»).</dd></div>
+<div class="campo"><dt>Print the sheet</dt><dd>Saves the sheet as PDF to print at actual size (100 %, without «fit to page»).</dd></div>
 </dl></section>
-<section id="deteccion" class="seccion"><h2>Detection</h2>
+<section id="deteccion" class="seccion"><h2>Adjust: Shape</h2>
 <dl class="campos">
 <div class="campo"><dt>Threshold</dt><dd>How much of the image is taken as part. To the right, more part; to the left, less. In the middle = automatic.</dd></div>
 <div class="campo"><dt>Back to automatic</dt><dd>Sets the threshold back to automatic.</dd></div>
 <div class="campo"><dt>Metal glare</dt><dd>Recovers the parts of the piece that come out white because of glare. 0 = does not look for them.</dd></div>
 <div class="campo"><dt>Edge cleanup</dt><dd>Fills small notches and burrs on the outline (the value in mm). None = faithful to the photo.</dd></div>
 </dl></section>
-<section id="pieza" class="seccion"><h2>Part</h2>
+<section id="pieza" class="seccion"><h2>Adjust: Dimensions and thickness</h2>
 <dl class="campos">
 <div class="campo"><dt>Thickness (mm)</dt><dd>Corrects the edge of the part seen in perspective. By default, that of the chosen material.</dd></div>
 <div class="campo"><dt>Outline tolerance</dt><dd>How far the clean outline can stray from the measured edge. More = fewer segments, simpler; less = more faithful.</dd></div>
@@ -75,12 +75,12 @@
 </dl></section>
 <section id="vista" class="seccion"><h2>Preview and output</h2>
 <dl class="campos">
-<div class="campo"><dt>Show detection</dt><dd>Shows the detected area over the photo.</dd></div>
+<div class="campo"><dt>Drawing · Photo only · Mask · DXF outline</dt><dd>What you see in the middle: the photo with the outline on top, only the photo, the detected area or only the final outline.</dd></div>
 <div class="campo"><dt>Show the whole part</dt><dd>Frames the whole part.</dd></div>
 <div class="campo"><dt>Dimensions</dt><dd>Sizes of the final outline and detection warnings.</dd></div>
 <div class="campo"><dt>Name / Quantity</dt><dd>What the part is called in the list and how many to cut.</dd></div>
-<div class="campo"><dt>Add to nesting <span class="sello sello-pro">PRO</span></dt><dd>Sends the part to the list in the main window.</dd></div>
-<div class="campo"><dt>Export DXF… <span class="sello sello-pro">PRO</span></dt><dd>Saves the outline as DXF, to continue in AutoCAD.</dd></div>
+<div class="campo"><dt>Add to the sheet <span class="sello sello-pro">PRO</span></dt><dd>Sends the part to the list in the main window.</dd></div>
+<div class="campo"><dt>DXF for the cutting table <span class="sello sello-pro">PRO</span></dt><dd>Saves the outline as DXF, to continue in AutoCAD.</dd></div>
 </dl></section>
 <footer class="pie">optiMAX · GMSoftware · <a href="../../">optimax.lat</a> · Check all the measurements before cutting or fabricating.</footer>
 </main>
