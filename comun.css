@@ -741,8 +741,8 @@ a.idioma:hover{color:var(--texto);background:rgba(0,0,0,.06)}
 @media (min-width:1160px) and (max-width:1279px){.barra .envoltura{gap:14px}.barra nav{gap:13px;font-size:.88rem}.barra .boton-chico{padding-inline:12px}}
 /* Hasta 1023 px el menú no entra junto al selector: se oculta, como en el celular */
 @media (max-width:1159px){.barra nav{display:none}.barra .idiomas{margin-left:auto}.barra .idiomas~.boton{margin-left:0}}
-@media (max-width:520px){.barra .idioma.actual{display:none}.barra .idiomas{padding:2px}.barra .envoltura{gap:10px}}
-@media (max-width:370px){.barra .idioma{font-size:0;gap:0;padding:6px 8px}}
+@media (max-width:620px){.barra .idioma.actual{display:none}.barra .idiomas{padding:2px}.barra .envoltura{gap:10px}}
+@media (max-width:480px){.barra .idioma{font-size:0;gap:0;padding:6px 8px}}
 /* Facebook */
 .fb-ico{flex:0 0 auto;display:inline-flex;width:30px;height:30px;color:#1877f2;transition:transform .15s}
 .fb-ico:hover{transform:scale(1.08)}
@@ -751,3 +751,10 @@ a.idioma:hover{color:var(--texto);background:rgba(0,0,0,.06)}
 @media (max-width:520px){.barra .fb-ico{width:26px;height:26px}.barra .idiomas~.fb-ico{margin-left:-2px}}
 @media (max-width:420px){.barra .fb-ico{display:none}}
 @media (min-width:1200px){.barra .envoltura{gap:14px}.barra nav{gap:15px}}
+/* Con tres idiomas: barra más apretada para que entre todo en una línea */
+@media (min-width:1160px){.barra .envoltura{gap:12px}.barra nav{gap:12px;font-size:.88rem}.barra .idiomas{gap:1px;padding:2px}.barra .idioma{gap:4px;padding:6px 7px 6px 6px}.barra .boton-chico{padding-inline:13px}}
+@media (max-width:370px){.barra .envoltura{gap:6px}.barra .idioma{padding:6px 4px}.barra .idiomas{gap:0}.barra .boton-chico{padding-inline:9px;font-size:.84rem}}
+/* Microsoft Store en la versión en inglés: botón con texto (misma medida que el distintivo) */
+.tienda-txt{display:inline-flex;align-items:center;gap:10px;min-height:53px;padding:0 16px;border-radius:5px;background:#202020;color:#fff;font:600 1rem/1.1 var(--f-texto);white-space:nowrap}
+.tienda-txt svg{width:20px;height:20px;flex:0 0 auto}
+.distintivo-store:has(.tienda-txt){text-decoration:none}

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Software for metalworking shops: DXF nesting and sheet metal flat patterns (tees, elbows, cones, transitions) for plasma, oxy-fuel or laser CNC, photo to DXF and, with no CNC, bar cutting, shear, grilles, gates and quotes. Free DEMO, PRO 49 USDT.">
+<meta property="og:title" content="optiMAX: nesting, flat patterns and cutting for metalworking shops">
+<meta property="og:description" content="All your shop’s cutting, optimized in a single program: nesting, flat patterns, bars, shear, grilles and quotes. Free DEMO for Windows.">
+<meta property="og:image" content="https://optimax.lat/img/og.jpg">
+<meta property="og:url" content="https://optimax.lat/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<link rel="canonical" href="https://optimax.lat/en/">
+<link rel="alternate" hreflang="es" href="https://optimax.lat/">
+<link rel="alternate" hreflang="pt-BR" href="https://optimax.lat/pt/">
+<link rel="alternate" hreflang="en" href="https://optimax.lat/en/">
+<link rel="alternate" hreflang="x-default" href="https://optimax.lat/">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>optiMAX: nesting, flat patterns and cutting for metalworking shops</title>
+<link rel="preload" href="../fuentes/saira-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fuentes/barlow-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../comun.css">
+<!-- Meta Pixel Code (optiMAX-WEB) -->
+<script>
+(function () {
+  if (window.fbq) return;
+  function fbq() {
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
+  }
+  window.fbq = fbq;
+  if (!window._fbq) window._fbq = fbq;
+  fbq.push = fbq;
+  fbq.loaded = true;
+  fbq.version = '2.0';
+  fbq.queue = [];
+
+  // Encola desde el inicio. Un clic adelanta la descarga en visitas breves.
+  var solicitado = false;
+  function cargarPixel() {
+    if (solicitado) return;
+    solicitado = true;
+    clearTimeout(limite);
+    window.removeEventListener('click', cargarPixel, true);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(script);
+  }
+  var limite = setTimeout(cargarPixel, 5500);
+  window.addEventListener('click', cargarPixel, true);
+  window.addEventListener('load', function () {
+    setTimeout(cargarPixel, Math.max(0, 4000 - performance.now()));
+  }, {once: true});
+})();
+// external_id: identificador anónimo por navegador (mejora la coincidencia de eventos en Meta)
+var oxEid = null;
+try {
+  oxEid = localStorage.getItem('ox_eid');
+  if (!oxEid) {
+    oxEid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+          : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    localStorage.setItem('ox_eid', oxEid);
+  }
+} catch (e) { oxEid = null; }
+fbq('init', '4773464836310644', oxEid ? {external_id: oxEid} : {});
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></noscript>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="optiMAX, home"><img src="../img/logo-oscuro.webp" alt="optiMAX" width="90" height="30"></a>
+    <nav aria-label="Sections">
+      <a href="#f-foto">Photo to DXF</a>
+      <a href="#funciones">Features</a>
+      <a href="#desarrollos">Flat patterns</a>
+      <a href="#f-letras">Signs</a>
+      <a href="#versiones">DEMO and PRO</a>
+      <a href="#comprar">Buy</a>
+      <a href="#preguntas">FAQ</a>
+      <a href="../ayuda/en/">Help</a>
+      <a href="/taller/">App Taller</a>
+    </nav>
+    <span class="idiomas" role="group" aria-label="Language"><a class="idioma js-idioma" href="../index.html" hreflang="es" lang="es" data-idioma="es" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>ES</a><a class="idioma js-idioma" href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>PT</a><span class="idioma actual" title="English"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.6h30" stroke="#b22234" stroke-width="1.5"/><rect width="13" height="11.5" fill="#3c3b6e"/></svg>EN</span></span>
+    <a class="fb-ico" href="https://www.facebook.com/profile.php?id=61596193190056" target="_blank" rel="noopener" aria-label="optiMAX on Facebook" title="optiMAX on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+    <a class="boton boton-rojo boton-chico js-descarga" href="#descargar">Download DEMO</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <picture aria-hidden="true">
+      <source media="(max-width: 900px)" srcset="../video/plasma-corte-movil.webp">
+      <img class="foto-portada" src="../video/plasma-corte.jpg" fetchpriority="high" alt="">
+    </picture>
+    <video class="fondo-portada" data-src="../video/plasma-corte.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="envoltura">
+      <div>
+        <div class="cabecera-portada">
+          <span class="etiqueta"><i></i>Software for metalworking shops</span>
+          
+        </div>
+        <h1>All your shop’s cutting, <span class="acento">optimized</span> in a single program</h1>
+        <p class="lista-modulos">Nesting – Sheet metal flat patterns – Signs and logos – Photo to DXF – Bars and tubes – Shear – Grilles and gates – Stairs – Hoppers – Quotes</p>
+        <div class="acciones">
+          <a class="distintivo-store js-store" data-origen="portada" href="https://apps.microsoft.com/detail/9NVV7JV07V36?hl=en-US&mode=direct&cid=web-portada"><span class="tienda-txt"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#f25022" d="M0 0h9.5v9.5H0z"/><path fill="#7fba00" d="M10.5 0H20v9.5h-9.5z"/><path fill="#00a4ef" d="M0 10.5h9.5V20H0z"/><path fill="#ffb900" d="M10.5 10.5H20V20h-9.5z"/></svg>Get it from Microsoft Store</span></a>
+          <a class="boton boton-rojo js-descarga js-solo-movil" href="#descargar" hidden>Link for your PC</a>
+          <a class="boton boton-linea" href="#comprar">Buy PRO for 49 USDT</a>
+        </div>
+        <div class="datos-portada">
+          <span>Windows 10 and 11</span><span>Standard DXF</span><span>In English, Spanish and Portuguese</span><span>Works offline</span><span>DEMO never expires</span><span>Available on Microsoft Store</span>
+        </div>
+      </div>
+      <figure class="escena">
+        <button class="captura js-ampliar" type="button" aria-label="Enlarge optiMAX 2027 screenshot">
+          <img src="../img/360/desarrollos.webp" width="1600" height="930" fetchpriority="high" alt="optiMAX 2027 with a sheet metal flat pattern and its 3D view">
+        </button>
+        <figcaption>Actual optiMAX 2027 screenshot, shown in Spanish. In the background, the plasma table in the shop where optiMAX is developed, in Santa Cruz de la Sierra, Bolivia.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="seccion" id="funciones">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Every cutting job in a single program</h2>
+        <p>For shops that cut sheet metal on a CNC and for those that work only with a saw, a shear and a welder. Tap a module to see what it does.</p>
+      </div>
+      <div class="mods">
+        <div class="mods-grupo">
+          <div class="mods-cab"><span class="grupo-etq etq-cnc">With your CNC</span><span>Parts for plasma, oxy-fuel or laser, in standard DXF</span></div>
+          <ul class="mods-grid">
+          <li><button class="mod" type="button" data-mod="f-nesting" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/plancha.webp" srcset="../img/360/plancha-720.webp 720w, ../img/360/plancha.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="optiMAX with parts nested on the sheet and a material usage summary"><span class="mod-sello">In the DEMO</span></span><span class="mod-nombre">Nesting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Arranges your DXF parts on the sheet with the least waste</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-desarrollos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/desarrollos.webp" srcset="../img/360/desarrollos-720.webp 720w, ../img/360/desarrollos.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Round parallel offset: figure catalog and 3D view"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Sheet metal flat patterns<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Tees, elbows, cones, transitions and helicoids</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-letras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/carteles.webp" srcset="../img/360/carteles-720.webp 720w, ../img/360/carteles.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Signs module with the SERRANO sign, its bridges and dimensions"><span class="mod-sello">3 in the DEMO</span></span><span class="mod-nombre">Letters and signs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Text, logos and 113 pictograms cut out of sheet metal, with their bridges</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-logos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/logo.webp" srcset="../img/360/logo-720.webp 720w, ../img/360/logo.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Signs module with a palm tree logo to be cut out of the plate"><span class="mod-sello">3 in the DEMO</span></span><span class="mod-nombre">Logos and images<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">From your customer’s PNG to a part ready to cut</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-foto" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/foto.webp" srcset="../img/360/foto-720.webp 720w, ../img/360/foto.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Part from a photo module with the detected outline and its dimensions"><span class="mod-sello">Detection in the DEMO</span></span><span class="mod-nombre">Photo to DXF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">The measured outline of a part, taken from a photo</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-costos" aria-haspopup="dialog"><span class="mod-img"><img src="../img/cap-presupuesto.webp" srcset="../img/cap-presupuesto-360.webp 360w, ../img/cap-presupuesto-720.webp 720w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1200" height="709" loading="lazy" alt="Job quote with parts, cut length, estimated time and total price"><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Costs and quotes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Cut length, time and cost of each part</span></button></li>
+          </ul>
+        </div>
+        <div class="mods-grupo sin-cnc">
+          <div class="mods-cab"><span class="grupo-etq etq-sin">No CNC</span><span>For shops that work with a saw, a shear and a welder</span></div>
+          <ul class="mods-grid">
+          <li><button class="mod" type="button" data-mod="f-barras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/barras.webp" srcset="../img/360/barras-720.webp 720w, ../img/360/barras.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Bars and tubes module with the cuts on each bar and the material usage"><span class="mod-sello">DEMO: 5 parts</span></span><span class="mod-nombre">Bars and tubes<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">How many bars to buy and how to cut each one</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-guillotina" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/guillotina.webp" srcset="../img/360/guillotina-720.webp 720w, ../img/360/guillotina.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Shear module with the parts on the sheet and the numbered cuts"><span class="mod-sello">DEMO: 5 parts</span></span><span class="mod-nombre">Shear<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Edge-to-edge cuts, numbered in order</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-rejas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/portones.webp" srcset="../img/360/portones-720.webp 720w, ../img/360/portones.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt="Grilles and gates module with a double swing gate and every piece marked with a letter"><span class="mod-sello">Grille in the DEMO</span></span><span class="mod-nombre">Grilles and gates<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Drawing, cut list and bars to buy</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-escaleras" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/escaleras.webp" srcset="../img/360/escaleras-720.webp 720w, ../img/360/escaleras.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt=""><span class="mod-sello">Straight in the DEMO</span></span><span class="mod-nombre">Stairs<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">Stringers, brackets, bent steps and railing, with a 3D view</span></button></li>
+          <li><button class="mod" type="button" data-mod="f-tolvas" aria-haspopup="dialog"><span class="mod-img"><img src="../img/360/tolvas.webp" srcset="../img/360/tolvas-720.webp 720w, ../img/360/tolvas.webp 1600w" sizes="auto, (max-width: 900px) calc((100vw - 46px) / 2), (max-width: 1200px) calc((100vw - 80px) / 3), 370px" width="1600" height="930" loading="lazy" alt=""><span class="mod-sello es-pro">PRO</span></span><span class="mod-nombre">Hoppers<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><span class="mod-linea">From the capacity to the sheet parts, the legs and the cut list</span></button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mod-fuente" hidden>
+
+        <article class="hub-panel" id="f-nesting">
+          <div class="hub-texto"><h3>True-shape nesting <span class="sello sello-demo">DEMO and PRO</span></h3><p>Load your DXF files, set the quantities and the sheet size. optiMAX tries dozens of placement orders in parallel and keeps the one that uses the fewest sheets and leaves the most usable remnant.</p><ul>
+              <li>Irregular parts with holes, and small parts placed inside the holes</li>
+              <li>Imports a DXF with many parts and groups the identical ones</li>
+              <li>Rotation from 90° steps down to every 5°</li>
+              <li>Optimized cutting order: holes first and the shortest rapid travel</li>
+              <li>Checks every exported DXF against the layout, part by part</li>
+            </ul></div>
+          <div class="hub-media"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge nesting screenshot"> <img src="../img/360/plancha.webp" width="1600" height="930" loading="lazy" alt="optiMAX with parts nested on the sheet and a material usage summary"> </button></div>
+        
+          <div class="hub-media" style="margin-top:12px"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge screenshot: importing several DXF parts with their quantities"><img src="../img/2027/p1.png" width="1920" height="1080" loading="lazy" alt="Importing several DXF parts with their quantities"></button></div>
+        </article>
+        <article class="hub-panel" id="f-desarrollos">
+          <div class="hub-texto"><h3>Sheet metal flat patterns <span class="sello sello-pro">PRO</span></h3><p>Enter the dimensions and the flat pattern goes straight into the nesting. You see a preview before adding it, and you can edit it again later.</p><ul>
+              <li>Tee branches at any angle, centered or offset</li>
+              <li>Round and rectangular elbows, cones, transitions and helicoids</li>
+              <li>Includes the hole in the main pipe’s sheet</li>
+              <li>Assembly plan in PDF with marks and bend lines</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge flat patterns screenshot"> <img src="../img/360/desarrollos.webp" width="1600" height="930" loading="lazy" alt="Round parallel offset: figure catalog and 3D view"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge assembly plan in PDF"> <img src="../img/plano-transicion.webp" width="1102" height="776" loading="lazy" alt="PDF assembly plan of a rectangular to round transition, 300 × 300 mm to Ø 100 mm, scale 1:10, with bend lines"> </button> </div></div>
+        
+        
+          <div class="hub-media" style="margin-top:12px"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge screenshot: organic cut-out panel with dimensions and cutting parameters"><img src="../img/2027/de1.png" width="1920" height="1080" loading="lazy" alt="Organic cut-out panel with dimensions and cutting parameters"></button></div>
+        </article>
+        <article class="hub-panel" id="f-letras">
+          <div class="hub-texto"><h3>Letters and signs <span class="sello sello-demo">3 signs in the DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Type your text or pick a template, and optiMAX builds the whole plate with the letters cut out. The centers of the O, the A, the B or the 0 are held by bridges so they don’t fall out.</p><ul>
+              <li>49 templates ready for your own text, and 113 pictograms</li>
+              <li>23 sign shapes: rectangle, oval, circle, arch, shield, ticket, arrow, pennant and more</li>
+              <li>16 included fonts, free for commercial use, and holes for hanging or bolting</li>
+              <li>Exports to DXF or SVG, or goes straight into the nesting. In the DEMO: 3 different signs</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble con-pieza"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge sign lettering screenshot"> <img src="../img/360/carteles.webp" width="1600" height="930" loading="lazy" alt="Signs module with the SERRANO sign, its bridges and dimensions"> </button> <img class="pieza-foto" src="../img/cartel-escudo.webp" width="670" height="657" loading="lazy" alt="Shield-shaped sign cut from sheet metal and painted red"> </div></div>
+        
+          <div class="hub-media" style="margin-top:12px"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge screenshot: round BIKE sign with pictogram and cutting bridges"><img src="../img/2027/c3.png" width="1920" height="1080" loading="lazy" alt="Round BIKE sign with pictogram and cutting bridges"></button></div>
+        </article>
+        <article class="hub-panel" id="f-logos">
+          <div class="hub-texto"><h3>Logos and images <span class="sello sello-demo">3 signs in the DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>The PNG logo your customer sends becomes a part ready to cut. Place it on the sign, set its size, and optiMAX separates the artwork from the background, smooths the edges and adds the bridges.</p><ul>
+              <li>Cut out of the plate or as a separate silhouette</li>
+              <li>Separates by color or by light and dark: works with logos, scans and photos of a drawing</li>
+              <li>Cleans up specks and jagged pixel edges</li>
+              <li>Combines with text and pictograms on the same sign, with the same shapes and holes</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble con-pieza"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge Logo / image screenshot"> <img src="../img/360/logo.webp" width="1600" height="930" loading="lazy" alt="Signs module with a palm tree logo to be cut out of the plate"> </button> <img class="pieza-foto" src="../img/cartel-leon.webp" width="658" height="654" loading="lazy" alt="Red sheet metal panel with a cut-out lion"> </div></div>
+        </article>
+        <article class="hub-panel" id="f-foto">
+          <div class="hub-texto"><h3>Part from a photo <span class="sello sello-demo">Detection in the DEMO</span> <span class="sello sello-pro">PRO</span></h3><p>Take a photo of a part lying on the calibration sheet and optiMAX gives you its measured outline, ready for nesting.</p><ul>
+              <li>Detects lines, arcs and circles with their dimensions</li>
+              <li>Adjust the outline if needed</li>
+              <li>Add it to the nesting or export it as DXF (PRO)</li>
+            </ul></div>
+          <div class="hub-media"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge Part from a photo screenshot"> <img src="../img/360/foto.webp" width="1600" height="930" loading="lazy" alt="Part from a photo module with the detected outline and its dimensions"> </button></div>
+        </article>
+        <article class="hub-panel" id="f-costos">
+          <div class="hub-texto"><h3>Costs and quotes <span class="sello sello-pro">PRO</span></h3><p>From the sheet price and your machine’s data, it calculates cut length, pierces, estimated time and the cost of each part.</p><ul>
+              <li>Deducts the remnant you can reuse</li>
+              <li>PDF quote for internal use or for the customer</li>
+              <li>Your own currency and company details</li>
+            </ul></div>
+          <div class="hub-media"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge quote screenshot"> <img src="../img/cap-presupuesto.webp" width="1200" height="709" loading="lazy" alt="Job quote with parts, cut length, estimated time and total price"> </button></div>
+        </article>
+        <article class="hub-panel sin-cnc" id="f-barras">
+          <div class="hub-texto"><h3>Bars, tubes and angles <span class="sello sello-demo">DEMO up to 5 parts</span> <span class="sello sello-pro">PRO</span></h3><p>Optimizes how profiles are cut from fixed-length bars. Paste your list from Excel and get how many bars to buy and how to cut each one.</p><ul>
+              <li>Choose the bar length and the cut width</li>
+              <li>Cut list in PDF with the length of every piece</li>
+              <li>Price per part based on the cost of the bar</li>
+            </ul></div>
+          <div class="hub-media"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge bars screenshot"> <img src="../img/360/barras.webp" width="1600" height="930" loading="lazy" alt="Bars and tubes module with the cuts on each bar and the material usage"> </button></div>
+        </article>
+        <article class="hub-panel sin-cnc" id="f-guillotina">
+          <div class="hub-texto"><h3>Shear (guillotine) <span class="sello sello-demo">DEMO up to 5 parts</span> <span class="sello sello-pro">PRO</span></h3><p>For rectangles you cut on a shear: edge-to-edge cuts, the way the machine works, within its maximum cutting length.</p><ul>
+              <li>Cuts numbered in the order you make them</li>
+              <li>Cutting plan in PDF to take to the machine</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge shear screenshot"> <img src="../img/360/guillotina.webp" width="1600" height="930" loading="lazy" alt="Shear module with the parts on the sheet and the numbered cuts"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge cutting plan in PDF"> <img src="../img/cap-pdf-guillotina.webp" width="1125" height="675" loading="lazy" alt="Shear cutting plan in PDF with numbered cuts"> </button> </div></div>
+        </article>
+        <article class="hub-panel sin-cnc" id="f-rejas">
+          <div class="hub-texto"><h3>Grilles and gates <span class="sello sello-demo">Grille in the DEMO</span> <span class="sello sello-pro">Gates PRO</span></h3><p>Enter the width and height of the gate or grille, choose the profiles and the infill, and get the drawing with all its dimensions, the cut list with every piece marked, and how many bars of each profile to buy.</p><ul>
+              <li>Window grille, single and double swing gates, and sliding gate</li>
+              <li>Vertical, horizontal, diagonal, diamond, grid, cross or solid sheet infill</li>
+              <li>45° cuts with a sketch; weight, weld length and m² of paint</li>
+              <li>Drawing in PDF, DXF and copy to Excel (PRO); profiles in mm or inches</li>
+              <li>In the DEMO: window grille up to 1,500 × 1,000 mm</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge grilles and gates screenshot"> <img src="../img/360/portones.webp" width="1600" height="930" loading="lazy" alt="Grilles and gates module with a double swing gate and every piece marked with a letter"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge dimensioned drawing in PDF"> <img src="../img/cap-pdf-rejas.webp" width="1121" height="792" loading="lazy" alt="PDF drawing of the double swing gate with running dimensions and pieces marked by letter"> </button> </div>
+          <div class="doble" style="margin-top:12px"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-porton.webp" width="1200" height="638" loading="lazy" alt="3D view of a double swing gate with a double rail and bars, between two brick walls"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-reja.webp" width="1200" height="638" loading="lazy" alt="3D view of a diamond-pattern window grille on a brick wall"> </button> </div>
+          <div class="doble" style="margin-top:12px"><button class="captura ventana js-ampliar" type="button" aria-label="Enlarge gate gallery"><img src="../img/cap-portones-modelos.webp" width="1600" height="867" loading="lazy" alt="Gallery of gate models in optiMAX"></button></div></div>
+        </article>
+        <article class="hub-panel sin-cnc" id="f-escaleras">
+          <div class="hub-texto"><h3>Stairs <span class="sello sello-demo">Straight in the DEMO</span> <span class="sello sello-pro">With landing PRO</span></h3><p>Enter the floor-to-floor height, the width and the tread depth, and optiMAX calculates the steps and produces the side view, the plan view, the cut list with every piece marked and how many bars to buy. Before building it, look at it in 3D and check the fit.</p><ul>
+              <li>Straight, straight with landing, L-shaped and U-shaped (half turn)</li>
+              <li>Profile stringers with brackets or sawtooth plate stringers; bent sheet steps with their flat pattern</li>
+              <li>Landing with frame, rails and sheet; railing with handrail and posts</li>
+              <li>3D view with a fit check: warns you if a piece overlaps another or has no support</li>
+              <li>Sheet parts go to the nesting; drawing in PDF, DXF and copy to Excel (PRO)</li>
+              <li>In the DEMO: straight stairs</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge stairs screenshot"> <img src="../img/360/escaleras.webp" width="1600" height="930" loading="lazy" alt="Stairs module with a U-shaped staircase in the 3D view and its fit checked"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-escalera-l.webp" width="1600" height="867" loading="lazy" alt="3D view of an L-shaped staircase with landing"> </button> </div>
+          <div class="doble" style="margin-top:12px"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-escalera.webp" width="1200" height="688" loading="lazy" alt="3D view of a straight staircase with handrail and posts"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/cap-escaleras-modelos.webp" width="1320" height="800" loading="lazy" alt="Gallery of stair models: straight, straight with landing, L-shaped and U-shaped"> </button> </div></div>
+        </article>
+        <article class="hub-panel sin-cnc" id="f-tolvas">
+          <div class="hub-texto"><h3>Hoppers <span class="sello sello-pro">PRO</span></h3><p>Enter how much it has to hold (in liters, or in kilos of corn, soybeans, wheat or other grain) and optiMAX suggests the dimensions, calculates the bottom and produces the sheet parts, the legs and the cut list. Parts that don’t fit on the sheet are split automatically.</p><ul>
+              <li>Rectangular hopper (truncated pyramid bottom) or circular hopper (conical bottom)</li>
+              <li>Sized from a fixed side or diameter, or from a maximum height; editable minimum wall angle (45° by default)</li>
+              <li>Flat patterns split to fit your sheet, with numbered parts</li>
+              <li>Legs with base plate and braces; bars to buy per profile, weights and load per leg</li>
+              <li>Sheet parts go to the nesting; drawing in PDF, DXF and copy to Excel</li>
+              <li>Approximate calculation: it does not verify the structure</li>
+            </ul></div>
+          <div class="hub-media"><div class="doble"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge hoppers screenshot"> <img src="../img/360/tolvas.webp" width="1600" height="930" loading="lazy" alt="Hoppers module with dimensioned front and plan views"> </button> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-tolva-rect.webp" width="1200" height="693" loading="lazy" alt="3D view of a rectangular hopper on four legs"> </button> </div>
+          <div class="doble" style="margin-top:12px"> <button class="captura ventana js-ampliar" type="button" aria-label="Enlarge 3D view"> <img src="../img/3d-tolva-circ.webp" width="1200" height="693" loading="lazy" alt="3D view of a circular hopper with a conical bottom on legs"> </button></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="desarrollos">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Part catalog</h2>
+        <p>The basic shapes and the segmented round elbow are included in the DEMO. The other flat patterns are part of PRO.</p>
+      </div>
+      <ul class="catalogo">
+        <li><img src="../img/fig/rectangulo.webp" width="88" height="66" loading="lazy" alt=""><span>Rectangle</span><span class="sello sello-demo">DEMO</span></li>
+        <li><img src="../img/fig/disco.webp" width="88" height="66" loading="lazy" alt=""><span>Disc / washer</span><span class="sello sello-demo">DEMO</span></li>
+        <li><img src="../img/fig/brida.webp" width="88" height="66" loading="lazy" alt=""><span>Flange</span><span class="sello sello-demo">DEMO</span></li>
+        <li><img src="../img/fig/codo_sectores.webp" width="88" height="66" loading="lazy" alt=""><span>Segmented round elbow</span><span class="sello sello-demo">DEMO</span></li>
+        <li><img src="../img/fig/t_cil_cil.webp" width="88" height="66" loading="lazy" alt=""><span>Tee: cylinder / cylinder</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/t_rect_cil.webp" width="88" height="66" loading="lazy" alt=""><span>Tee: rectangular branch on round pipe</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/t_cil_rect.webp" width="88" height="66" loading="lazy" alt=""><span>Tee: round branch on box</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/codo_rect.webp" width="88" height="66" loading="lazy" alt=""><span>Rectangular elbow</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/curva_directa_90.webp" width="88" height="66" loading="lazy" alt=""><span>Miter elbow 90°</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/curva_directa.webp" width="88" height="66" loading="lazy" alt=""><span>Miter elbow</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/desvio_paralelo.webp" width="88" height="66" loading="lazy" alt=""><span>Round parallel offset</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/tronco_cono.webp" width="88" height="66" loading="lazy" alt=""><span>Truncated cone / reducer</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/tronco_piramide.webp" width="88" height="66" loading="lazy" alt=""><span>Truncated pyramid (hopper bottom)</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/transicion_rect_red.webp" width="88" height="66" loading="lazy" alt=""><span>Rectangular to round transition</span><span class="sello sello-pro">PRO</span></li>
+        <li><img src="../img/fig/helicoide.webp" width="88" height="66" loading="lazy" alt=""><span>Helicoid (screw conveyor flight)</span><span class="sello sello-pro">PRO</span></li>
+      </ul>
+      <p class="nota-tecnica">Dimensions are entered as outside diameters and sections; the flat pattern is calculated on the neutral thickness of the sheet. Bend lines can have optional V notches and go to the PDF plan, never to the cutting DXF.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="video">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>See it in action</h2>
+        <p>Nesting, flat patterns, shear, gates, hoppers and part from a photo. Video in Spanish.</p>
+      </div>
+      <div class="video-yt">
+        <button class="js-video-yt" type="button" data-id="OUzk42WqTRM" aria-label="Play the optiMAX video">
+          <img src="https://i.ytimg.com/vi/OUzk42WqTRM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/OUzk42WqTRM/hqdefault.jpg'" width="1280" height="720" loading="lazy" alt="optiMAX video: using the whole program">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="taller">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>Made in a shop that cuts every day</h2>
+        <p>optiMAX was born to solve the cutting for our own sheet metal and angle iron machines. Every feature was designed around a real shop problem.</p>
+      </div>
+      <div class="taller">
+        <figure><img src="../img/taller-pieza.webp" width="1152" height="2048" loading="lazy" alt="Sheet metal part cut with plasma and assembled in the shop"><figcaption>Part cut and assembled</figcaption></figure>
+        <figure><video data-src="../video/plasma-chispas.mp4" poster="../video/plasma-chispas.jpg" muted loop playsinline preload="none" aria-label="Plasma arc cutting"></video><figcaption>Cutting in progress</figcaption></figure>
+        <figure><img src="../img/taller-maquinas.webp" width="1252" height="851" loading="lazy" alt="Finished sheet metal farm machinery in the shop"><figcaption>Finished machines</figcaption></figure>
+        <figure><img src="../img/taller-tolvas.webp" width="1600" height="900" loading="lazy" alt="Sheet metal hoppers being built"><figcaption>Hoppers being built</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="versiones">
+    <div class="envoltura">
+      <div class="intro">
+        <h2>DEMO and PRO</h2>
+        <p>The DEMO never expires and already does full nesting. PRO adds the flat patterns, gates, stairs with landings, hoppers, costs and projects, and removes the limits on signs, bars, shear and grilles.</p>
+      </div>
+      <div class="planes">
+        <div class="plan">
+          <h3>DEMO</h3>
+          <div class="monto">Free<small>Never expires</small></div>
+          <ul>
+            <li>Full nesting and DXF of every sheet</li>
+            <li>Basic shapes and segmented round elbow</li>
+            <li>3 different signs, with text, logos and pictograms</li>
+            <li>Photo to DXF: detect, measure and edit</li>
+            <li>Bars and shear up to 5 parts</li>
+            <li>Window grille up to 1,500 × 1,000 mm</li>
+          </ul>
+          <a class="boton boton-linea js-descarga" href="#descargar">Download the free DEMO</a>
+        </div>
+        <div class="plan plan-pro">
+          <span class="cinta">ONE-TIME PAYMENT</span>
+          <h3>PRO</h3>
+          <div class="monto js-precio-pro">49 USDT<small>or 590 Bs from Bolivia · one PC</small></div>
+          <ul>
+            <li>Everything in the DEMO, without limits</li>
+            <li>All 11 sheet metal flat patterns</li>
+            <li>Photo to DXF: add to nesting and export</li>
+            <li>All gates, with DXF, PDF and Excel</li>
+            <li>Costs, quotes and saved projects</li>
+          </ul>
+          <a class="boton boton-rojo" href="#comprar">Buy PRO</a>
+        </div>
+      </div>
+      <details class="comparacion">
+      <summary>See the full comparison</summary>
+      <div class="tabla-caja">
+        <table>
+          <thead>
+            <tr><th scope="col">Feature</th><th scope="col">DEMO<small>Free</small></th><th scope="col" class="col-pro">PRO<small>49 USDT or 590 Bs, one-time payment</small></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>True-shape nesting, multi-part DXF and optimized cutting order</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Calculation levels</td><td class="parcial">Fast and Normal (up to 24 orders)</td><td class="parcial col-pro">+ Deep and Maximum</td></tr>
+            <tr><td>Export the DXF of every sheet (R12, with arcs)</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Assembly plan in PDF and weights</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Costs, cutting time and PDF quote</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Save and open projects (for Signs, also in the DEMO)</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Basic shapes and segmented round elbow</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>The other 11 flat patterns (tees, elbows, cone, pyramid, transition, offset, helicoid)</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Photo to DXF: detect, measure and edit</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Photo to DXF: add to nesting and export the DXF</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Signs: design and export as DXF or SVG</td><td class="parcial">3 different signs</td><td class="parcial col-pro">Unlimited, plus PNG image</td></tr>
+            <tr><td>Bars, tubes and shear: calculate and draw</td><td class="parcial">Up to 5 parts</td><td class="parcial col-pro">Unlimited</td></tr>
+            <tr><td>Bars and shear: price per part, PDF and Excel</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Grilles and gates: drawing, cut list and bars</td><td class="parcial">Window grille up to 1,500 × 1,000 mm</td><td class="parcial col-pro">All types and sizes</td></tr>
+            <tr><td>Grilles and gates: DXF, PDF, Excel and costs</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Stairs: cut list, bars and 3D view</td><td class="parcial">Straight stairs</td><td class="parcial col-pro">Straight, with landing, L-shaped and U-shaped</td></tr>
+            <tr><td>Stairs: DXF, PDF, Excel, sheet parts to nesting and costs</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>Hoppers: dimensions, sheet parts, legs, cut list and 3D view</td><td class="no">No</td><td class="si col-pro">Yes</td></tr>
+            <tr><td>System settings</td><td class="parcial">Edit materials (without price or speed); the rest is view-only</td><td class="parcial col-pro">Everything</td></tr>
+            <tr><td>Free updates</td><td class="si">Yes</td><td class="si col-pro">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="seccion" id="descargar">
+    <div class="envoltura">
+      <div class="descarga-panel">
+        <div class="descarga-texto">
+          <h2 id="descarga-titulo" tabindex="-1">Download optiMAX for free</h2>
+          <p><strong>For PCs with 64-bit Windows 10 or 11.</strong> Try the DEMO before you buy. Some features require a PRO license.</p>
+        </div>
+        <div class="descarga-opciones js-opciones-windows">
+          <h3>Microsoft Store</h3>
+          <p>Official listing, easy installation and automatic updates when you install from the store.</p>
+          <a class="distintivo-store js-store" data-origen="descargas" href="https://apps.microsoft.com/detail/9NVV7JV07V36?hl=en-US&mode=direct&cid=web-descargas"><span class="tienda-txt"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#f25022" d="M0 0h9.5v9.5H0z"/><path fill="#7fba00" d="M10.5 0H20v9.5h-9.5z"/><path fill="#00a4ef" d="M0 10.5h9.5V20H0z"/><path fill="#ffb900" d="M10.5 10.5H20V20h-9.5z"/></svg>Get it from Microsoft Store</span></a>
+          <a class="descarga-exe js-exe" data-origen="descargas" hidden>Download the EXE installer from GitHub</a>
+        </div>
+        <div class="descarga-opciones js-solo-movil" hidden>
+          <button type="button" class="boton boton-rojo js-compartir">Share the link with my PC</button>
+          <p class="mensaje" id="mensaje-compartir" role="status"></p>
+          <a id="enlace-compartir" hidden></a>
+          <div class="descarga-taller">
+            <h3>optiMAX Taller</h3>
+            <p>Use the Taller app to run calculations and optimize cuts from your phone (in Spanish).</p>
+            <a class="boton boton-linea" data-taller="app" href="https://app.optimax.lat/">Open optiMAX Taller</a>
+          </div>
+        </div>
+      </div>
+      <details class="descarga-requisitos">
+        <summary>System requirements</summary>
+        <dl class="requisitos">
+          <div><dt>System</dt><dd>64-bit Windows 10 or 11</dd></div>
+          <div><dt>Processor</dt><dd>x64 with 4 or more cores recommended; the calculation uses several cores at once</dd></div>
+          <div><dt>Memory</dt><dd>4 GB minimum, 8 GB recommended</dd></div>
+          <div><dt>Disk</dt><dd>About 300 MB free</dd></div>
+          <div><dt>Screen</dt><dd>1366 × 768 or larger</dd></div>
+          <div><dt>Files</dt><dd>Reads and exports DXF; detects whether the drawing is in millimeters or inches</dd></div>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section class="seccion" id="comprar">
+    <div class="envoltura compra">
+      <div>
+        <h2>Buy optiMAX PRO</h2>
+        <div class="precio" style="margin-top:22px"><b>49 USDT</b><span>or 590 Bs from Bolivia. One-time payment, one PC.</span></div>
+        <ol class="pasos">
+          <li><div><b>Install the DEMO</b><span>Your PC code is shown in the “Activate optiMAX PRO” window.</span></div></li>
+          <li><div><b>Pay for the license</b><span>With a Visa or Mastercard card from inside the program (Activate optiMAX PRO → Card, without going through this page). Or with 49 USDT to our Binance ID or over the BNB Smart Chain (BEP-20) network from any country, and 590 Bs with the BNB bank QR from Bolivia.</span></div></li>
+          <li><div><b>Send us your details and the screenshot on WhatsApp</b><span>Fill in your name and your PC code: the message is written for you and you attach the payment screenshot.</span></div></li>
+          <li><div><b>Receive your PRO key</b><span>We check the payment and send you the key to activate that PC.</span></div></li>
+        </ol>
+        <div class="condiciones">
+          <p><b>One license, one PC.</b> The key is tied to that computer.</p>
+          <p><b>No refunds.</b> Try the DEMO with your own DXF files before you buy.</p>
+        </div>
+      </div>
+
+      <div class="pago">
+        <div class="pestanas" role="tablist" aria-label="Payment method">
+          <button type="button" role="tab" id="tab-tarjeta" aria-controls="panel-tarjeta" aria-selected="false">Card<small>from the program</small></button>
+          <button type="button" role="tab" id="tab-binance" aria-controls="panel-binance" aria-selected="true">Binance ID<small>49 USDT</small></button>
+          <button type="button" role="tab" id="tab-usdt" aria-controls="panel-usdt" aria-selected="false">Another wallet<small>USDT BEP-20</small></button>
+          <button type="button" role="tab" id="tab-qr" aria-controls="panel-qr" aria-selected="false">From Bolivia<small>QR, 590 Bs</small></button>
+        </div>
+
+        <div class="panel" id="panel-tarjeta" role="tabpanel" aria-labelledby="tab-tarjeta" hidden>
+          <div class="tarjeta-pago">
+            <div class="tarjeta-marcas"><img src="../img/pago-visa.png" width="120" height="68" loading="lazy" alt="Visa"><img src="../img/pago-mastercard.png" width="120" height="68" loading="lazy" alt="Mastercard"></div>
+            <div class="qr-banco-texto">
+              <div class="pago-red"><span>Visa and Mastercard</span><span>Paid from the program</span></div>
+              <p class="tenue"><b style="color:var(--texto)">Cards are not charged on this page.</b> You pay inside optiMAX: install the DEMO, open <b style="color:var(--texto)">Activate optiMAX PRO</b>, choose the <b style="color:var(--texto)">Card</b> tab and type your name or company.</p>
+              <p class="tenue">A secure payment window (Polar) opens in your browser. Once the payment is confirmed, the PRO key activates itself on that PC: no need to send screenshots on WhatsApp.</p>
+              <a class="boton boton-rojo boton-chico js-descarga" href="#descargar">Download the DEMO</a>
+              <ul class="avisos"><li>The Card tab appears when you are online and card payments are enabled. If you don’t see it, pay with Binance ID, USDT or the Bolivian QR.</li></ul>
+              <p class="tenue" style="font-size:.78rem">Visa and Mastercard logos: Payment Logos collection by Datatrans, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Trademarks of their respective owners.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-binance" role="tabpanel" aria-labelledby="tab-binance">
+          <div class="qr-banco">
+            <div class="id-caja">
+              <small>Binance ID</small>
+              <b id="id-binance"></b>
+              <button class="boton boton-linea boton-chico" type="button" id="copiar-id">Copy ID</button>
+              <span class="tenue" id="copiado-id" role="status"></span>
+            </div>
+            <div class="qr-banco-texto">
+              <div class="pago-red"><span>Binance ID</span><span>Amount: 49 USDT</span></div>
+              <p class="tenue">Account name: <b style="color:var(--texto)">GMSoftware</b></p>
+              <p class="tenue">In the Binance app: <b style="color:var(--texto)">Assets → USDT → Send → Send to Binance user</b>. Paste the ID and send 49 USDT.</p>
+              <p class="tenue">It is a transfer between Binance accounts: it arrives instantly and has no fee.</p>
+              <ul class="avisos"><li>Keep the payment screenshot: you will send it on WhatsApp.</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-usdt" role="tabpanel" aria-labelledby="tab-usdt" hidden>
+          <div class="pago-red"><span>USDT on the BNB Smart Chain (BEP-20) network</span><span>Amount: 49 USDT</span></div>
+          <div class="qr-y-dir">
+            <div id="qr" aria-label="QR code of the payment address"></div>
+            <div style="display:grid;gap:10px;min-width:0">
+              <div class="direccion" id="direccion"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <button class="boton boton-linea boton-chico" type="button" id="copiar">Copy address</button>
+                <span class="tenue" id="copiado" role="status" style="font-size:.9rem"></span>
+              </div>
+            </div>
+          </div>
+          <ul class="avisos">
+            <li>From any wallet or exchange: Binance, MEXC, Bybit, etc.</li>
+            <li>Use only the BNB Smart Chain (BEP-20) network. If you send over another network (TRC-20, ERC-20), the money may be lost.</li>
+            <li>Send 49 USDT. We cover the network fee.</li>
+            <li>Keep a screenshot of the transfer: you will send it on WhatsApp.</li>
+          </ul>
+        </div>
+
+        <div class="panel" id="panel-qr" role="tabpanel" aria-labelledby="tab-qr" hidden>
+          <div class="qr-banco">
+            <img id="img-qr-bnb" width="640" height="1002" loading="lazy" alt="Payment QR from Banco Nacional de Bolivia for 590 Bs, for an optiMAX PRO license">
+            <div class="qr-banco-texto">
+              <div class="pago-red"><span>Banco Nacional de Bolivia QR</span><span>Amount: 590 Bs</span></div>
+              <p class="tenue">Scan the QR with your bank or wallet app. The amount is already filled in.</p>
+              <p class="tenue">If you are viewing this page on your phone, save the QR and load it from your gallery in your bank’s app.</p>
+              <a class="boton boton-linea boton-chico" id="bajar-qr" href="../img/qr-bnb.jpg" download="QR-optiMAX-PRO.jpg">Save QR</a>
+              <ul class="avisos"><li>Keep a screenshot of the receipt: you will send it on WhatsApp.</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <form class="formulario" id="form-comprobante" novalidate>
+          <p class="tenue js-solo-tarjeta" hidden style="font-size:.9rem">You don’t need this form when paying by card: the key reaches the program once the payment is confirmed.</p>
+          <label for="nombre-lic">Name or company for the license
+            <input id="nombre-lic" name="nombre-lic" autocomplete="organization" maxlength="80" placeholder="As shown in the About window">
+          </label>
+          <label for="codigo-pc">Your PC code (“Activate optiMAX PRO” window)
+            <input id="codigo-pc" name="codigo-pc" autocomplete="off" spellcheck="false" placeholder="E.g.: 5ZS5-FJFM-AJVR">
+          </label>
+          <button class="boton boton-rojo" type="submit">Prepare WhatsApp message</button>
+          <p class="mensaje" id="mensaje-form" role="status"></p>
+          <div class="envio" id="envio" hidden>
+            <p><b>Last step:</b> send the message and attach the payment screenshot.</p>
+            <div class="envio-opciones">
+              <div class="envio-qr">
+                <div id="qr-wa" aria-label="QR code to open WhatsApp on your phone"></div>
+                <span class="tenue">Paid from your phone? Scan this QR with the camera: WhatsApp opens with the message ready for you to attach the screenshot.</span>
+              </div>
+              <div class="envio-boton">
+                <a class="boton boton-rojo" id="abrir-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+                <span class="tenue">Opens WhatsApp on this device.</span>
+              </div>
+            </div>
+            <pre class="vista-msg" id="vista-msg"></pre>
+          </div>
+          <p class="tenue" style="font-size:.9rem">Sales WhatsApp: <span style="user-select:all" id="numero-wa">+591 77626675</span></p>
+          <p class="tenue" style="font-size:.9rem">Questions before buying? Ask our assistant:</p>
+          <a class="wa-chip js-consultas" href="https://wa.me/59178516826" target="_blank" rel="noopener"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>Send us your question</span><small>WhatsApp +591 78516826</small></a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="preguntas">
+    <div class="envoltura">
+      <div class="intro"><h2>Frequently asked questions</h2><p>Have another question? Message our assistant on WhatsApp, it answers instantly.</p><a class="wa-chip js-consultas" href="https://wa.me/59178516826" target="_blank" rel="noopener"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>Send us your question</span><small>WhatsApp +591 78516826</small></a></div>
+      <div class="preguntas">
+        <details><summary>Will it work with my CNC machine?</summary><p>optiMAX exports one standard DXF per sheet, with only the cutting lines and in the optimized order. You open that file in the software of your plasma, oxy-fuel or laser machine (FastCAM or another), which adds lead-ins, kerf compensation and speed as usual. In our shop we use it with FastCAM on a plasma table.</p></details>
+        <details><summary>Is it useful if I don’t have a CNC?</summary><p>Yes. Bar and tube cutting, the shear, grilles and gates, and stairs don’t need a CNC: they tell you how many bars or sheets to buy and how to cut each one, with the cut list for the saw or the shear. Nesting, flat patterns and photo to DXF produce full-scale files to cut on a CNC.</p></details>
+        <details><summary>Does Windows show a security warning when installing?</summary><p>It is a common Windows check during installation. Click “More info” and then “Run anyway”. optiMAX has been <a class="js-vt" target="_blank" rel="noopener">scanned with 65 antivirus engines on VirusTotal: see the report</a>. On Windows 11 the window looks different, but the buttons are the same. If you use Edge and the download is paused, click “…” on the download and then “Keep”. Always download it from optimax.lat.</p></details>
+        <details><summary>Does it need internet?</summary><p>No. The program and the PRO activation work offline.</p></details>
+        <details><summary>Does the DEMO expire?</summary><p>No. You can use it for as long as you like, within the limits shown in the DEMO and PRO table.</p></details>
+        <details><summary>Can I use the license on two computers?</summary><p>No. Each key works on one PC. Another computer needs another license.</p></details>
+        <details><summary>Can I pay another way?</summary><p>From any country, 49 USDT to our Binance ID (between Binance accounts) or over the BNB Smart Chain (BEP-20) network from any wallet or exchange. From Bolivia, also 590 Bs with the Banco Nacional de Bolivia QR. With a Visa or Mastercard card, you pay inside the program, in “Activate optiMAX PRO” → Card: this page does not charge cards. There are no other payment methods for now.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <img src="../img/logo-oscuro.webp" alt="optiMAX" width="66" height="22">
+    <span>Developed by GMSoftware, Santa Cruz de la Sierra, Bolivia</span>
+    <a class="wa-chip js-consultas" href="https://wa.me/59178516826" target="_blank" rel="noopener"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>Send us your question</span><small>WhatsApp +591 78516826</small></a>
+    <span>Sales: +591 77626675</span>
+    <a href="../ayuda/en/">Program help</a>
+    <a href="/privacidad/" hreflang="es">Privacy policy (in Spanish)</a>
+    <a href="/taller/">optiMAX Taller: the phone app (in Spanish)</a>
+    <span class="idiomas" role="group" aria-label="Language"><a class="idioma js-idioma" href="../index.html" hreflang="es" lang="es" data-idioma="es" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</a><a class="idioma js-idioma" href="../pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>Português</a><span class="idioma actual" title="English"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.6h30" stroke="#b22234" stroke-width="1.5"/><rect width="13" height="11.5" fill="#3c3b6e"/></svg>English</span></span>
+    <a class="fb-ico fb-pie" href="https://www.facebook.com/profile.php?id=61596193190056" target="_blank" rel="noopener" aria-label="optiMAX on Facebook" title="optiMAX on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
+  </div>
+</footer>
+
+<div class="barra-movil" id="barra-movil">
+  <a class="boton boton-rojo js-descarga" href="#descargar">Download the free DEMO</a>
+  <a class="boton boton-linea" href="#comprar">Buy PRO</a>
+</div>
+
+<a class="wa-flotante js-consultas" href="https://wa.me/59178516826" target="_blank" rel="noopener" aria-label="Questions on WhatsApp, automatic assistant"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>Questions</span></a>
+
+<dialog class="mod-detalle" id="mod-detalle" aria-label="Module details">
+  <div class="md-caja">
+    <div class="md-cab"><span class="md-grupo"></span><span class="md-cuenta"></span><button type="button" class="md-cerrar" aria-label="Close">✕</button></div>
+    <div class="md-cuerpo"></div>
+    <section class="md-pie">
+      <button type="button" class="md-nav md-ant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span></span></button>
+      <a class="boton boton-rojo js-descarga md-descarga" href="#descargar">Download the free DEMO</a>
+      <button type="button" class="md-nav md-sig"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    </section>
+  </div>
+</dialog>
+<dialog class="visor" id="visor" aria-label="Enlarged screenshot">
+  <button type="button" id="cerrar-visor">Close</button>
+  <img id="visor-img" alt="">
+</dialog>
+
+<dialog class="instalar" id="instalar" aria-labelledby="instalar-titulo">
+  <div class="instalar-caja">
+    <button type="button" class="instalar-cerrar" id="cerrar-instalar" aria-label="Close">✕</button>
+    <h2 id="instalar-titulo">Install optiMAX from the EXE</h2>
+    <p class="tenue">To install it, open the downloaded file.</p>
+    <p class="instalar-aviso"><b>Does Windows show a security warning?</b> It is a common Windows check during installation.
+      Click “More info” and then “Run anyway”. optiMAX has been
+      <a class="js-vt" target="_blank" rel="noopener">scanned with 65 antivirus engines on VirusTotal: see the report</a>.</p>
+    <ol class="instalar-pasos">
+      <li><img src="../img/instalar-1.webp" width="532" height="498" loading="lazy"
+             alt="“Windows protected your PC” window with “More info” highlighted">
+        <div><span class="num">1</span>Click <b>“More info”</b></div></li>
+      <li><img src="../img/instalar-2.webp" width="532" height="498" loading="lazy"
+             alt="“Windows protected your PC” window with “Run anyway” highlighted">
+        <div><span class="num">2</span>Click <b>“Run anyway”</b></div></li>
+      <li class="ancho"><div><span class="num">3</span>If Windows asks whether you allow the app to make changes, click
+        <b>“Yes”</b>. In the optiMAX installer, accept the terms of use and keep clicking <b>“Next”</b> until
+        <b>“Install”</b>.</div></li>
+    </ol>
+    <p class="instalar-nota tenue">On Windows 11 the window looks different, but the buttons are the same. The pictures show Windows in Spanish.</p>
+    <p class="instalar-nota tenue">Using Edge and the download was paused? Click “…” on the download and then “Keep”.</p>
+    <details><summary>Why does Windows ask for confirmation?</summary>
+      <p>Windows asks for an extra confirmation for programs without a paid digital signing certificate, and
+      optiMAX is distributed without that certificate. The installer is the one GMSoftware publishes in its official
+      GitHub repository: always download it from optimax.lat.</p></details>
+    <div class="instalar-pie">
+      <a class="wa-chip js-consultas" href="https://wa.me/59178516826" target="_blank" rel="noopener"><svg class="ico-chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.9L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5.1 0 9-3.6 9-8.1S17.1 3 12 3z" fill="currentColor"/><circle cx="8" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="12" cy="11" r="1.3" fill="var(--wa-fondo)"/><circle cx="16" cy="11" r="1.3" fill="var(--wa-fondo)"/></svg><span>Trouble installing? Message us</span><small>WhatsApp +591 78516826</small></a>
+      <span class="tenue">Didn’t start? <a class="js-exe" data-origen="reintento">Download it again</a></span>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Textos que arma el JS (comun.js), en inglés. La versión en español está en ../index.html.
+window.T = {
+  idioma: "en",
+  urlCompartir: "https://optimax.lat/en/#descargar",
+  dirCopiada: "Address copied", dirSeleccionada: "Address selected: copy it with Ctrl+C",
+  idCopiado: "ID copied", idSeleccionado: "ID selected: copy it with Ctrl+C",
+  enlaceCopiado: "Link copied: paste it into your WhatsApp or email and open it on your PC.",
+  abriEnlace: "Open this link on your PC: ",
+  compartirTexto: "Download the optiMAX DEMO on your PC (Windows):",
+  enlacePC: "Link for your PC",
+  formas: {tarjeta: "Card (paid from the program)", binance: "Binance ID, 49 USDT", usdt: "USDT BEP-20, 49 USDT", qr: "BNB bank QR (Bolivia), 590 Bs"},
+  comprarBs: "Buy PRO for 590 Bs",
+  precioBsDetalle: "or 49 USDT from other countries. One-time payment, one PC.",
+  montoBsDetalle: "or 49 USDT from other countries · one PC",
+  errNombre: "Enter the name or company for the license.",
+  errLargo: "The name is too long: shorten it a little (80 characters at most, without accents).",
+  errCodigo: "The PC code has 12 letters and numbers, for example 5ZS5-FJFM-AJVR. Copy it from the “Activate optiMAX PRO” window.",
+  mensajeWA: (nombre, codigo, forma) => `Hello, I paid for optiMAX PRO.\nName for the license: ${nombre}\nPC code: ${codigo}\nPayment method: ${forma}\nI am attaching the payment screenshot.`,
+  tituloVideo: "optiMAX video",
+  conCnc: "With your CNC", sinCnc: "No CNC", de: " of ", anterior: "Previous: ", siguiente: "Next: "
+};
+</script>
+<script src="../comun.js"></script>
+</body>
+</html>
