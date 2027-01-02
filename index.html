@@ -4,13 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>
-// Idioma: si el navegador está en portugués (o ya se eligió portugués en el selector) pasa a /pt/,
-// conservando ?codigo= y #comprar, que usa el botón «Comprar no site» del programa.
+// Idioma: pasa a /pt/ o /en/ si ya se eligió en el selector o según el navegador, conservando ?codigo= y #comprar,
+// que usa el botón del programa para comprar en la página. Con el navegador en inglés se queda en español si también
+// tiene español, si la hora es de Bolivia, Perú, Colombia o Paraguay, o si es un buscador (navegan «en inglés»).
 (function () {
   try {
     var elegido = null; try { elegido = localStorage.getItem("ox_idioma"); } catch (e) {}
-    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-    if (elegido === "pt" || (!elegido && /^pt\b/i.test(nav))) location.replace("pt/index.html" + location.search + location.hash);
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+    var destino = elegido;
+    if (!elegido) {
+      if (/^pt\b/i.test(langs[0])) destino = "pt";
+      else if (/^en\b/i.test(langs[0]) && !/\bes\b/i.test(langs.join(" ")) &&
+               !/bot|crawl|spider|facebookexternalhit|lighthouse|preview/i.test(navigator.userAgent) &&
+               !/^America\/(La_Paz|Lima|Bogota|Asuncion)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) destino = "en";
+    }
+    if (destino === "pt" || destino === "en") location.replace(destino + "/index.html" + location.search + location.hash);
   } catch (e) {}
 })();
 </script>
@@ -26,6 +34,7 @@
 <link rel="canonical" href="https://optimax.lat/">
 <link rel="alternate" hreflang="es" href="https://optimax.lat/">
 <link rel="alternate" hreflang="pt-BR" href="https://optimax.lat/pt/">
+<link rel="alternate" hreflang="en" href="https://optimax.lat/en/">
 <link rel="alternate" hreflang="x-default" href="https://optimax.lat/">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <title>optiMAX: nesting, desarrollos de chapa y cortes para talleres metalúrgicos</title>
@@ -100,7 +109,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
       <a href="ayuda/">Ayuda</a>
       <a href="/taller/">App Taller</a>
     </nav>
-    <span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>ES</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>PT</a></span>
+    <span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>ES</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>PT</a><a class="idioma js-idioma" href="en/index.html" hreflang="en" lang="en" data-idioma="en" title="English"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.6h30" stroke="#b22234" stroke-width="1.5"/><rect width="13" height="11.5" fill="#3c3b6e"/></svg>EN</a></span>
     <a class="fb-ico" href="https://www.facebook.com/profile.php?id=61596193190056" target="_blank" rel="noopener" aria-label="optiMAX en Facebook" title="optiMAX en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
     <a class="boton boton-rojo boton-chico js-descarga" href="#descargar">Descargar DEMO</a>
   </div>
@@ -600,7 +609,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
     <a href="ayuda/">Ayuda del programa</a>
     <a href="/privacidad/">Política de privacidad</a>
     <a href="/taller/">optiMAX Taller: la app para el celular</a>
-    <span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>Português</a></span>
+    <span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>Português</a><a class="idioma js-idioma" href="en/index.html" hreflang="en" lang="en" data-idioma="en" title="English"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><path d="M0 1.5h30M0 4.6h30M0 7.7h30M0 10.8h30M0 13.9h30M0 17h30M0 19.6h30" stroke="#b22234" stroke-width="1.5"/><rect width="13" height="11.5" fill="#3c3b6e"/></svg>English</a></span>
     <a class="fb-ico fb-pie" href="https://www.facebook.com/profile.php?id=61596193190056" target="_blank" rel="noopener" aria-label="optiMAX en Facebook" title="optiMAX en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a>
   </div>
 </footer>
@@ -662,7 +671,7 @@ src="https://www.facebook.com/tr?id=4773464836310644&ev=PageView&noscript=1"></n
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-// Textos que arma el JS (comun.js). La versión en portugués está en pt/index.html.
+// Textos que arma el JS (comun.js). Las otras versiones están en pt/index.html y en/index.html.
 window.T = {
   idioma: "es",
   urlCompartir: "https://optimax.lat/#descargar",

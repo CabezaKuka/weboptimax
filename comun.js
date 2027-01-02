@@ -1,4 +1,4 @@
-/* Código común de optimax.lat (español) y optimax.lat/pt/ (portugués).
+/* Código común de optimax.lat (español), optimax.lat/pt/ (portugués) y optimax.lat/en/ (inglés).
    Los textos que arma el JS vienen de window.T, definido en cada página antes de cargar este archivo. */
 const T = window.T;
 
@@ -183,7 +183,7 @@ document.getElementById("form-comprobante").addEventListener("submit", ev => {
 }));
 
 // Píxel de Meta: clics que interesan (si un bloqueador frena el píxel, no pasa nada)
-// Todos los eventos llevan el idioma de la página (es / pt-BR) para medir Brasil aparte
+// Todos los eventos llevan el idioma de la página (es / pt-BR / en) para medir cada uno aparte
 const conIdioma = datos => Object.assign({idioma: T.idioma}, datos || {});
 function evento(nombre, datos) { try { if (window.fbq) fbq("track", nombre, conIdioma(datos)); } catch (e) {} }
 function eventoPropio(nombre, datos) { try { if (window.fbq) fbq("trackCustom", nombre, conIdioma(datos)); } catch (e) {} }

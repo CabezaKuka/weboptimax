@@ -3,6 +3,7 @@
 # Cada par (es, pt) tiene que aparecer en index.html; si un texto en español cambió, corta y dice cuál:
 # hay que actualizar ese par. Al final avisa si quedó en pt/index.html algún texto que parece español.
 import re, sys, os
+import selector_idioma
 
 raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src, dst = os.path.join(raiz, "index.html"), os.path.join(raiz, "pt", "index.html")
@@ -43,10 +44,7 @@ rep('optiMAX en Facebook', 'optiMAX no Facebook', 4)
 rep('optiMAX Taller: la app para el celular', 'optiMAX Taller: o app para celular (em espanhol)', 1)
 
 # ---------- Selector de idioma ----------
-rep('<span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>ES</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>PT</a></span>',
-    '<span class="idiomas" role="group" aria-label="Idioma"><a class="idioma js-idioma" href="../index.html" hreflang="es" lang="es" data-idioma="es" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>ES</a><span class="idioma actual" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>PT</span></span>', 1)
-rep('<span class="idiomas" role="group" aria-label="Idioma"><span class="idioma actual" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</span><a class="idioma js-idioma" href="pt/index.html" hreflang="pt-BR" lang="pt-BR" data-idioma="pt" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>Português</a></span>',
-    '<span class="idiomas" role="group" aria-label="Idioma"><a class="idioma js-idioma" href="../index.html" hreflang="es" lang="es" data-idioma="es" title="Español"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</a><span class="idioma actual" title="Português"><svg class="bandera" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.6 27.4 10 15 17.4 2.6 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.1" fill="#002776"/></svg>Português</span></span>', 1)
+s = selector_idioma.poner(s, "pt")
 
 # ---------- Textos del JS ----------
 ini = s.index("<script>\n// Textos que arma el JS"); fin = s.index("</script>", ini) + len("</script>")
@@ -482,7 +480,7 @@ v = re.sub(r"<script.*?</script>|<style.*?</style>|<svg.*?</svg>", "", s, flags=
 textos = [t.strip() for t in re.sub(r"<[^>]+>", "\n", v).split("\n") if t.strip()]
 textos += re.findall(r'(?:alt|aria-label|placeholder|title|content)="([^"]*)"', v)
 esp = re.compile(r"\b(el|los|las|del|una|un|es|con|hasta|tu|tus|pieza|piezas|plancha|planchas|también|y|ción|ciones)\b|ñ|¿|¡", re.I)
-dudosos = [t for t in textos if esp.search(t) and t not in ("Español", "ES")
+dudosos = [t for t in textos if esp.search(t) and t not in ("Español", "ES", "English", "EN", "Português")
            and "Santa Cruz de la Sierra" not in t]
 for t in dudosos: print("  ¿sin traducir?", t[:120])
 if dudosos: sys.exit(1)
